@@ -33,9 +33,9 @@ def current_record_columns():
     return np.r_[lag1, sens, ctx]
 
 
-def logreg_model(C=1.0):
+def logreg_model(C=1.0, max_iter=300):
     return make_pipeline(SimpleImputer(strategy="median"), StandardScaler(),
-                         LogisticRegression(C=C, max_iter=2000))
+                         LogisticRegression(C=C, max_iter=max_iter))
 
 
 def main():
@@ -58,9 +58,9 @@ def main():
 
     # Logistic regression on ALL engineered features: shows the value of the features
     # independent of the model family.
-    m = logreg_model(C=0.1).fit(f["Xtr"], f["ytr"])
+    m = logreg_model(C=0.1, max_iter=200).fit(f["Xtr"], f["ytr"])
     p = m.predict_proba(f["Xva"])
-    log_experiment("A", "logreg", "all features, C=0.1", "val", log_loss(yva, p), accuracy(yva, p))
+    log_experiment("A", "logreg", "all 222 features, C=0.1", "val", log_loss(yva, p), accuracy(yva, p))
 
     # Test numbers for the three reference baselines (sanity check against the brief).
     p = np.full((len(yte), N_CLASSES), 1 / N_CLASSES)
