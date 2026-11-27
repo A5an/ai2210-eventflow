@@ -9,7 +9,6 @@ Steps:
 
 Run:  python -m eventflow.gbm [tune|ablate|final|all]
 """
-import itertools
 import json
 import sys
 
@@ -42,10 +41,11 @@ def predict_at(m, X, n_iter):
 
 
 def tune(f):
-    grid = list(itertools.product([0.05, 0.1], [15, 31, 63], [0.0, 1.0]))
+    # learning rate 0.1: tree size x L2; then the best shape again with a smaller learning rate
+    grid = [(0.1, 15, 1.0), (0.1, 31, 1.0), (0.1, 63, 1.0), (0.1, 31, 0.0), (0.1, 31, 10.0), (0.05, 31, 1.0)]
     best = None
     for lr, leaves, l2 in grid:
-        max_iter = 400 if lr == 0.1 else 800
+        max_iter = 300 if lr == 0.1 else 600
         m, n, loss = fit_gbm(f["Xtr"], f["ytr"], f["Xva"], f["yva"], lr, leaves, l2, max_iter)
         p = predict_at(m, f["Xva"], n)
         log_experiment("A", "gbm", f"tune lr={lr} leaves={leaves} l2={l2}", "val", loss,

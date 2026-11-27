@@ -1,64 +1,72 @@
-# EventFlow: Temporal Event Prediction (AI2210 Group Project)
+# EventFlow: predicting the next event (AI2210 group project)
 
-Predicting the next event in timestamped operational histories of simulated systems.
-Evaluated with multiclass **Log Loss** on 14 event classes.
+Given the history of a system (a list of timestamped events with measurements), we predict
+a probability for each of the 14 possible next events. The score is multiclass **Log Loss**
+(lower is better).
 
-## Data
+## Team and work split
 
-Download the EventFlow dataset from the LMS link in the project brief and place the
-files in `data/`:
+The project is split into three parts.
 
-- `data/eventflow_train.csv` — complete histories for 6,500 training systems
-- `data/eventflow_test.csv` — observed prefixes for 900 test systems
-- `data/eventflow_test_labels.csv` — true next-event labels (final evaluation only, never used for training/tuning)
+| Part | Owner | What it contains | Code |
+|---|---|---|---|
+| **A** | Ramazan Sadir | data loading, validation split, EDA, feature engineering, baselines, classical model (gradient boosting), its tuning and feature ablations | `eventflow/common.py`, `data.py`, `features.py`, `eda.py`, `baselines.py`, `gbm.py` |
+| **B** | Adi Salimgereev | deep models (GRU, Transformer), their tuning and ablations, ensemble, final test evaluation, error analysis | `eventflow/deep.py`, `run_deep.py`, `final.py` |
+| **C** | Asanali Aukenov | generative sequence analysis (rollouts + diagnostics), reproducibility (run script, README), written report | `eventflow/generation.py`, `run_all.sh`, `report/` |
 
-## Environment
-
-```bash
-conda activate ai2210          # Python 3.12, torch 2.14, sklearn, pandas
-# or: pip install -r requirements.txt
-```
-
-Note: the conda env originally shipped two conflicting OpenMP runtimes (pip torch's
-bundled `libomp.dylib` + conda `llvm-openmp`), causing segfaults. Fix applied:
-`torch/lib/libomp.dylib` was replaced with a symlink to the env's `lib/libomp.dylib`.
-
-## Reproducing the results
-
-All entry points are scripts under `src/` (run from the repo root with the data in
-`data/`). Every experiment appends to `experiments/results.csv` — the experiment
-log used in the report.
+## Setup
 
 ```bash
-python -m src.eda                     # EDA stats + figures -> report/figures/
-python -m src.baselines               # uniform / transition table / logistic regression
-python -m src.gbm                     # classical GBM on window features (val)
-python -m src.run_deep lstm           # LSTM (val)
-python -m src.run_deep transformer    # causal Transformer (val)
-python -m src.ablations gbm           # GBM feature-group / window ablations
-python -m src.ablations lstm          # LSTM input-group / context ablations
-python -m src.run_generation          # rollout analysis + diagnostics + figure
-python -m src.final lstm 12           # full-train retrain + single test evaluation
-python -m src.error_analysis ensemble test   # error analysis figures
+pip install -r requirements.txt
 ```
 
-The ensemble evaluation (final system) is in the git history under the commit
-"Final test evals" and combines `outputs/final_lstm_test_proba.npy` with a
-full-train GBM; `outputs/test_predictions.csv` holds the final per-class
-probabilities for the 900 test sequences.
-
-## Layout
+Put the three data files from the LMS into `data/`:
 
 ```
-data/            dataset CSVs (not committed)
-src/             data loading, features, models, training, evaluation, generation
-experiments/     results.csv experiment log
-outputs/         trained weights, predictions, generated continuations (not committed)
-report/          report source (report.md) and figures
+data/eventflow_train.csv
+data/eventflow_test.csv
+data/eventflow_test_labels.csv
 ```
 
-## Validation protocol
+## Reproduce everything
 
-Split by `sequence_id` (whole systems) so no history leaks across train/validation.
-All preprocessing that learns from data (encoders, scalers, imputation) is fitted on
-the training portion only. Test labels are used exactly once, for the final reported score.
+```bash
+bash run_all.sh
+```
+
+This runs, in order (all from the repo root):
+
+```bash
+python -m eventflow.eda                        # A: data statistics + figures
+python -m eventflow.baselines                  # A: uniform / transition table / logistic regression
+python -m eventflow.gbm all                    # A: GBM tuning, feature ablations, final GBM
+python -m eventflow.run_deep tune gru          # B: GRU tuning
+python -m eventflow.run_deep tune transformer  # B: Transformer tuning
+python -m eventflow.run_deep ablate            # B: GRU ablations (sensors, gaps, context length, ...)
+python -m eventflow.run_deep final             # B: retrain best deep models, save probabilities
+python -m eventflow.final                      # B: ensemble, single test evaluation, error analysis
+python -m eventflow.generation                 # C: rollouts + generation diagnostics
+```
+
+The whole run takes a few hours on a laptop (Apple M-series GPU via PyTorch MPS; CPU also works).
+All random seeds are fixed (`SEED = 42` in `eventflow/common.py`). Small differences in the
+last digit can appear between machines because GPU arithmetic is not bit-exact.
+
+## Where the results are
+
+| File | Content |
+|---|---|
+| `results/experiments.csv` | **experiment log**: every run, with part, model, setting, split and log loss |
+| `results/final_results.csv` | final validation and test scores of all models |
+| `results/final_ensemble.json` | ensemble weights and temperature (chosen on validation) |
+| `results/error_analysis_*.txt` | error analysis of the final model |
+| `results/generation_diagnostics.csv`, `generation_examples.txt` | generative analysis |
+| `results/figures/` | all figures used in the report |
+| `report/report.md` | the written report |
+
+## Rules we follow
+
+* The test labels are used only once, for the final evaluation. All choices are made on the
+  local validation split (20% of training sequences, cut like the test prefixes).
+* Everything learned from data (scalers, vocabularies, models) is fitted on the training part only.
+* No pretrained models or external data.
