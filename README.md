@@ -4,15 +4,15 @@ Given the history of a system (a list of timestamped events with measurements), 
 a probability for each of the 14 possible next events. The score is multiclass **Log Loss**
 (lower is better).
 
-## Team and work split
+## Team ChickenBombaclat and work split
 
 The project is split into three parts.
 
 | Part | Owner | What it contains | Code |
 |---|---|---|---|
 | **A** | Ramazan Sadir | data loading, validation split, EDA, feature engineering, baselines, classical model (gradient boosting), its tuning and feature ablations | `eventflow/common.py`, `data.py`, `features.py`, `eda.py`, `baselines.py`, `gbm.py` |
-| **B** | Adi Salimgereev | deep models (GRU, Transformer), their tuning and ablations, ensemble, final test evaluation, error analysis | `eventflow/deep.py`, `run_deep.py`, `final.py` |
-| **C** | Asanali Aukenov | generative sequence analysis (rollouts + diagnostics), reproducibility (run script, README), written report | `eventflow/generation.py`, `run_all.sh`, `report/` |
+| **B** | Adi Salimgereyev | deep models (GRU, Transformer), their tuning and ablations, ensemble, final test evaluation, error analysis | `eventflow/deep.py`, `run_deep.py`, `final.py` |
+| **C** | Assanali Aukenov | generative sequence analysis (rollouts + diagnostics), reproducibility (run script, README), written report | `eventflow/generation.py`, `run_all.sh`, `report/` |
 
 ## Setup
 
