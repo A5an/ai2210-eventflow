@@ -1,0 +1,8 @@
+{
+  "weights": {
+    "gbm": 0.1,
+    "gru": 0.9,
+    "transformer": 0.0
+  },
+  "temperature": 0.98
+}

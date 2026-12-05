@@ -1,0 +1,56 @@
+Per-class loss (val):
+                      n  mean_logloss  accuracy  share_of_total_loss
+true                                                                
+RECOVERY            409         0.450     0.949                0.098
+COOLING_FAULT       131         1.036     0.702                0.072
+TEMP_WARNING        136         1.412     0.500                0.102
+VIBRATION_WARNING   148         1.459     0.514                0.115
+MAINTENANCE_CHECK   179         1.656     0.263                0.158
+COOLING_ACTIVATED    61         2.236     0.148                0.073
+SENSOR_RESET         21         2.613     0.286                0.029
+EMERGENCY_STOP       52         2.619     0.135                0.073
+COMPONENT_REPLACED   59         2.906     0.051                0.091
+LOAD_INCREASE        36         3.019     0.056                0.058
+LOAD_DECREASE        28         3.276     0.071                0.049
+PRESSURE_WARNING     14         3.732     0.000                0.028
+ROUTINE_CHECK        20         3.767     0.000                0.040
+CONTROL_ALERT         6         4.465     0.000                0.014
+
+Loss by prefix length (val):
+            size   mean
+len                    
+(89, 120]    512  1.448
+(120, 150]   410  1.483
+(150, 180]   231  1.405
+(180, 220]   147  1.387
+
+Loss by LAST observed event (val):
+                    size   mean
+prev                           
+COOLING_FAULT        121  1.071
+RECOVERY             399  1.094
+SENSOR_RESET          20  1.341
+LOAD_DECREASE         24  1.425
+EMERGENCY_STOP        59  1.450
+COMPONENT_REPLACED    58  1.565
+TEMP_WARNING         140  1.565
+CONTROL_ALERT         15  1.565
+COOLING_ACTIVATED     62  1.619
+VIBRATION_WARNING    130  1.721
+MAINTENANCE_CHECK    208  1.765
+ROUTINE_CHECK          9  1.894
+PRESSURE_WARNING      18  2.238
+LOAD_INCREASE         37  2.257
+
+Confidently wrong (max prob > 0.6 and wrong): 0.085 of samples, causing 0.206 of total loss
+Mean probability on the true class: 0.398; accuracy 0.538
+
+Most frequent confusions (true -> predicted):
+  MAINTENANCE_CHECK -> COOLING_FAULT: 34
+  MAINTENANCE_CHECK -> VIBRATION_WARNING: 33
+  MAINTENANCE_CHECK -> RECOVERY: 27
+  MAINTENANCE_CHECK -> TEMP_WARNING: 25
+  COMPONENT_REPLACED -> RECOVERY: 25
+  COOLING_ACTIVATED -> TEMP_WARNING: 22
+  VIBRATION_WARNING -> TEMP_WARNING: 21
+  VIBRATION_WARNING -> MAINTENANCE_CHECK: 19
