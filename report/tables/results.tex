@@ -1,0 +1,15 @@
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & Validation & Test & Test accuracy & Test, minus final mix\\
+\midrule
+Uniform, 1/14 for every event & 2.639 & 2.639 & 5.6\% & $+1.203$ {\footnotesize[$+1.110$, $+1.285$]}\\
+Transition table (previous event) & 1.768 $\pm$ 0.005 & 1.807 $\pm$ 0.040 & 43.2\% & $+0.371$ {\footnotesize[$+0.313$, $+0.422$]}\\
+Logistic regression, current event only & 1.723 $\pm$ 0.005 & 1.752 $\pm$ 0.040 & 46.1\% & $+0.316$ {\footnotesize[$+0.263$, $+0.364$]}\\
+Logistic regression, all 264 features & 1.542 $\pm$ 0.005 & 1.556 $\pm$ 0.043 & 52.8\% & $+0.120$ {\footnotesize[$+0.088$, $+0.150$]}\\
+Gradient boosting & 1.455 $\pm$ 0.005 & 1.472 $\pm$ 0.044 & 55.9\% & $+0.036$ {\footnotesize[$+0.016$, $+0.058$]}\\
+Transformer (3 seeds) & 1.416 $\pm$ 0.005 & 1.439 $\pm$ 0.046 & 56.3\% & $+0.003$ {\footnotesize[$-0.004$, $+0.009$]}\\
+GRU (3 seeds) & 1.422 $\pm$ 0.005 & 1.460 $\pm$ 0.045 & 55.7\% & $+0.024$ {\footnotesize[$+0.012$, $+0.035$]}\\
+\midrule
+\textbf{Final mix} & \textbf{1.411 $\pm$ 0.005} & \textbf{1.437 $\pm$ 0.045} & \textbf{56.1\%} & \\
+\bottomrule
+\end{tabular}

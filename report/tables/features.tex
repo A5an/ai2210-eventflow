@@ -1,0 +1,15 @@
+\begin{tabular}{@{}L{2.2cm}L{5.3cm}L{4.0cm}l@{}}
+\toprule
+Group (size) & What it contains & Why we expected it to help & Change without it\\
+\midrule
+\textbf{recency} (28) & steps and time since each event type last happened & phases and the maintenance schedule & $+0.0106$ {\footnotesize[$+0.0093$, $+0.0117$]}\\
+\textbf{sensors} (66) & last value, short and long averages, slope, missing values & sensors may move before a warning & $+0.0090$ {\footnotesize[$+0.0077$, $+0.0102$]}\\
+\textbf{decay} (42) & event counts that lose half of their weight every 3, 10 or 30 events & a soft memory of the current phase & $+0.0088$ {\footnotesize[$+0.0077$, $+0.0099$]}\\
+\textbf{gaps} (8) & last gaps, averages over 5, 20 and all events, trend & faster events may mean trouble & $+0.0018$ {\footnotesize[$+0.0009$, $+0.0025$]}\\
+\textbf{counts} (42) & share of each event in the last 10, last 50 and all events & phase and long-term habits of the system & $+0.0006$ {\footnotesize[$-0.0002$, $+0.0013$]}\\
+\textbf{lags} (70) & the last five events & short patterns & $+0.0005$ {\footnotesize[$-0.0001$, $+0.0012$]}\\
+\textbf{context} (8) & severity, shift, operator, device, firmware, position & systems and shifts may differ & $-0.0004$ {\footnotesize[$-0.0011$, $+0.0003$]}\\
+\midrule
+\textbf{adding} relative (32) & sensor values minus the system's own average & sensors mostly describe the system & $+0.0008$ {\footnotesize[$+0.0001$, $+0.0015$]}\\
+\bottomrule
+\end{tabular}

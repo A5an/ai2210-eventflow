@@ -7,3 +7,13 @@ outputs/
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
+
+# LaTeX build files (the PDF is committed as report/EventFlow_report.pdf)
+report/report.pdf
+report/*.aux
+report/*.log
+report/*.out
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+report/*.toc

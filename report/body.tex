@@ -1,0 +1,197 @@
+% ================================================================== 1
+\section{Task and main results}
+
+Every EventFlow system writes a log of timestamped events with measurements. We read the first part of a history and give a probability to each of the 14 events that could come next. The score is multiclass log loss (cross-entropy \cite{prince}), the average of $-\log p$ for the event that really happened. Lower is better, and giving 1/14 to every event scores \ValUniform.
+
+Our final model mixes recurrent networks (GRU), Transformers and gradient boosting. It reaches \ValEnsemble{} on held-out validation histories and \textbf{\TestEnsemble{} on the test set}. On the same test set a transition table gets \TestTransition{} and the logistic regression template \TestLogreg. Four findings shaped the project.
+\begin{itemize}
+\item \textbf{Memory is what matters.} Systems move through phases of about 20 events and maintenance checks follow a schedule. A GRU that only sees the last 5 events scores \CtxFive{}, with the full history it scores \ValGruOne. Compared with this, the 16 sensors bring only \DeltaNoSensorsAbs.
+\item \textbf{A Transformer has to be told how long ago something happened.} With the usual position vectors it was clearly worse than the GRU (\TfAbsolute{} against \ValGruOne). With a learned weight for the distance between two events it became our best single model (\ValTfOne).
+\item \textbf{More inputs are not always better.} Our data analysis showed that columns like operator and firmware say nothing about the next event. Giving them to the networks anyway made both of them worse.
+\item \textbf{Most of the remaining loss is real randomness.} The predicted probabilities are well calibrated, and the loss is close to the uncertainty that the model itself reports.
+\end{itemize}
+
+% ================================================================== 2
+\section{Understanding the data}\label{sec:data}
+
+The training file has 6,500 complete histories with 120 to 250 events, 1.2 million rows in total. The test file has 900 prefixes with 90 to 220 events. Each row has a timestamp, the event type, a subsystem, a severity, four context columns (shift, operator group, device family, firmware) and 16 measurements. Figure~\ref{fig:data} shows the properties that mattered most for our design. Everything that relates a history to its next event was measured on the train part of our local split only.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig1_data}
+\caption{What the data looks like. (b) uses the lengths of the test prefixes, but not their labels. In (e) each line compares how much of a sensor's variance is explained by the event type and by the identity of the system.}
+\label{fig:data}
+\end{figure}
+
+\textbf{The classes are unbalanced.} \ev{RECOVERY} is 27\% of all events and \ev{CONTROL\_ALERT} is 1\% (a). This matters for log loss, because a rare event that happens with a tiny predicted probability is very expensive.
+
+\textbf{Events come in phases.} \RepeatShare{} of events repeat the previous event, and the effect goes much further than one step. Ten events after a \ev{COOLING\_FAULT}, another one is still more than three times as likely as usual (c). The effect fades after 20 to 25 events and comes back weakly after about 50. So a system moves through phases such as cooling trouble, vibration and recovery, and knowing the current phase is worth a lot. Histories also start in the same way, with vibration, then cooling faults, then recovery (f), which is why the first 50 events look different from the rest.
+
+\textbf{Maintenance follows a schedule.} The chance that the next event is a \ev{MAINTENANCE\_CHECK} first falls to 9\% at about 17 events after the last check, and then climbs above 20\% after 25 events (d). A model can only use this if it remembers when the last check was.
+
+\textbf{Short patterns are not enough.} An n-gram model that looks at the last one, two or three events improves from \NgramOne{} to \NgramTwo{} and \NgramThree, and with four events it gets worse again (\NgramFour) because long patterns become too rare to count. This told us early that we need a summary of the whole history and not only the last few events.
+
+\textbf{Sensors describe the system more than the next event.} For the main operating sensors, 20\% to 48\% of the variance is explained by which system it is, and at most 17\% by the event type (e). The four telemetry channels say nothing about the event type at all. The context columns are also weak. Given the current event, severity adds \InfoSeverity{} millinats of information about the next one, and shift, operator, device and firmware add less than 1 (a randomly shuffled column gives 0.2 to 0.4).
+
+\textbf{Preprocessing follows from what we saw.} The subsystem is fully decided by the event type, so we drop it. Sensor values are missing in \MissingRows{} of the rows, at the same rate for every event type and never in bursts, so we treat them as random. The networks get the average value and an extra ``is missing'' flag, while the trees handle missing values themselves. Nine channels have single wrong readings far away from the normal level of their system (\SpikeMin{} to \SpikeMax{} of the values), so we clip network inputs at 6 standard deviations. The second temperature and vibration probes are noisy copies of the first ones ($r=\CorrTemp$ and $\CorrVib$) and we keep both. Time gaps are skewed (median 0.96, maximum 7.5), so we use their logarithm.
+
+% ================================================================== 3
+\section{Validation}
+
+We split the 6,500 training histories into 5,200 for training and 1,300 for validation. The split is by history, so a system is never on both sides. Vocabularies, scalers and models are fitted on the training part only, and every input of a prediction comes from events before its target. The repository has tests that change the future of a history and check that nothing computed for the past changes.
+
+\textbf{Which cuts do we score?} The test prefixes are spread evenly over 90 to 220 events, and their lengths have the same distribution as the training lengths minus 30 (Kolmogorov-Smirnov $p=\KsMinusThirty$). Our first design cut every validation history at one random point. This had two problems. It produced far too many short prefixes (Figure~\ref{fig:data}b, $p<10^{-39}$), and with only 1,300 predictions the log loss had a standard error of \OneCutSe, which is larger than most effects we wanted to measure. We now score every validation history at \emph{every} cut from 90 to 220 and weight the predictions so that each prefix length counts the same. This gives \NumVal{} predictions and a standard error of \ValSe.
+
+\textbf{When is a difference real?} Two models are always compared on the same predictions. We compute 95\% intervals by resampling whole histories \cite{bootstrap}, because predictions from the same history are not independent. For the networks we also train several seeds.
+
+\textbf{Test set.} Only one script reads the test labels, after all choices are fixed. Earlier versions of our pipeline had already been scored on the test set (the best one got 1.465). All changes since then, including the new validation, were decided on validation data only.
+
+% ================================================================== 4
+\section{Representation}
+
+\textbf{Features for the classical models.} Trees need a fixed-size summary of the history, so we built \NumFeatures{} features in seven groups. Table~\ref{tab:features} lists why we built each group and how much worse gradient boosting gets without it.
+
+\begin{table}[t]
+\centering\small
+\caption{Feature groups for gradient boosting, and the change in validation log loss when one group is removed (95\% interval in brackets, positive means the group helps). The last row adds a group, so there a positive change means that it hurts.}
+\label{tab:features}
+\input{tables/features}
+\end{table}
+
+\textbf{What helped.} Recency is the most useful group, followed by the sensors and the fading counts. Recency and the fading counts are what Figure~\ref{fig:data}c and \ref{fig:data}d suggested, because they tell the model which phase the system is in and when the last check was. The groups overlap, so the table only shows what the other groups cannot replace. The full value of a good summary is much larger. With the last five events alone, boosting scores \OnlyLags. A plain logistic regression improves from \ValLogreg{} with the current event to \ValLogregAll{} with all history features, so the features are useful for any model and not only for trees. More training rows help too. With 5, 20, 40 and all (about 155) prefixes per history the loss is \FivePrefixes, \TwentyPrefixes, \FortyPrefixes{} and \ValGbm. We use 40 for tuning and for Table~\ref{tab:features} to save time, and all of them for the final model. This also makes the comparison with the networks fair, because they train on every position.
+
+\textbf{What did not help.} The last five events, the simple counts and the context columns add nothing once recency and the fading counts are there, and time gaps add very little. Since sensors mostly describe the system, we expected that values relative to the system's own average would work better than raw values. They did not (last row of Table~\ref{tab:features}).
+
+\textbf{Input of the networks.} The networks read the raw history. Each event becomes one vector, which is the sum of a learned embedding of the event type and the output of a small network applied to the scaled sensors, the missing flags, the log time gap and the position. We tested two more inputs and dropped both.
+\begin{itemize}
+\item The five \emph{context columns} (severity, shift, operator, device, firmware) make both networks worse, by \DeltaContextAbs{} for the GRU and \DeltaContextTfAbs{} for the Transformer. This is not overfitting, because the training loss is also higher with them. The columns say almost nothing about the next event (Section~\ref{sec:data}), but they add five more vectors to every event vector, and the network has to learn to ignore this noise. Trees do not have this problem, they simply never split on such a column.
+\item \emph{Recency}, our best hand-made group, changes the loss of the GRU by only \DeltaRecencyInput. So the GRU already learns by itself when each event last happened.
+\end{itemize}
+
+% ================================================================== 5
+\section{Models}
+
+We compare three different ways to use a history, on top of simple baselines. Table~\ref{tab:models} summarises them.
+
+\begin{table}[t]
+\centering\small
+\caption{The three model families.}
+\label{tab:models}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}L{2.2cm}L{4.5cm}L{4.4cm}L{4.2cm}@{}}
+\toprule
+ & How it uses the history & Why we chose it, strengths & Limitations\\
+\midrule
+\textbf{Gradient boosting} \cite{friedman,lightgbm} & one row with \NumFeatures{} summary features per prefix, many small trees that correct each other & strong standard model for tables, robust to spikes and missing values, shows which features matter & only knows the summaries that we designed\\
+\textbf{GRU} \cite{gru} & reads events one by one and updates a memory vector & fits data with phases, learns its own summaries, every position is a training example & memory has a fixed size and is hard to read\\
+\textbf{Transformer} \cite{attention} & every event looks back at all earlier events, with a learned weight for each distance & direct access to far events, for example the last check & has no built-in sense of order or distance, needs longer training\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Training the networks.} Both networks predict the next event at every position, so one history gives about 175 training targets and not just one. Future events are hidden, for the Transformer with an attention mask. We use AdamW \cite{adamw} with a one-cycle learning rate \cite{onecycle} and gradient clipping at 1, in PyTorch \cite{pytorch}. Every run has a fixed number of epochs, and we never pick a lucky epoch.
+
+\textbf{Giving the Transformer a sense of distance.} Our first Transformer used a learned vector for every absolute position and stayed far behind the GRU. We suspected that the reason was not attention itself. What matters here is ``how many events ago'', and an absolute position does not say this directly. So we replaced the position vectors with one learned number for every distance and attention head, which is added to the attention scores, similar to the relative positions of \cite{shaw,t5}. This one change lowers the loss by \DeltaRelative{} (Figure~\ref{fig:ablation}a, last row).
+
+\textbf{Tuning.} Table~\ref{tab:tuning} shows the grids. All settings were compared on the same validation predictions, the networks still with all inputs. Another random seed changes the loss of a network by about 0.002, so we treat settings within 0.002 of the best one as a tie and take the smallest model among them. This is why we use a GRU and not an LSTM \cite{lstm}, which gives the same loss with 30\% more parameters, and a Transformer with four layers and not six. For the trees (the histogram gradient boosting of scikit-learn \cite{sklearn}), a smaller learning rate with more rounds helps most, and bigger trees overfit. For the recurrent networks all settings lie between \TuneGruBest{} and \TuneGruWorst, so the exact choice matters little. The Transformer is more sensitive (\TuneTransformerBest{} to \TuneTransformerWorst). It needs more dropout together with more epochs, and it loses a lot with two layers or a small learning rate.
+
+\begin{table}[t]
+\centering\small
+\caption{Hyper-parameter search (validation log loss). Each row is the reference setting with the listed change, best first.}
+\label{tab:tuning}
+\footnotesize\setlength{\tabcolsep}{3.5pt}\input{tables/tuning}
+\end{table}
+
+\textbf{Overfitting.} We control it with dropout, weight decay and the number of epochs for the networks, and with L2 and early stopping for the trees. Figure~\ref{fig:ablation}c shows the learning curves. The validation loss falls, flattens and does not rise again, so neither network overfits. The GRU needs about 15 epochs for this and the Transformer about 35. After tuning, every model is refitted with the same settings on all 6,500 training histories before it predicts the test set.
+
+% ================================================================== 6
+\section{Results and ablations}
+
+\textbf{Final model.} We average three seeds of the GRU and of the Transformer. The weights of the mix and a temperature \cite{calibration} are chosen on validation. The result is \EnsembleText. Table~\ref{tab:results} shows all models.
+
+\begin{table}[t]
+\centering\small
+\caption{Final results (log loss, $\pm$ one standard error). The last column compares each model with the final mix on the same 900 test histories (95\% interval).}
+\label{tab:results}
+\setlength{\tabcolsep}{5pt}\input{tables/results}
+\end{table}
+
+Our baselines give the reference values of the brief (\TestTransition{} and \TestLogreg{} against about 1.81 and 1.75), so the pipeline itself is correct. Using the history at all is the biggest single step. With our features the same logistic regression improves from \TestLogreg{} to \TestLogregAll{} on the test set. Learning a summary from the raw sequence is the next step. On validation the GRU is better than gradient boosting by \DiffGbmGruAbs{} (95\% interval \DiffGbmGruAbsCi), the Transformer is better than the GRU by \DiffTfGruAbs{} (\DiffTfGruAbsCi), and the mix is better than the Transformer by \DiffMixTfAbs{} (\DiffMixTfAbsCi), because the three models make different mistakes. The weights of the mix follow this order.
+
+Every trained model scores 0.01 to 0.04 worse on the test set than on validation, also the baselines that we never tuned. So this gap mostly says that these 900 test histories are a bit harder, and not that we overfitted the validation set. With only 900 predictions the test set cannot separate the Transformer from the final mix, but the mix is clearly better than every other model (last column), and all models come in the same order as on validation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_ablations}
+\caption{What the networks use. (a) One change at a time against the final setting, average of three seeds, with 95\% intervals (right of zero = worse). (b) GRUs that can only see the last $k$ events. (c) Learning curves, average of three seeds. Dropout is active for the training curves, so they are a bit too high.}
+\label{fig:ablation}
+\end{figure}
+
+\textbf{What does the GRU use?} Every input that we removed made the GRU worse, in each of the three seeds (Figure~\ref{fig:ablation}a). Without sensors it loses \DeltaNoSensors, without time gaps \DeltaNoGaps, and with event types alone \DeltaEventsOnly. These effects are small next to the value of memory (Figure~\ref{fig:ablation}b). With one random cut per validation history (standard error \OneCutSe) we could not have measured them at all. More data would still help. With a quarter or a half of the training histories and the same settings, the loss rises by \DeltaQuarterData{} and \DeltaHalfData. Training the smaller sets for longer does not close this gap, it only overfits.
+
+\textbf{How much history is needed?} For Figure~\ref{fig:ablation}b we trained GRUs that never see more than the last $k$ events. All of them are trained on exactly the same targets as the full model, so the only difference is the visible history. With only the current event the GRU scores \CtxOne. Every doubling of the visible history helps, and even the steps from 10 to 20 events (\CtxTen{} to \CtxTwenty) and from 20 to 40 events (\CtxForty) are large. With 80 events the GRU is as good as with the full history (\CtxEighty, a change of \DeltaCtxEighty). This matches the data analysis. A phase lasts about 20 events, its effect comes back after about 50, and the maintenance schedule only helps a model that remembers the last check. In an earlier version we trained the short models on one target per history, and got the strange result that 60 events are worse than 20. A full-history GRU that is trained on one target per history explains it. It loses \DeltaOneTarget, so the old comparison had measured the amount of training data and not the memory.
+
+% ================================================================== 7
+\section{Error analysis}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_errors}
+\caption{Error analysis of the final model on the validation histories.}
+\label{fig:errors}
+\end{figure}
+
+We analyse the final model on the \NumVal{} validation predictions, because 900 test events are too few for the rare classes.
+
+\textbf{Changes are the hard part.} In \SameShare{} of the cases the next event is the same as the last one. These cases are easy (log loss \SameLoss) and cause only \SameLossShare{} of the loss. When the event changes, the loss is \SwitchLoss, and these cases cause \SwitchLossShare{} of the total (Figure~\ref{fig:errors}c). So the model knows well which phase the system is in, but it cannot know exactly when a burst will stop and what will replace it.
+
+\textbf{Rare events are expensive.} The loss goes from \ClassRecovery{} for \ev{RECOVERY} to \ClassAlert{} for \ev{CONTROL\_ALERT} (a). The largest share of the total loss comes from \ev{MAINTENANCE\_CHECK} (\ClassCheckShare), which is frequent and can appear in every phase. The model puts it first in only \ClassCheckAcc{} of the cases where it happens.
+
+\textbf{Typical failures.} \SureWrong{} of the predictions are confidently wrong, which means that the top probability is above 60\% and another event happens. They cause \SureWrongLoss{} of the loss. The most expensive 1\% of all predictions cause \CostlyLoss{} of the loss. In most of them the model expects that a \ev{RECOVERY} burst goes on, and a rare event such as \ev{CONTROL\_ALERT}, \ev{ROUTINE\_CHECK} or \ev{PRESSURE\_WARNING} interrupts it. We did not use class weights against this, because they make rare events too likely everywhere else and log loss punishes that.
+
+\textbf{The probabilities are honest.} Events that get a probability of 70\% happen about 70\% of the time (b). This also tells us how much better the model could get. If all predicted probabilities were exactly right, the expected log loss would be the average entropy of the predictions, which is \MeanEntropy. The real loss is \ValEnsemble. So almost nothing is lost by wrong confidence, and what remains is uncertainty that cannot be removed without new information about the future.
+
+% ================================================================== 8
+\section{Generating event sequences}
+
+\textbf{Generator and procedure.} Sensor values do not exist for future events, so we train a reduced GRU that only reads event types and time gaps. One output gives the next event. A second output gives the time gap after that event, as one of 16 bins, similar in spirit to \cite{rmtpp}. As a predictor it scores \ValGenerator, close to the full GRU. We cut each of the 1,300 validation histories 30 events before its end. This gives prefixes of 90 to 220 events, like the test set, and 30 real events to compare with. From every prefix we draw 10 continuations of 30 events (390,000 events in total). At each step we sample an event from the predicted probabilities, sample a gap bin, take a random training gap from that bin, append both, and continue. We never take the most likely event.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_generation}
+\caption{(a) Real and generated continuations at temperature 1. The histories are the first ones (by id) that end with \ev{RECOVERY}, \ev{COOLING\_FAULT} and \ev{VIBRATION\_WARNING}, not a selection of nice examples. CF = cooling fault, RE = recovery, TW = temperature warning, VW = vibration warning, MC = maintenance check, grey = all other events. (b) Chance that the same event happens again some steps later, in rollouts of 100 events. (c) Chance that the next event is a maintenance check.}
+\label{fig:generation}
+\end{figure}
+
+\textbf{Fair comparison.} Two samples from the same source never match perfectly, and small samples look more different than large ones. So every number in Table~\ref{tab:generation} compares two sets of the same size. We split the histories into two halves and compare the continuations generated for one half with the \emph{real} continuations of the other half, averaged over 20 splits. The column ``real'' does the same with real continuations. It is the best score a perfect generator could get. As simple references we use a Markov chain (the next event depends only on the current one) and independent events with the right frequencies.
+
+\begin{table}[t]
+\centering\small
+\caption{Generation diagnostics. JS is the Jensen-Shannon divergence in bits \cite{js}. For the rows marked $\downarrow$ lower is better, and the column ``real'' is the best possible value.}
+\label{tab:generation}
+\footnotesize\setlength{\tabcolsep}{4.5pt}\input{tables/generation}
+\end{table}
+
+\textbf{Marginal realism.} The event frequencies are as close to the real ones as they can be (\GenJsEventsGru{} against \GenJsEventsReal). This alone proves little, because independent events with the right frequencies are also close (\GenJsEventsUnigram), and they are a useless generator.
+
+\textbf{Local order.} Pairs, triples and burst lengths of the GRU are at the level of real data. Independent events fail completely on pairs (\GenJsBigramsUnigram). The Markov chain is good at pairs, because that is what it counts, but it already falls behind on triples and on burst lengths.
+
+\textbf{Longer-range structure.} Here the difference becomes large. The Markov chain forgets the phase after a few steps and knows nothing about the maintenance schedule, while the GRU reproduces both (Figure~\ref{fig:generation}b and c). As a summary we train a random forest that sees the counts, repeats and burst lengths of a sequence and has to say whether it is real \cite{ctwo}. It recognises Markov sequences easily (AUC \GenClassifierAucMarkov), but for the GRU it can only guess (\GenClassifierAucGru). We also generated 100 events from the first 90 events of \LongHistories{} histories. The event mix does not drift (JS \LongJsGru{} for events 76 to 100, real data \LongJsReal), and the forest still finds no difference (AUC \LongAucGru, Markov chain \LongAucMarkov).
+
+\textbf{Diversity and memorisation.} The ten samples of one prefix are never identical, and the GRU produces as many different 4-grams as real histories do. The longest piece that a generated sequence shares word for word with a training history has \GenLongestTrainingMatchGru{} events on average. For real held-out histories it is \GenLongestTrainingMatchReal, so such matches come from repetitive phases and not from copying. No sample copies a whole training window. The temperature changes diversity as expected. With $T=0.8$ the sequences repeat themselves too much and with $T=1.2$ they are too random, and the forest notices both (AUC \GenAucCold{} and \GenAucHot).
+
+\textbf{Where it fails.} The generator gives \emph{a} plausible future and not \emph{the} future. In the second example of Figure~\ref{fig:generation}a the real cooling phase ends at once, but the three samples shown continue it for 20 events or more. Six of all ten samples for this history contain at most three cooling faults, so the generator does consider an early end, but a single sample can be far from the real future. The samples are clearly closer to the future of their own history than to the future of another one (by \GenPrefixGainGru{} bits), but their average JS distance to it is still \GenOwn. A perfect copy of the process would also have \GenOwnIfTrue, so most of this is the randomness of the process itself. The generator also has no severity and no sensors, so it cannot show \emph{why} a phase ends, and our tests can only find differences that are visible in 1,300 sequences.
+
+% ================================================================== 9
+\section{Limitations and conclusion}
+
+The main lesson of this project is that the representation of memory matters more than the type of model. Once a model knows how long ago things happened, trees, a GRU and a Transformer come close to each other, and all of them are far ahead of models that only see the current event. Our work has clear limits.
+\begin{itemize}
+\item Rare events are still predicted poorly, and we found no input that announces them.
+\item Sensors help only a little (\DeltaNoSensorsAbs{} for the GRU). We tried averages, slopes, missing flags and values relative to each system, but there may be a better way to use them.
+\item All choices are based on one split into training and validation histories, so the validation score of the chosen settings is slightly too good.
+\item The test set has only 900 predictions. Its standard error (\TestSeEnsemble) is larger than the differences between our three best models, so for them the validation comparison is the more reliable one.
+\item The generator covers events and time gaps, but not severity or sensors.
+\end{itemize}
+
+\textbf{Reproducibility and tools.} \texttt{bash run\_all.sh} rebuilds every number, table and figure from the three data files, and \texttt{results/experiments.csv} logs every run. No pretrained models and no external data were used. We used an AI assistant (Claude) to review and rewrite code, to run experiments and to edit this report. All results come from our own runs of the code in the repository.

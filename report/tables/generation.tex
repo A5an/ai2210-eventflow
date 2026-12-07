@@ -1,0 +1,23 @@
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+ & Diagnostic & \textbf{GRU} & $T\!=\!0.8$ & $T\!=\!1.2$ & Markov & Indep. & Real\\
+\midrule
+\textbf{Marginal} & JS of event frequencies $\downarrow$ & \textbf{0.0007} & 0.0052 & 0.0027 & 0.0018 & 0.0021 & 0.0006\\
+\midrule
+\textbf{Local order} & JS of pairs of events $\downarrow$ & \textbf{0.0047} & 0.0168 & 0.0114 & 0.0070 & 0.1479 & 0.0044\\
+ & JS of triples of events $\downarrow$ & \textbf{0.0507} & 0.0642 & 0.0641 & 0.0879 & 0.3304 & 0.0503\\
+ & JS of burst lengths $\downarrow$ & \textbf{0.0003} & 0.0033 & 0.0022 & 0.0027 & 0.0362 & 0.0003\\
+\midrule
+\textbf{Long range} & error in P(same event again), lags 5--25 $\downarrow$ & \textbf{0.009} & 0.028 & 0.018 & 0.045 & 0.051 & 0.006\\
+ & KS of the share of the main event $\downarrow$ & \textbf{0.041} & 0.131 & 0.111 & 0.276 & 0.479 & 0.035\\
+ & AUC of a real-or-generated classifier $\downarrow$ & \textbf{0.510} & 0.721 & 0.675 & 0.900 & 0.995 & 0.500\\
+ & how much better it fits its own prefix $\uparrow$ & \textbf{0.078} & 0.089 & 0.071 & 0.004 & 0.001 & --\\
+\midrule
+\textbf{Diversity, memory} & distinct 4-grams (share) & \textbf{0.204} & 0.147 & 0.261 & 0.238 & 0.307 & 0.209\\
+ & longest piece found in training (events) & \textbf{12.9} & 14.6 & 11.4 & 10.6 & 7.1 & 12.9\\
+ & identical samples from one prefix $\downarrow$ & \textbf{0.000} & 0.000 & 0.000 & 0.000 & 0.000 & --\\
+\midrule
+\textbf{Timing} & Wasserstein distance of time gaps $\downarrow$ & \textbf{0.015} & 0.019 & 0.022 & -- & -- & 0.015\\
+ & KS of the time that 30 events take $\downarrow$ & \textbf{0.050} & 0.049 & 0.056 & -- & -- & 0.049\\
+\bottomrule
+\end{tabular}
