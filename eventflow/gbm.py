@@ -4,8 +4,11 @@ Steps:
   tune   : small grid over learning rate, tree size and L2. Boosting stops when the validation log
            loss has not improved for 15 rounds, and the best round is kept.
   ablate : one change at a time from the best setting: drop a feature group, keep only some groups,
-           add a group, or change the number of training prefixes per history
-  final  : best setting, then refitted on all 6,500 training histories for the test set
+           add a group, or use fewer training prefixes per history
+  final  : best setting on ALL prefixes (like the networks, which train on every position), then
+           refitted on all 6,500 training histories for the test set
+
+Tuning and ablations use 40 prefixes per history to save time.
 
 Run:  python -m eventflow.gbm [tune|ablate|final|all]
 """
@@ -21,7 +24,7 @@ from .evaluate import score_on_validation
 from .features import EXTRA_GROUPS, GROUPS, last_row_table, select_groups, training_table, validation_table
 
 BEST_PATH = RESULTS_DIR / "gbm_best_params.json"
-PER_SEQ = 40          # training prefixes per history (using all ~155 is an ablation)
+PER_SEQ = 40
 GRID = [dict(lr=0.1, leaves=31, l2=10.0), dict(lr=0.1, leaves=31, l2=1.0), dict(lr=0.1, leaves=31, l2=50.0),
         dict(lr=0.1, leaves=15, l2=10.0), dict(lr=0.1, leaves=63, l2=10.0), dict(lr=0.05, leaves=31, l2=10.0)]
 
@@ -65,18 +68,18 @@ def ablate(d, Xva, best):
     wider = GROUPS + EXTRA_GROUPS
     proba, n = fit_and_stop(*training_table(d.tr, PER_SEQ, groups=wider), validation_table(d.val, wider), d.val, best)
     score_on_validation("A", "gbm", "ablation: with relative", proba, d.val, f"rounds={n}")
-    for per_seq in (5, 20, None):
+    for per_seq in (5, 20):
         X, y = training_table(d.tr, per_seq)
         proba, n = fit_and_stop(X, y, Xva, d.val, best)
-        score_on_validation("A", "gbm", f"ablation: {per_seq or 'all'} training prefixes per history", proba, d.val,
+        score_on_validation("A", "gbm", f"ablation: {per_seq} training prefixes per history", proba, d.val,
                             f"rounds={n} rows={len(y)}")
 
 
 def final(d, Xva, best):
-    X, y = training_table(d.tr, PER_SEQ)
+    X, y = training_table(d.tr)
     val_proba, n = fit_and_stop(X, y, Xva, d.val, best)
-    score_on_validation("A", "gbm", "final", val_proba, d.val, f"rounds={n} rows={len(y)}")
-    X, y = training_table(d.full, PER_SEQ)              # same setting, all 6,500 training histories
+    score_on_validation("A", "gbm", "final, all training prefixes", val_proba, d.val, f"rounds={n} rows={len(y)}")
+    X, y = training_table(d.full)                       # same setting, all 6,500 training histories
     test_proba = make_model(best, n, early_stopping=False).fit(X, y).predict_proba(last_row_table(d.te))
     ARTIFACT_DIR.mkdir(exist_ok=True)
     np.savez(ARTIFACT_DIR / "probs_gbm.npz", val=val_proba, test=test_proba)
