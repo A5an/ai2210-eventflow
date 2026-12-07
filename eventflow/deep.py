@@ -4,11 +4,12 @@ How the models read a history
 -----------------------------
 Each event t becomes one input vector made of
   * a learned embedding of the event type
-  * "context" : learned embeddings of severity, shift, operator group, device family, firmware
   * "sensors" : the 16 measurements (standardised, missing -> 0) and 16 "is missing" flags
   * "gaps"    : log of the time since the previous event
-  * "recency" : (optional) steps and time since each event type last happened
   * the position in the history
+Two more groups were tried and are off in the final models:
+  * "context" : learned embeddings of severity, shift, operator group, device family, firmware
+  * "recency" : steps and time since each event type last happened
 The network reads events left to right and, at every position t, outputs a probability
 distribution over the event at t+1. It can never look at later events.
 
@@ -44,7 +45,7 @@ class DeepConfig:
     dropout: float = 0.3
     heads: int = 4                 # Transformer only
     position: str = "relative"     # Transformer only: "relative" or "absolute"
-    inputs: tuple = ("context", "sensors", "gaps")   # what the model sees besides the event type
+    inputs: tuple = ("sensors", "gaps")   # what the model sees besides the event type
     lr: float = 2e-3
     weight_decay: float = 1e-4
     batch: int = 64
