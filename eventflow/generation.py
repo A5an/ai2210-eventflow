@@ -15,6 +15,8 @@ Procedure
   that bin, append both, repeat. There is no greedy decoding.
 * Reference generators: "unigram" (independent events with training frequencies) and "markov" (next
   event depends only on the current one).
+* Long rollouts: 100 events generated from the first 90 events of every history that is long enough.
+  They show whether the generator drifts away or keeps the slow structure of the data.
 
 Fair comparison
 ---------------
@@ -35,11 +37,11 @@ from scipy.spatial.distance import jensenshannon
 from scipy.stats import ks_2samp, wasserstein_distance
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import roc_auc_score
-from sklearn.model_selection import cross_val_predict
+from sklearn.model_selection import StratifiedGroupKFold, cross_val_predict
 
 from .baselines import transition_table
 from .common import ARTIFACT_DIR, RESULTS_DIR, SEED, set_seed
-from .data import EVENTS, N_CLASSES, load_data
+from .data import EVENT2ID, EVENTS, N_CLASSES, load_data
 from .deep import INPUT_SLICES, N_GAP_BINS, N_NUMERIC, Batchable, DeepConfig, get_device, predict_val, train_model
 from .evaluate import score_on_validation
 
@@ -49,6 +51,8 @@ N_SAMPLES = 10
 TEMPERATURES = (0.8, 1.0, 1.2)
 N_SPLITS = 20        # random halves A / B
 LAGS = np.arange(1, 26)
+LONG_PREFIX, LONG_HORIZON, LONG_SAMPLES = 90, 100, 4
+CHECK = EVENT2ID["MAINTENANCE_CHECK"]
 
 
 # ------------------------------------------------------------------ generators
@@ -69,8 +73,8 @@ def gap_pool(train_seqs, scaler):
 
 
 @torch.no_grad()
-def rollout(model, scaler, pool, prefixes, temperature, seed):
-    """Sample N_SAMPLES continuations per prefix. Returns events and gaps, both (prefixes, samples, HORIZON)."""
+def rollout(model, scaler, pool, prefixes, temperature, seed, n_samples=N_SAMPLES, horizon=HORIZON):
+    """Sample continuations of every prefix. Returns events and gaps, both (prefixes, n_samples, horizon)."""
     gen, rng = torch.Generator().manual_seed(seed), np.random.default_rng(seed)
     cpu = torch.device("cpu")
     data = Batchable(prefixes, scaler, cpu)
@@ -80,12 +84,12 @@ def rollout(model, scaler, pool, prefixes, temperature, seed):
         out, st = model.hidden(data.ev[i:i + 1, :len(s)], data.cats[i:i + 1, :len(s)], data.num[i:i + 1, :len(s)])
         h.append(out[:, -1])
         state.append(st)
-    h = torch.cat(h).repeat_interleave(N_SAMPLES, dim=0)
-    state = torch.cat(state, dim=1).repeat_interleave(N_SAMPLES, dim=1)
-    n_seen = np.repeat([len(s) for s in prefixes], N_SAMPLES)
+    h = torch.cat(h).repeat_interleave(n_samples, dim=0)
+    state = torch.cat(state, dim=1).repeat_interleave(n_samples, dim=1)
+    n_seen = np.repeat([len(s) for s in prefixes], n_samples)
     B = len(n_seen)
-    events, gaps = np.zeros((B, HORIZON), np.int64), np.zeros((B, HORIZON))
-    for step in range(HORIZON):
+    events, gaps = np.zeros((B, horizon), np.int64), np.zeros((B, horizon))
+    for step in range(horizon):
         ev = torch.multinomial(torch.softmax(model.head(h) / temperature, -1), 1, generator=gen)[:, 0]
         b = torch.multinomial(torch.softmax(model.gap_logits(h, ev), -1), 1, generator=gen)[:, 0].numpy()
         gap = np.array([pool[j][int(u * len(pool[j]))] for j, u in zip(b, rng.random(B))])
@@ -96,7 +100,7 @@ def rollout(model, scaler, pool, prefixes, temperature, seed):
         cats = torch.zeros(B, 1, data.cats.shape[2], dtype=torch.long)
         out, state = model.hidden(ev[:, None], cats, torch.from_numpy(num), state)
         h = out[:, 0]
-    shape = (len(prefixes), N_SAMPLES, HORIZON)
+    shape = (len(prefixes), n_samples, horizon)
     return events.reshape(shape), gaps.reshape(shape)
 
 
@@ -105,18 +109,18 @@ def unigram_rollout(train_seqs, n, rng):
     return rng.choice(K, size=(n, N_SAMPLES, HORIZON), p=freq / freq.sum())
 
 
-def markov_rollout(train_seqs, last_events, rng):
+def markov_rollout(train_seqs, last_events, rng, n_samples=N_SAMPLES, horizon=HORIZON):
     cum = np.cumsum(transition_table(train_seqs), axis=1)
-    cur = np.repeat(last_events, N_SAMPLES)
-    out = np.zeros((len(cur), HORIZON), np.int64)
-    for h in range(HORIZON):
+    cur = np.repeat(last_events, n_samples)
+    out = np.zeros((len(cur), horizon), np.int64)
+    for h in range(horizon):
         cur = np.minimum((rng.random(len(cur))[:, None] > cum[cur]).sum(1), K - 1)
         out[:, h] = cur
-    return out.reshape(len(last_events), N_SAMPLES, HORIZON)
+    return out.reshape(len(last_events), n_samples, horizon)
 
 
 # ------------------------------------------------------------------ sequence statistics
-# x is always an integer array (number of sequences, HORIZON)
+# x is always an integer array (number of sequences, number of steps)
 
 def ngram_ids(x, n):
     """Every n-gram of every row as one integer (exact up to n = 16, a 64-bit hash after that)."""
@@ -143,15 +147,32 @@ def run_lengths(x):
     return np.concatenate(out)
 
 
-def recurrence(x):
+def recurrence(x, lags=LAGS):
     """P(event at step i + lag is the same type as at step i), for every lag."""
-    return np.array([(x[:, lag:] == x[:, :-lag]).mean() for lag in LAGS])
+    return np.array([(x[:, lag:] == x[:, :-lag]).mean() for lag in lags])
+
+
+def check_hazard(prefixes, continuations, max_steps=33):
+    """P(next event is a maintenance check | steps since the last check), inside the continuations."""
+    hit, n = np.zeros(max_steps), np.zeros(max_steps)
+    for s, samples in zip(prefixes, continuations):
+        seen = np.flatnonzero(s.events == CHECK)
+        start = len(s) - 1 - seen[-1] if len(seen) else max_steps
+        for x in samples:
+            since = start
+            for e in x:
+                if since < max_steps:
+                    n[since] += 1
+                    hit[since] += e == CHECK
+                since = 0 if e == CHECK else since + 1
+    return hit / np.maximum(n, 1)
 
 
 def window_stats(x):
     """Per-sequence summary used by the classifier test: counts, repeats at several lags, bursts."""
     counts = (x[:, :, None] == np.arange(K)).sum(1)
-    halves = np.abs((x[:, :15, None] == np.arange(K)).sum(1) - (x[:, 15:, None] == np.arange(K)).sum(1)).sum(1)
+    mid = x.shape[1] // 2
+    halves = np.abs((x[:, :mid, None] == np.arange(K)).sum(1) - (x[:, mid:, None] == np.arange(K)).sum(1)).sum(1)
     repeats = np.stack([(x[:, lag:] == x[:, :-lag]).mean(1) for lag in (1, 2, 3, 5, 8, 12, 16)], axis=1)
     longest = np.array([run_lengths(r[None]).max() for r in x])
     return np.column_stack([counts, counts.max(1), (counts > 0).sum(1), halves, repeats, longest])
@@ -195,13 +216,18 @@ def halves(n):
 
 
 def classifier_auc(x, real):
-    """Can a random forest tell generated from real continuations? 0.5 = no, 1.0 = always."""
+    """Can a random forest tell generated from real continuations? 0.5 = no, 1.0 = always.
+
+    x[i] and real[i] continue the same prefix, so they are always kept in the same fold. Otherwise the
+    classifier learns from one of them and is misled on the other, which pushes the AUC below 0.5.
+    """
     X = np.concatenate([window_stats(x), window_stats(real)])
     y = np.r_[np.ones(len(x)), np.zeros(len(real))]
-    order = np.random.default_rng(SEED).permutation(len(y))
+    prefix = np.r_[np.arange(len(x)), np.arange(len(real))]
     clf = RandomForestClassifier(400, min_samples_leaf=10, random_state=SEED, n_jobs=-1)
-    p = cross_val_predict(clf, X[order], y[order], cv=5, method="predict_proba")[:, 1]
-    return float(roc_auc_score(y[order], p))
+    folds = StratifiedGroupKFold(5, shuffle=True, random_state=SEED)
+    p = cross_val_predict(clf, X, y, groups=prefix, cv=folds, method="predict_proba")[:, 1]
+    return float(roc_auc_score(y, p))
 
 
 def own_future(gen, future, rng):
@@ -241,6 +267,27 @@ def diagnose(name, gen, real, train_seqs, gaps=None, real_gaps=None):
         row["duration_ks"] = np.mean([ks_2samp(a.sum(1), b.sum(1)).statistic for a, b in pairs])
         row["gap_mean"] = float(gaps.mean())
     return row
+
+
+def long_rollouts(d, model, scaler, pool):
+    """Does the structure survive for 100 steps? Returns numbers for the report and Figure 4b."""
+    seqs = [s for s in d.val.seqs if len(s) >= LONG_PREFIX + LONG_HORIZON]
+    prefixes = [s.prefix(LONG_PREFIX) for s in seqs]
+    real = np.stack([s.events[LONG_PREFIX:LONG_PREFIX + LONG_HORIZON] for s in seqs])
+    gru, _ = rollout(model, scaler, pool, prefixes, 1.0, SEED, LONG_SAMPLES, LONG_HORIZON)
+    markov = markov_rollout(d.tr, np.array([s.events[-1] for s in prefixes]), np.random.default_rng(SEED),
+                            LONG_SAMPLES, LONG_HORIZON)
+    samples = {"gru": gru, "markov": markov, "real": real[:, None]}
+    lags = np.arange(1, 71)
+    blocks = [(b, b + 25) for b in range(0, LONG_HORIZON, 25)]
+    out = dict(histories=len(seqs), steps=LONG_HORIZON, lags=lags.tolist(), blocks=[f"{a + 1}-{b}" for a, b in blocks])
+    for name, x in samples.items():
+        js = [np.mean([js_of_ids(x[A, s % x.shape[1], a:b], real[B, a:b]) for s, A, B in halves(len(real))])
+              for a, b in blocks]
+        out[name] = dict(recurrence=recurrence(x.reshape(-1, LONG_HORIZON), lags).round(4).tolist(),
+                         js_events_by_block=np.round(js, 4).tolist(),
+                         classifier_auc=round(classifier_auc(x[:, 0], real), 4) if name != "real" else 0.5)
+    return out
 
 
 # ------------------------------------------------------------------ main
@@ -284,10 +331,13 @@ def main():
     table.to_csv(RESULTS_DIR / "generation_diagnostics.csv", index=False, float_format="%.4f")
     print(table.set_index("generator").T.round(4).to_string())
 
-    curves = {name: recurrence(ev.reshape(-1, HORIZON)).round(4).tolist() for name, (ev, _) in samples.items()}
-    curves["real"] = recurrence(real).round(4).tolist()
-    (RESULTS_DIR / "generation_recurrence.json").write_text(json.dumps(dict(lags=LAGS.tolist(), **curves)))
     ev, gp = samples["gru T=1.0"]
+    structure = dict(long=long_rollouts(d, model, scaler, pool), check_hazard={
+        name: check_hazard(prefixes, x).round(4).tolist()
+        for name, x in (("real", real[:, None]), ("gru", ev), ("markov", samples["markov"][0]))})
+    (RESULTS_DIR / "generation_structure.json").write_text(json.dumps(structure))
+    for name in ("gru", "markov", "real"):
+        print(f"100 steps, {name}: {({k: v for k, v in structure['long'][name].items() if k != 'recurrence'})}")
     write_examples(prefixes, real, ev)
     np.savez_compressed(ARTIFACT_DIR / "generated.npz", real=real, real_gaps=real_gaps, gru=ev, gru_gaps=gp,
                         markov=samples["markov"][0], unigram=samples["unigram"][0],
