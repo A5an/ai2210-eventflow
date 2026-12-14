@@ -1,136 +1,172 @@
-"""Part B - final model selection, single test evaluation, and error analysis.
+"""Part B - final model choice on validation, one test evaluation, and error analysis.
 
-1. Load validation/test probabilities saved by gbm.py and run_deep.py.
-2. On VALIDATION only: pick ensemble weights (grid over the simplex, step 0.1) and a
-   temperature that rescales the ensemble's confidence.
-3. Evaluate every model and the chosen ensemble ONCE on the test set.
-4. Error analysis of the final model on validation and test:
-   per-class loss, confusion matrix, loss by prefix length, calibration curve, worst cases.
+1. Load the validation and test probabilities saved by baselines.py, gbm.py and run_deep.py.
+2. On VALIDATION only: pick ensemble weights (grid over the simplex, step 0.1) and a temperature
+   that rescales the ensemble's confidence.
+3. Read the test labels (this is the only file that does) and score every model once.
+4. Error analysis of the final model.
 
-Run:  python -m eventflow.final
+Outputs: results/final_ensemble.json, final_results.csv, test_predictions.csv, error_analysis_*.
+
+Run:  python -m eventflow.final          # needs the saved probabilities in outputs/
+      python -m eventflow.final check    # only re-scores the committed results/test_predictions.csv
 """
 import itertools
 import json
+import sys
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from .common import ARTIFACT_DIR, EPS, FIG_DIR, RESULTS_DIR, accuracy, log_experiment, log_loss
-from .data import EVENTS, N_CLASSES, load_all
+from .common import (ARTIFACT_DIR, EPS, EXPERIMENT_LOG, RESULTS_DIR, accuracy, bootstrap_se, log_experiment, log_loss,
+                     paired_difference, sample_nll)
+from .data import EVENTS, N_CLASSES, load_data, load_test_labels
+from .evaluate import score_on_validation
 
-MODELS = ["gbm", "gru", "transformer"]
-
-
-def temp_scale(p, T):
-    lp = np.log(np.clip(p, EPS, 1)) / T
-    lp -= lp.max(1, keepdims=True)
-    q = np.exp(lp)
-    return q / q.sum(1, keepdims=True)
+PREDICTIONS = RESULTS_DIR / "test_predictions.csv"
+MEMBERS = ["gbm", "transformer", "gru"]      # models that may enter the ensemble
 
 
-def blend(probs, w):
-    return sum(wi * probs[m] for wi, m in zip(w, MODELS) if wi > 0)
+def temperature_scale(p, T):
+    q = np.clip(p, EPS, 1) ** (1 / T)
+    return q / q.sum(axis=1, keepdims=True)
+
+
+def blend(probs, weights):
+    return sum(w * probs[m] for m, w in weights.items() if w > 0)
+
+
+def choose_ensemble(val_probs, val):
+    """Weights and temperature with the best validation log loss."""
+    steps = [round(0.1 * i, 1) for i in range(11)]
+    grid = [dict(zip(MEMBERS, w)) for w in itertools.product(steps, repeat=len(MEMBERS)) if abs(sum(w) - 1) < 1e-9]
+    score = lambda p: log_loss(val.y, p, val.w)
+    weights = min(grid, key=lambda w: score(blend(val_probs, w)))
+    mixed = blend(val_probs, weights)
+    T = min(np.round(np.arange(0.80, 1.21, 0.02), 2), key=lambda t: score(temperature_scale(mixed, t)))
+    return weights, float(T)
+
+
+def load_probabilities():
+    """{model: validation probabilities}, {model: test probabilities} saved by the other scripts."""
+    val_probs, test_probs = {}, dict(np.load(ARTIFACT_DIR / "test_probs_baselines.npz"))
+    for path in sorted(ARTIFACT_DIR.glob("probs_*.npz")):
+        z = np.load(path)
+        val_probs[path.stem[len("probs_"):]], test_probs[path.stem[len("probs_"):]] = z["val"], z["test"]
+    return val_probs, test_probs
+
+
+def evaluate_on_test(val_probs, test_probs, val, test_y):
+    groups = np.arange(len(test_y))            # one prediction per test history
+    logged = pd.read_csv(EXPERIMENT_LOG).query("split == 'val'").groupby("model").logloss.last()
+    nll = {m: sample_nll(test_y, p) for m, p in test_probs.items()}
+    rows = []
+    for m, p in test_probs.items():
+        diff, lo, hi = paired_difference(nll[m], nll["ensemble"], groups)
+        se = bootstrap_se(nll[m], groups)
+        val_loss = log_loss(val.y, val_probs[m], val.w) if m in val_probs else logged[m]    # baselines: from the log
+        rows.append(dict(model=m, val_logloss=val_loss, test_logloss=nll[m].mean(), test_se=se,
+                         test_accuracy=accuracy(test_y, p), minus_ensemble=diff, ci_low=lo, ci_high=hi))
+        log_experiment("B", m, "final test evaluation", "test", nll[m].mean(), se, accuracy(test_y, p))
+    table = pd.DataFrame(rows).sort_values("test_logloss", ascending=False)
+    table.to_csv(RESULTS_DIR / "final_results.csv", index=False, float_format="%.4f")
+    print(table.round(4).to_string(index=False))
+
+
+def write_predictions(ids, proba):
+    out = pd.DataFrame(proba, columns=[f"prob_{e}" for e in EVENTS])
+    out.insert(0, "sequence_id", ids)
+    out.to_csv(PREDICTIONS, index=False, float_format="%.6f")
+
+
+def check():
+    """Re-score the committed predictions, so the reported test number can be verified in seconds."""
+    p = pd.read_csv(PREDICTIONS)
+    y = load_test_labels(p["sequence_id"])
+    proba = p.drop(columns="sequence_id").to_numpy()
+    print(f"{PREDICTIONS.name}: {len(p)} histories, rows sum to 1: {np.allclose(proba.sum(1), 1, atol=1e-4)}, "
+          f"test log loss = {log_loss(y, proba):.4f}, accuracy = {accuracy(y, proba):.4f}")
+
+
+# ------------------------------------------------------------------ error analysis
+
+def error_analysis(seqs, cuts, y, w, proba, split):
+    """Where does the loss come from? Writes results/error_analysis_<split>.txt and per-class CSV."""
+    w = np.full(len(y), 1 / len(y)) if w is None else w
+    nll, pred, conf = sample_nll(y, proba), proba.argmax(1), proba.max(1)
+    last = np.array([s.events[c - 1] for s, c in zip(seqs, cuts)])
+    entropy = -(proba * np.log(np.clip(proba, EPS, 1))).sum(1)
+    df = pd.DataFrame(dict(true=np.array(EVENTS)[y], last=np.array(EVENTS)[last], cut=cuts, w=w, loss=w * nll,
+                           hit=w * (pred == y), entropy=w * entropy, repeat=y == last))
+
+    def by(key):
+        g = df.groupby(key, observed=True)
+        t = pd.DataFrame(dict(n=g.size(), share=g.w.sum(), logloss=g.loss.sum() / g.w.sum(),
+                              accuracy=g.hit.sum() / g.w.sum(), expected_logloss=g.entropy.sum() / g.w.sum(),
+                              share_of_loss=g.loss.sum() / df.loss.sum()))
+        return t
+
+    out = [f"Final model, {split}: log loss {df.loss.sum():.4f}, accuracy {df.hit.sum():.3f}",
+           "Expected log loss if all predicted probabilities were exactly right (mean entropy): "
+           f"{df.entropy.sum():.4f}"]
+    per_class = by("true").sort_values("logloss")
+    per_class.to_csv(RESULTS_DIR / f"per_class_{split}.csv", float_format="%.4f")
+    out += ["\nBy true next event:", per_class.round(3).to_string()]
+    switch = by("repeat").rename(index={True: "same as last event", False: "different from last event"})
+    switch.to_csv(RESULTS_DIR / f"repeat_vs_switch_{split}.csv", float_format="%.4f")
+    out += ["\nDoes the burst continue?", switch.round(3).to_string()]
+    out += ["\nBy last observed event:", by("last").sort_values("logloss").round(3).to_string()]
+    df["length"] = pd.cut(df.cut, [89, 120, 150, 180, 220])
+    out += ["\nBy number of observed events:", by("length").round(3).to_string()]
+    wrong = (conf > 0.6) & (pred != y)
+    out += [f"\nConfidently wrong (top probability > 0.6 and wrong): {w[wrong].sum():.3f} of predictions, "
+            f"{(w * nll)[wrong].sum() / df.loss.sum():.3f} of the loss"]
+    costly = np.argsort(-nll)[:max(1, len(nll) // 100)]
+    out += [f"\nThe most expensive 1% of the predictions cause {(w * nll)[costly].sum() / df.loss.sum():.3f} "
+            f"of the loss (probability of the true event below {np.exp(-nll[costly].min()):.4f}). What happened there:"]
+    worst = pd.Series([f"{EVENTS[p]} predicted with {'>' if c > 0.6 else '<'} 60%, {EVENTS[t]} happened"
+                       for p, c, t in zip(pred[costly], conf[costly], y[costly])]).value_counts(normalize=True)
+    out += [f"  {v:.3f}  {k}" for k, v in worst.head(8).items()]
+    pairs = pd.Series(w[pred != y]).groupby([np.array(EVENTS)[y[pred != y]], np.array(EVENTS)[pred[pred != y]]]).sum()
+    out += ["\nMost frequent confusions (true -> predicted, share of all predictions):"]
+    out += [f"  {a} -> {b}: {v:.3f}" for (a, b), v in pairs.nlargest(8).items()]
+    edges = np.linspace(0, 1, 11)
+    bins = np.clip(np.digitize(proba.ravel(), edges) - 1, 0, 9)
+    hit, ww = (np.eye(N_CLASSES)[y]).ravel(), np.repeat(w, N_CLASSES)
+    calib = pd.DataFrame(dict(bin=bins, p=ww * proba.ravel(), hit=ww * hit, w=ww)).groupby("bin").sum()
+    calib = pd.DataFrame(dict(predicted=calib.p / calib.w, observed=calib.hit / calib.w,
+                              weight=calib.w / calib.w.sum()))
+    calib.to_csv(RESULTS_DIR / f"calibration_{split}.csv", float_format="%.5f")
+    out += ["\nCalibration (all classes):", calib.round(4).to_string()]
+    text = "\n".join(out) + "\n"
+    (RESULTS_DIR / f"error_analysis_{split}.txt").write_text(text)
+    print(text)
 
 
 def main():
-    d = load_all()
-    yva, yte = d["va_y"], d["te_y"]
-    P = {m: np.load(ARTIFACT_DIR / f"probs_{m}.npz") for m in MODELS}
-    pva = {m: P[m]["val"] for m in MODELS}
-    pte = {m: P[m]["test"] for m in MODELS}
+    if len(sys.argv) > 1 and sys.argv[1] == "check":
+        return check()
+    d = load_data()
+    val_probs, test_probs = load_probabilities()
 
-    # --- ensemble weights + temperature chosen on validation only
-    grid = [w for w in itertools.product(np.arange(0, 1.01, 0.1), repeat=3) if abs(sum(w) - 1) < 1e-6]
-    scores = [(log_loss(yva, blend(pva, w)), w) for w in grid]
-    best_loss, best_w = min(scores)
-    temps = np.arange(0.7, 1.31, 0.02)
-    tl = [log_loss(yva, temp_scale(blend(pva, best_w), T)) for T in temps]
-    best_T = float(temps[int(np.argmin(tl))])
-    choice = dict(weights=dict(zip(MODELS, map(float, np.round(best_w, 2)))), temperature=round(best_T, 2))
-    (RESULTS_DIR / "final_ensemble.json").write_text(json.dumps(choice, indent=2))
-    print("chosen on validation:", choice)
+    # ---- decided on validation only
+    weights, T = choose_ensemble(val_probs, d.val)
+    (RESULTS_DIR / "final_ensemble.json").write_text(json.dumps(dict(weights=weights, temperature=T), indent=2))
+    val_probs["ensemble"] = temperature_scale(blend(val_probs, weights), T)
+    test_probs["ensemble"] = temperature_scale(blend(test_probs, weights), T)
+    note = " + ".join(f"{w} {m}" for m, w in weights.items() if w > 0) + f", temperature {T}"
+    score_on_validation("B", "ensemble", "final ensemble (chosen on validation)", val_probs["ensemble"], d.val, note)
 
-    final_va = temp_scale(blend(pva, best_w), best_T)
-    final_te = temp_scale(blend(pte, best_w), best_T)
+    # ---- the test labels are read here, after everything is fixed
+    ids = [s.sid for s in d.te]
+    write_predictions(ids, test_probs["ensemble"])
+    test_y = load_test_labels(ids)
+    evaluate_on_test(val_probs, test_probs, d.val, test_y)
+    np.savez_compressed(ARTIFACT_DIR / "final_probs.npz", val=val_probs["ensemble"], test=test_probs["ensemble"])
 
-    # --- single test evaluation
-    rows = []
-    for m in MODELS:
-        rows.append((m, log_loss(yva, pva[m]), log_loss(yte, pte[m]), accuracy(yte, pte[m])))
-    for pair in [("gbm", "gru"), ("gru", "transformer")]:
-        w = [0.5 if m in pair else 0 for m in MODELS]
-        rows.append(("avg " + "+".join(pair), log_loss(yva, blend(pva, w)), log_loss(yte, blend(pte, w)),
-                     accuracy(yte, blend(pte, w))))
-    rows.append(("final ensemble", log_loss(yva, final_va), log_loss(yte, final_te), accuracy(yte, final_te)))
-    for name, lv, lt, at in rows:
-        log_experiment("B", name, "final test evaluation", "test", lt, at, f"val={lv:.4f}")
-    pd.DataFrame(rows, columns=["model", "val_logloss", "test_logloss", "test_accuracy"]).to_csv(
-        RESULTS_DIR / "final_results.csv", index=False, float_format="%.4f")
-    np.savez(ARTIFACT_DIR / "probs_final.npz", val=final_va, test=final_te)
-
-    error_analysis(d, final_va, yva, "val")
-    error_analysis(d, final_te, yte, "test")
-
-
-def error_analysis(d, p, y, split):
-    seqs = d["va"] if split == "val" else d["te"]
-    nll = -np.log(np.clip(p[np.arange(len(y)), y], EPS, 1))
-    pred = p.argmax(1)
-    out = []
-    # per true class
-    pc = pd.DataFrame({"true": [EVENTS[i] for i in y], "nll": nll, "correct": pred == y})
-    per_class = pc.groupby("true").agg(n=("nll", "size"), mean_logloss=("nll", "mean"),
-                                       accuracy=("correct", "mean")).sort_values("mean_logloss")
-    per_class["share_of_total_loss"] = pc.groupby("true").nll.sum() / nll.sum()
-    out.append(f"Per-class loss ({split}):\n" + per_class.round(3).to_string())
-    # by prefix length
-    L = np.array([len(s.events) for s in seqs])
-    bins = pd.cut(L, [89, 120, 150, 180, 220])
-    out.append(f"\nLoss by prefix length ({split}):\n" + pd.DataFrame({"len": bins, "nll": nll}).groupby(
-        "len", observed=True).nll.agg(["size", "mean"]).round(3).to_string())
-    # by previous event
-    prev = np.array([EVENTS[s.events[-1]] for s in seqs])
-    out.append(f"\nLoss by LAST observed event ({split}):\n" + pd.DataFrame({"prev": prev, "nll": nll}).groupby(
-        "prev").nll.agg(["size", "mean"]).sort_values("mean").round(3).to_string())
-    # confidence
-    conf = p.max(1)
-    out.append(f"\nConfidently wrong (max prob > 0.6 and wrong): {np.mean((conf > 0.6) & (pred != y)):.3f} "
-               f"of samples, causing {nll[(conf > 0.6) & (pred != y)].sum() / nll.sum():.3f} of total loss")
-    out.append(f"Mean probability on the true class: {np.exp(-nll).mean():.3f}; accuracy {np.mean(pred == y):.3f}")
-    # most common confusions
-    cm = pd.crosstab(pd.Series([EVENTS[i] for i in y], name="true"), pd.Series([EVENTS[i] for i in pred], name="pred"))
-    conf_pairs = [(cm.loc[a, b], a, b) for a in cm.index for b in cm.columns if a != b]
-    conf_pairs.sort(reverse=True)
-    out.append("\nMost frequent confusions (true -> predicted):")
-    out += [f"  {a} -> {b}: {n}" for n, a, b in conf_pairs[:8]]
-    text = "\n".join(out)
-    (RESULTS_DIR / f"error_analysis_{split}.txt").write_text(text + "\n")
-    print(text)
-
-    # figure: confusion matrix (row-normalised) + calibration
-    FIG_DIR.mkdir(parents=True, exist_ok=True)
-    fig, ax = plt.subplots(1, 2, figsize=(14, 5.5))
-    full = np.zeros((N_CLASSES, N_CLASSES))
-    np.add.at(full, (y, pred), 1)
-    full = full / np.maximum(full.sum(1, keepdims=True), 1)
-    im = ax[0].imshow(full, cmap="Blues", vmin=0, vmax=1)
-    ax[0].set_xticks(range(N_CLASSES)); ax[0].set_xticklabels([e[:9] for e in EVENTS], rotation=90, fontsize=7)
-    ax[0].set_yticks(range(N_CLASSES)); ax[0].set_yticklabels([e[:9] for e in EVENTS], fontsize=7)
-    ax[0].set_xlabel("predicted"); ax[0].set_ylabel("true"); ax[0].set_title(f"Confusion matrix ({split}, row-normalised)")
-    fig.colorbar(im, ax=ax[0])
-    # calibration over all (sample, class) pairs
-    onehot = np.eye(N_CLASSES)[y]
-    edges = np.linspace(0, 1, 11)
-    idx = np.clip(np.digitize(p.ravel(), edges) - 1, 0, 9)
-    mp = [p.ravel()[idx == b].mean() if np.any(idx == b) else np.nan for b in range(10)]
-    fo = [onehot.ravel()[idx == b].mean() if np.any(idx == b) else np.nan for b in range(10)]
-    ax[1].plot([0, 1], [0, 1], "k--", lw=1); ax[1].plot(mp, fo, "o-")
-    ax[1].set_xlabel("predicted probability"); ax[1].set_ylabel("observed frequency")
-    ax[1].set_title(f"Calibration ({split})")
-    fig.tight_layout(); fig.savefig(FIG_DIR / f"error_analysis_{split}.png", dpi=120); plt.close(fig)
+    v = d.val
+    error_analysis([v.seqs[i] for i in v.idx], v.cut, v.y, v.w, val_probs["ensemble"], "val")
+    error_analysis(d.te, np.array([len(s) for s in d.te]), test_y, None, test_probs["ensemble"], "test")
 
 
 if __name__ == "__main__":
