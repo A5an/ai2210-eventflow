@@ -33,6 +33,22 @@ def test_run_lengths_and_recurrence():
     np.testing.assert_allclose(g.recurrence(np.full((3, g.HORIZON), 4)), 1)
 
 
+def test_check_hazard_finds_a_fixed_schedule(histories):
+    """If a check comes exactly every 5 events, its chance is 1 after 4 other events and 0 before."""
+    prefix = histories[0].prefix(100)
+    prefix.events = np.r_[np.zeros(99, int), g.CHECK]
+    x = np.array([[0, 0, 0, 0, g.CHECK] * 6])
+    h = g.check_hazard([prefix], [x], max_steps=8)
+    np.testing.assert_allclose(h, [0, 0, 0, 0, 1, 0, 0, 0])
+
+
+def test_classifier_cannot_separate_two_samples_of_the_same_process():
+    rng = np.random.default_rng(0)
+    draw = lambda: np.repeat(rng.integers(0, g.K, (200, 10)), 3, axis=1)      # bursts of three equal events
+    assert abs(g.classifier_auc(draw(), draw()) - 0.5) < 0.08
+    assert g.classifier_auc(rng.integers(0, g.K, (200, 30)), draw()) > 0.95   # no bursts: easy to spot
+
+
 def test_longest_training_match_finds_a_copied_piece(histories):
     rng = np.random.default_rng(3)
     copy = histories[0].events[40:40 + g.HORIZON]                            # a full copy
