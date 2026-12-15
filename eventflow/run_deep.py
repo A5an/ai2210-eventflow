@@ -1,8 +1,8 @@
 """Part B - deep model experiments.
 
-  python -m eventflow.run_deep tune      # hyper-parameters of the recurrent nets and the Transformer
-  python -m eventflow.run_deep ablate    # one change at a time from the best GRU (and Transformer)
-  python -m eventflow.run_deep final     # several seeds, then refit on all histories for the test set
+  python -m eventflow.run_deep tune      # 1. hyper-parameters, with all inputs switched on
+  python -m eventflow.run_deep ablate    # 2. one change at a time from the final setting
+  python -m eventflow.run_deep final     # 3. final setting, three seeds, refit on all histories for the test set
 
 Every run is appended to results/experiments.csv; learning curves go to results/curves/.
 """
@@ -23,9 +23,16 @@ BEST = {a: RESULTS_DIR / f"{a}_best_config.json" for a in ("gru", "transformer")
 SEEDS = (SEED, 1, 2)     # small effects need several seeds; the final networks are averages over them
 TIE = 0.002              # smaller differences are within the noise between seeds
 
+# Tuning was done with all inputs. The ablation then showed that the context columns (severity, shift,
+# operator, device, firmware) make both networks worse, so the final networks do not get them.
+ALL_INPUTS = ("context", "sensors", "gaps")
+FINAL_INPUTS = ("sensors", "gaps")
+
 # Each grid starts from a reference setting (first entry) and changes one or two things.
-GRU = DeepConfig(arch="gru", d_model=256, layers=2, dropout=0.3, lr=3e-3, batch=128, epochs=20)
-TRANSFORMER = DeepConfig(arch="transformer", d_model=128, layers=4, dropout=0.2, lr=2e-3, batch=64, epochs=40)
+GRU = DeepConfig(arch="gru", inputs=ALL_INPUTS, d_model=256, layers=2, dropout=0.3, lr=3e-3, batch=128,
+                 epochs=20)
+TRANSFORMER = DeepConfig(arch="transformer", inputs=ALL_INPUTS, d_model=128, layers=4, dropout=0.2, lr=2e-3,
+                         batch=64, epochs=40)
 GRIDS = {
     "gru": [GRU, replace(GRU, dropout=0.1), replace(GRU, dropout=0.5), replace(GRU, dropout=0.5, epochs=40),
             replace(GRU, d_model=128, dropout=0.1), replace(GRU, d_model=384, dropout=0.5), replace(GRU, layers=1),
@@ -55,9 +62,9 @@ def run(cfg: DeepConfig, d, family, name):
     return loss, proba, n_params
 
 
-def load_best(family) -> DeepConfig:
-    c = json.loads(BEST[family].read_text())["config"]
-    return DeepConfig(**dict(c, inputs=tuple(c["inputs"])))
+def final_config(family) -> DeepConfig:
+    """Best tuned setting, with the final inputs."""
+    return DeepConfig(**dict(json.loads(BEST[family].read_text())["config"], inputs=FINAL_INPUTS))
 
 
 # ------------------------------------------------------------------ experiments
@@ -78,33 +85,27 @@ def tune(d):
                                                 config=asdict(grid[best])), indent=2))
 
 
-def input_ablations(gru):
-    """What does the GRU use? One change at a time, three seeds each."""
-    everything = ("context", "sensors", "gaps")
-    return {
-        "no sensors": replace(gru, inputs=("context", "gaps")),
-        "no time gaps": replace(gru, inputs=("context", "sensors")),
-        "no context columns": replace(gru, inputs=("sensors", "gaps")),
-        "event types only": replace(gru, inputs=()),
-        "extra recency inputs": replace(gru, inputs=everything + ("recency",)),
-        "one target per history": replace(gru, one_target=True),
-        "no dropout": replace(gru, dropout=0.0),
-    }
-
-
 def ablate(d):
-    gru, tf = load_best("gru"), load_best("transformer")
-    for name, cfg in input_ablations(gru).items():
-        for seed in SEEDS:
+    gru, tf = final_config("gru"), final_config("transformer")
+    changes = {     # three seeds each, because these effects are small
+        "no sensors": replace(gru, inputs=("gaps",)),
+        "no time gaps": replace(gru, inputs=("sensors",)),
+        "event types only": replace(gru, inputs=()),
+        "with context columns": replace(gru, inputs=ALL_INPUTS),
+        "with recency inputs": replace(gru, inputs=FINAL_INPUTS + ("recency",)),
+        "one target per history": replace(gru, one_target=True),
+    }
+    for seed in SEEDS:
+        for name, cfg in changes.items():
             run(replace(cfg, seed=seed), d, "gru", f"ablation: {name}")
+        run(replace(tf, position="absolute", seed=seed), d, "transformer", "ablation: absolute positions")
+        run(replace(tf, inputs=ALL_INPUTS, seed=seed), d, "transformer", "ablation: with context columns")
     for k in (1, 2, 5, 10, 20, 40, 80):
         run(replace(gru, max_context=k), d, "gru", f"ablation: last {k} events only")
     for share in (0.25, 0.5):
         keep = np.random.default_rng(SEED).permutation(len(d.tr))[:int(share * len(d.tr))]
         run(gru, replace(d, tr=[d.tr[i] for i in np.sort(keep)]), "gru",
             f"ablation: {share:.0%} of the training histories")
-    for seed in SEEDS:
-        run(replace(tf, position="absolute", seed=seed), d, "transformer", "ablation: absolute positions")
 
 
 def final(d):
@@ -112,7 +113,7 @@ def final(d):
     the same settings refitted on all 6,500 training histories."""
     ARTIFACT_DIR.mkdir(exist_ok=True)
     for family in BEST:
-        cfg = load_best(family)
+        cfg = final_config(family)
         val, test = [], []
         for seed in SEEDS:
             c = replace(cfg, seed=seed)
