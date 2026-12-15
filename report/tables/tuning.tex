@@ -1,0 +1,17 @@
+\begin{tabular}{@{}lr@{\hspace{14pt}}lr@{\hspace{14pt}}lr@{}}
+\toprule
+\multicolumn{2}{@{}l}{\textbf{Gradient boosting}} & \multicolumn{2}{@{}l}{\textbf{Recurrent network (GRU)}} & \multicolumn{2}{@{}l}{\textbf{Transformer}}\\
+\midrule
+\multicolumn{2}{@{}L{4.9cm}}{\emph{Reference: learning rate 0.1, 31 leaves, L2 10}} & \multicolumn{2}{@{}L{4.9cm}}{\emph{Reference: width 256, 2 layers, dropout 0.3, learning rate 0.003, 20 epochs}} & \multicolumn{2}{@{}L{4.9cm}}{\emph{Reference: width 128, 4 layers, dropout 0.2, learning rate 0.002, 40 epochs}}\\
+\midrule
+\textbf{learning rate 0.05} & \textbf{1.4750} & \textbf{LSTM cells} & \textbf{1.4352} & \textbf{6 layers} & \textbf{1.4293}\\
+15 leaves & 1.4777 & reference & 1.4354 & reference & 1.4295\\
+L2 50 & 1.4778 & dropout 0.5, 40 epochs & 1.4374 & width 192, dropout 0.3 & 1.4329\\
+reference & 1.4790 & dropout 0.5 & 1.4384 & width 64, dropout 0.1 & 1.4341\\
+L2 1 & 1.4819 & width 384, dropout 0.5 & 1.4392 & dropout 0.1 & 1.4402\\
+63 leaves & 1.4838 & dropout 0.1 & 1.4398 & dropout 0.1, 20 epochs & 1.4409\\
+ &  & 1 layer & 1.4409 & learning rate 0.001 & 1.4481\\
+ &  & width 128, dropout 0.1 & 1.4416 & 2 layers & 1.4482\\
+ &  & learning rate 0.0015 & 1.4421 &  & \\
+\bottomrule
+\end{tabular}

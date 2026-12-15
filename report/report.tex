@@ -1,0 +1,78 @@
+% AI2210 group project report. Build with:  cd report && latexmk -pdf report.tex
+% Every number comes from numbers.tex and tables/*.tex, written by `python -m eventflow.tables`.
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=2.15cm,top=2.0cm,bottom=2.1cm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,array,amsmath,xcolor,enumitem,caption,titlesec,float}
+\usepackage[colorlinks,linkcolor=black,citecolor=black,urlcolor=blue!55!black]{hyperref}
+\graphicspath{{../results/figures/}}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlist[itemize]{nosep,leftmargin=1.4em,topsep=2pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{9pt plus 2pt}{3pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 2pt}{2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt}
+\setlength{\textfloatsep}{9pt plus 2pt}
+\setlength{\floatsep}{8pt plus 2pt}
+\setlength{\intextsep}{8pt plus 2pt}
+\newcommand{\ev}[1]{\textsc{\lowercase{#1}}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\input{numbers}
+
+\begin{document}
+
+% ------------------------------------------------------------------ cover
+\begin{titlepage}
+\centering
+\vspace*{3.2cm}
+{\Huge\bfseries EventFlow\par}
+\vspace{0.4cm}
+{\LARGE Predicting the next event in operational histories\par}
+\vspace{1.2cm}
+{\large AI2210 Deep Learning \& Neural Networks\\[2pt] Group Project Report\par}
+\vspace{1.6cm}
+{\Large\bfseries Team ChickenBombaclat\par}
+\vspace{0.7cm}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lL{9.3cm}@{}}
+\toprule
+\textbf{Ramazan Sadir} & data exploration, validation split, features, baselines, gradient boosting\\
+\textbf{Adi Salimgereyev} & recurrent networks and Transformer, tuning, ablations, ensemble, test evaluation, error analysis\\
+\textbf{Assanali Aukenov} & sequence generation study, figures, reproducibility, report\\
+\bottomrule
+\end{tabular}
+\vspace{1.6cm}
+
+{\large Code: \url{https://github.com/A5an/ai2210-eventflow}\par}
+\vspace{0.5cm}
+{\large December 2026\par}
+\end{titlepage}
+\setcounter{page}{1}
+
+\input{body}
+
+\clearpage
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
+\bibitem{prince} S. J. D. Prince. \emph{Understanding Deep Learning}. MIT Press, 2023.
+\bibitem{friedman} J. H. Friedman. Greedy function approximation: a gradient boosting machine. \emph{Annals of Statistics}, 29(5):1189--1232, 2001.
+\bibitem{lightgbm} G. Ke et al. LightGBM: a highly efficient gradient boosting decision tree. \emph{NeurIPS}, 2017.
+\bibitem{sklearn} F. Pedregosa et al. Scikit-learn: machine learning in Python. \emph{JMLR}, 12:2825--2830, 2011.
+\bibitem{gru} K. Cho et al. Learning phrase representations using RNN encoder-decoder for statistical machine translation. \emph{EMNLP}, 2014.
+\bibitem{lstm} S. Hochreiter and J. Schmidhuber. Long short-term memory. \emph{Neural Computation}, 9(8):1735--1780, 1997.
+\bibitem{attention} A. Vaswani et al. Attention is all you need. \emph{NeurIPS}, 2017.
+\bibitem{shaw} P. Shaw, J. Uszkoreit, and A. Vaswani. Self-attention with relative position representations. \emph{NAACL}, 2018.
+\bibitem{t5} C. Raffel et al. Exploring the limits of transfer learning with a unified text-to-text transformer. \emph{JMLR}, 21(140):1--67, 2020.
+\bibitem{pytorch} A. Paszke et al. PyTorch: an imperative style, high-performance deep learning library. \emph{NeurIPS}, 2019.
+\bibitem{adamw} I. Loshchilov and F. Hutter. Decoupled weight decay regularization. \emph{ICLR}, 2019.
+\bibitem{onecycle} L. N. Smith and N. Topin. Super-convergence: very fast training of neural networks using large learning rates. \emph{arXiv:1708.07120}, 2017.
+\bibitem{bootstrap} B. Efron and R. J. Tibshirani. \emph{An Introduction to the Bootstrap}. Chapman \& Hall, 1993.
+\bibitem{calibration} C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger. On calibration of modern neural networks. \emph{ICML}, 2017.
+\bibitem{rmtpp} N. Du et al. Recurrent marked temporal point processes: embedding event history to vector. \emph{KDD}, 2016.
+\bibitem{js} J. Lin. Divergence measures based on the Shannon entropy. \emph{IEEE Transactions on Information Theory}, 37(1):145--151, 1991.
+\bibitem{ctwo} D. Lopez-Paz and M. Oquab. Revisiting classifier two-sample tests. \emph{ICLR}, 2017.
+\end{thebibliography}
+\end{document}
