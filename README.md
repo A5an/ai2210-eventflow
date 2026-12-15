@@ -23,7 +23,7 @@ python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Put the three data files from the LMS into `data/`:
+Put the three data files (download link on the LMS) into `data/`:
 
 ```
 data/eventflow_train.csv
@@ -54,6 +54,12 @@ hardware the training of the networks is not bit-exact: the first GRU seed train
 1.4267 on validation instead of 1.4276 on the Apple GPU. Such differences are smaller than the
 differences between two seeds (about 0.002).
 
+To rebuild the report PDF after `run_all.sh` (needs LaTeX, for example TeX Live or MacTeX):
+
+```bash
+cd report && latexmk -pdf -jobname=EventFlow_report report.tex
+```
+
 ## Results
 
 | Model | Validation | Test (± standard error) | Test accuracy |
@@ -71,22 +77,30 @@ Multiclass log loss, lower is better. The final mix is 0.6 × Transformer + 0.3 
 (temperature 1), chosen on validation only. Validation = 1,300 held-out training histories, each scored
 at every cut from 90 to 220 events (120,478 predictions). Test = the 900 provided test prefixes, scored once.
 
-## Where to find things
+The first three rows are the reference baselines of the brief (about 2.64, 1.81 and 1.75 on the test
+set). The logistic regression on the current event is the course template notebook, our starting point.
+It is rewritten as `CurrentRecordModel` in `eventflow/baselines.py`.
 
-| File | Content |
-|---|---|
-| `results/experiments.csv` | **experiment log**: one row per run with part, model, setting, split, log loss and standard error |
-| `results/final_results.csv` | validation and test scores of all models |
-| `results/test_predictions.csv` | final probabilities for the 900 test histories |
-| `results/final_ensemble.json` | weights and temperature of the final mix (chosen on validation) |
-| `results/*_best_*.json` | settings chosen by the tuning |
-| `results/ablations.csv` | every ablation against its reference, with 95% intervals |
-| `results/error_analysis_val.txt`, `..._test.txt` | error analysis of the final model |
-| `results/generation_diagnostics.csv`, `generation_examples.txt` | generated sequences against real ones |
-| `results/figures/` | the figures of the report (`.pdf` and `.png`) |
-| `results/curves/` | learning curve of every network |
-| `results/side_experiments.md` | small extra checks made during development (not repeated by `run_all.sh`) |
-| `report/` | LaTeX source of the report. `numbers.tex` and `tables/` are written by `eventflow/tables.py` |
+## Where each result comes from
+
+`results/experiments.csv` is the **experiment log**: one row per run with part, model, setting, split,
+log loss and standard error. The tables and figures of the report are built from these saved results:
+
+| In the report | Made by | Saved results |
+|---|---|---|
+| Figure 1 and the data statistics | `eda.py`, `plots.py data` | `results/eda_summary.txt`, `results/eda_numbers.json` |
+| Table 1, feature groups | `gbm.py` | `results/experiments.csv`, `results/ablations.csv` |
+| Table 3, tuning | `gbm.py`, `run_deep.py tune` | `results/experiments.csv`, chosen settings in `results/*_best_*.json` |
+| Table 4, final results | `baselines.py`, `gbm.py`, `run_deep.py final`, `final.py` | `results/final_results.csv`, weights of the mix in `results/final_ensemble.json`, test probabilities in `results/test_predictions.csv` |
+| Figure 2, what the networks use | `run_deep.py ablate` | `results/ablations.csv`, learning curve of every network in `results/curves/` |
+| Figure 3, error analysis | `final.py` | `results/error_analysis_val.txt`, `results/per_class_val.csv`, `results/repeat_vs_switch_val.csv`, `results/calibration_val.csv` (the same for test) |
+| Figure 4 and Table 5, generated sequences | `generation.py` | `results/generation_diagnostics.csv`, `results/generation_examples.txt`, `results/generation_structure.json` |
+
+`tables.py` compares every ablation in the log with its reference (`results/ablations.csv`, with 95%
+intervals) and writes every number and table of the report into `report/numbers.tex` and
+`report/tables/`. `plots.py` draws the figures into `results/figures/` (`.pdf` and `.png`).
+`results/side_experiments.md` describes small extra checks made during development (not repeated by
+`run_all.sh`).
 
 ## Rules we follow
 
