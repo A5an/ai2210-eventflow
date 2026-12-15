@@ -1,55 +1,49 @@
-train rows 1203963, sequences 6500
-test rows 138828, sequences 900
-train length min/median/max: 120/185/250
-test prefix length min/median/max: 90/155/220
+training histories 6500 (1203963 events), length 120-250, median 185
+test prefixes 900, length 90-220, median 155
+local split: 5200 train-part, 1300 validation histories, 120478 scored cuts
 
-Event frequencies (train rows) vs test next-event labels:
-  RECOVERY             0.265   0.314
-  MAINTENANCE_CHECK    0.137   0.137
-  TEMP_WARNING         0.125   0.101
-  VIBRATION_WARNING    0.108   0.113
-  COOLING_FAULT        0.102   0.100
-  COOLING_ACTIVATED    0.055   0.040
-  COMPONENT_REPLACED   0.050   0.056
-  EMERGENCY_STOP       0.042   0.038
-  LOAD_INCREASE        0.037   0.032
-  LOAD_DECREASE        0.023   0.020
-  SENSOR_RESET         0.018   0.013
-  PRESSURE_WARNING     0.015   0.013
-  ROUTINE_CHECK        0.013   0.016
-  CONTROL_ALERT        0.010   0.007
+How do test prefix lengths compare (Kolmogorov-Smirnov)?
+  with training length minus 30   : D=0.023, p=0.78
+  with one random cut per history : D=0.239, p=4.6e-40
 
-Subsystem is fully determined by event type (one subsystem per event):
-  max distinct subsystems per event type = 1
+Event shares (train-part):
+  RECOVERY             0.265
+  MAINTENANCE_CHECK    0.137
+  TEMP_WARNING         0.125
+  VIBRATION_WARNING    0.108
+  COOLING_FAULT        0.101
+  COOLING_ACTIVATED    0.056
+  COMPONENT_REPLACED   0.050
+  EMERGENCY_STOP       0.042
+  LOAD_INCREASE        0.037
+  LOAD_DECREASE        0.023
+  SENSOR_RESET         0.018
+  PRESSURE_WARNING     0.015
+  ROUTINE_CHECK        0.013
+  CONTROL_ALERT        0.010
 
-Missing values (fraction of rows):
-  sensors: 0.000 .. 0.016; categorical/timestamps: 0
+subsystems per event type (max): 1  -> subsystem is a copy of the event type, we drop it
+share of events that repeat the previous event: 0.380
 
-Correlation of redundant sensor pairs:
-  temperature_reading vs temp_probe_b: r = 0.611
-  vibration_reading vs vibration_probe_b: r = 0.796
+What does each context column add to the current event? (millinats; second value = shuffled column)
+  severity            5.02   (0.32)
+  shift_code          0.76   (0.18)
+  operator_group      0.37   (0.39)
+  device_family       0.73   (0.32)
+  firmware_channel    0.32   (0.31)
 
-Time gaps: mean 1.182, median 0.956, max 7.50
+Short patterns: n-gram models with back-off (log loss on the validation histories)
+  last 0 events: 2.1697
+  last 1 events: 1.7705
+  last 2 events: 1.6715
+  last 3 events: 1.6432
+  last 4 events: 1.6605
 
-Most likely next event given the previous event:
-  COMPONENT_REPLACED   -> RECOVERY             p=0.42
-  CONTROL_ALERT        -> MAINTENANCE_CHECK    p=0.20
-  COOLING_ACTIVATED    -> VIBRATION_WARNING    p=0.22
-  COOLING_FAULT        -> COOLING_FAULT        p=0.57
-  EMERGENCY_STOP       -> MAINTENANCE_CHECK    p=0.31
-  LOAD_DECREASE        -> RECOVERY             p=0.17
-  LOAD_INCREASE        -> RECOVERY             p=0.17
-  MAINTENANCE_CHECK    -> VIBRATION_WARNING    p=0.16
-  PRESSURE_WARNING     -> MAINTENANCE_CHECK    p=0.20
-  RECOVERY             -> RECOVERY             p=0.73
-  ROUTINE_CHECK        -> RECOVERY             p=0.20
-  SENSOR_RESET         -> SENSOR_RESET         p=0.25
-  TEMP_WARNING         -> TEMP_WARNING         p=0.38
-  VIBRATION_WARNING    -> VIBRATION_WARNING    p=0.28
+Missing sensor values: 0.000-0.016 per channel, 0.195 of rows have at least one
+  by event type: 0.187-0.206 of rows; P(missing | previous value missing) = 0.015  -> missing at random, not in bursts
+Spikes (more than 6 robust SDs from the system's own median), share of readings:
+  load_reading 0.0020, temperature_reading 0.0029, temp_probe_b 0.0019, vibration_reading 0.0010, vibration_probe_b 0.0010, pressure_reading 0.0042, power_draw 0.0025, coolant_flow 0.0044, control_signal 0.0045
+redundant pair temperature_reading / temp_probe_b: r = 0.61
+redundant pair vibration_reading / vibration_probe_b: r = 0.80
 
-Share of RECOVERY / MAINTENANCE_CHECK by position in history:
-  (-0.001, 50.0] RECOVERY 0.164  MAINT 0.134
-  (50.0, 100.0]  RECOVERY 0.299  MAINT 0.136
-  (100.0, 150.0] RECOVERY 0.312  MAINT 0.138
-  (150.0, 200.0] RECOVERY 0.297  MAINT 0.140
-  (200.0, 250.0] RECOVERY 0.301  MAINT 0.142
+Time gaps: mean 1.19, median 0.96, max 7.50

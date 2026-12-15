@@ -102,7 +102,7 @@ def ablate(d):
         run(replace(tf, inputs=ALL_INPUTS, seed=seed), d, "transformer", "ablation: with context columns")
     for k in (1, 2, 5, 10, 20, 40, 80):
         run(replace(gru, max_context=k), d, "gru", f"ablation: last {k} events only")
-    for share in (0.25, 0.5):
+    for share in (0.25, 0.5):   # same settings and epochs; more epochs only overfit (results/side_experiments.md)
         keep = np.random.default_rng(SEED).permutation(len(d.tr))[:int(share * len(d.tr))]
         run(gru, replace(d, tr=[d.tr[i] for i in np.sort(keep)]), "gru",
             f"ablation: {share:.0%} of the training histories")
