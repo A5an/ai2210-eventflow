@@ -8,11 +8,11 @@ The report is [`report/EventFlow_report.pdf`](report/EventFlow_report.pdf).
 
 ## Team ChickenBombaclat
 
-| Part | Owner | What it contains | Code |
+| Part | Owner | What they did | Main files |
 |---|---|---|---|
-| **A** | Ramazan Sadir | data loading, validation split, data analysis, features, baselines, gradient boosting | `common.py`, `data.py`, `features.py`, `eda.py`, `baselines.py`, `gbm.py` |
-| **B** | Adi Salimgereyev | GRU and Transformer, tuning and ablations, final mix, test score, error analysis | `deep.py`, `run_deep.py`, `final.py` |
-| **C** | Assanali Aukenov | sequence generation, figures, reproducibility, report, final revision of the whole pipeline (with an AI assistant, see Section 9 of the report) | `generation.py`, `sequence_stats.py`, `compare.py`, `plots.py`, `run_all.sh`, `report/` |
+| **A** | Ramazan Sadir | data loading, validation split, data analysis, first history features, baselines, gradient boosting, figures and result tables; relative positions, short-context ablation and three seeds for the networks; size-matched and long-range generation diagnostics, 100-step rollouts | `data.py`, `eda.py`, `features.py`, `baselines.py`, `gbm.py`, `plots.py`; parts of `deep.py`, `run_deep.py`, `generation.py` |
+| **B** | Adi Salimgereyev | GRU and Transformer, tuning and ablations, ensemble and temperature, final test evaluation, error analysis; network inputs without the context columns, tie rule for model choice | `deep.py`, `run_deep.py`, `final.py` |
+| **C** | Assanali Aukenov | sequence generator and first generation diagnostics, test-like validation with bootstrap errors, fading-count features and final gradient boosting, leakage tests, final runs, report, README and `run_all.sh`, final clean-up of the code (with an AI assistant, see Section 9 of the report) | `generation.py`, `sequence_stats.py`, `common.py`, `compare.py`, `tests/`, `run_all.sh`, `report/`; parts of `data.py`, `features.py`, `gbm.py` |
 
 ## How the code works
 
