@@ -1,36 +1,27 @@
 #!/usr/bin/env bash
-# Rebuilds the results of the report from the three data files. Run from the repo root.
+# Repeats the experiments of the report. Run it from the folder of this file.
 #
-#   bash run_all.sh          every number, table and figure
-#   bash run_all.sh final    only the final models, the test evaluation and the generated sequences
-#                            (uses the settings already chosen in results/*_best_*.json)
+#   bash run_all.sh          everything, about 6 hours
+#   bash run_all.sh final    only the final models, the test score and the generated sequences, about 2 hours
 set -euo pipefail
-mode=${1:-all}
-py="${PYTHON:-python}"
-echo "Log of started steps:"
-step() { echo "[$(date +%H:%M)] $*"; "$py" -m "$@"; }
+run() { echo "[$(date +%H:%M)] $*"; "${PYTHON:-python}" -m "$@"; }
 
-if [ "$mode" = "all" ]; then
-  rm -f results/experiments.csv              # the experiment log is rebuilt from scratch
-  rm -rf results/curves outputs/val_nll
-  step eventflow.eda                         # A: data statistics
-  step eventflow.plots data                  # A: Figure 1
-  step eventflow.baselines                   # A: uniform, transition table, logistic regression
-  step eventflow.gbm all                     # A: tuning, feature ablations, final model
-  step eventflow.run_deep tune               # B: hyper-parameters of GRU and Transformer
-  step eventflow.run_deep ablate             # B: ablations
-  step eventflow.run_deep final              # B: 3 seeds each, refit on all training histories
-  step eventflow.final                       # B: final mix, test evaluation, error analysis
-  step eventflow.generation                  # C: rollouts and diagnostics
-  step eventflow.tables                      # C: tables and numbers of the report
-  step eventflow.plots results               # C: Figures 2-4
-elif [ "$mode" = "final" ]; then
-  step eventflow.baselines
-  step eventflow.gbm final
-  step eventflow.run_deep final
-  step eventflow.final
-  step eventflow.generation
-else
-  echo "usage: bash run_all.sh [all|final]"; exit 1
+if [ "${1:-all}" = "all" ]; then
+  rm -f results/experiments.csv results/learning_curves.csv     # start new logs
+  run eventflow.eda                # data analysis
+  run eventflow.gbm tune           # gradient boosting
+  run eventflow.gbm ablate
+  run eventflow.run_deep tune      # GRU and Transformer
+  run eventflow.run_deep ablate
 fi
-echo "[$(date +%H:%M)] done"
+
+run eventflow.baselines            # simple models
+run eventflow.gbm final
+run eventflow.run_deep final
+run eventflow.final                # final mix, test score, error analysis
+run eventflow.generation           # generated sequences
+
+if [ "${1:-all}" = "all" ]; then
+  run eventflow.compare            # which differences are real?
+  run eventflow.plots              # figures
+fi

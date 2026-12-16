@@ -1,0 +1,1461 @@
+model,experiment,epoch,train,val
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",1,1.8922,1.6203
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",2,1.6161,1.5414
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",3,1.5652,1.5115
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",4,1.5339,1.4876
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",5,1.5135,1.4766
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",6,1.4986,1.4677
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",7,1.4877,1.4543
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",8,1.4792,1.4522
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",9,1.4714,1.4519
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",10,1.4654,1.4464
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",11,1.4591,1.4399
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",12,1.4543,1.4414
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",13,1.4502,1.4385
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",14,1.4457,1.4380
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",15,1.4428,1.4372
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",16,1.4401,1.4365
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",17,1.4381,1.4350
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",18,1.4366,1.4351
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",19,1.4354,1.4354
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",20,1.4346,1.4354
+gru,"tune d=256 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",1,1.8628,1.6147
+gru,"tune d=256 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",2,1.6044,1.5480
+gru,"tune d=256 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",3,1.5524,1.5057
+gru,"tune d=256 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",4,1.5205,1.4933
+gru,"tune d=256 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",5,1.5029,1.4715
+gru,"tune d=256 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",6,1.4877,1.4640
+gru,"tune d=256 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",7,1.4766,1.4507
+gru,"tune d=256 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",8,1.4677,1.4502
+gru,"tune d=256 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",9,1.4586,1.4466
+gru,"tune d=256 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",10,1.4515,1.4442
+gru,"tune d=256 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",11,1.4446,1.4416
+gru,"tune d=256 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",12,1.4389,1.4414
+gru,"tune d=256 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",13,1.4335,1.4412
+gru,"tune d=256 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",14,1.4279,1.4407
+gru,"tune d=256 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",15,1.4238,1.4398
+gru,"tune d=256 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",16,1.4200,1.4407
+gru,"tune d=256 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",17,1.4170,1.4399
+gru,"tune d=256 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",18,1.4150,1.4399
+gru,"tune d=256 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",19,1.4135,1.4397
+gru,"tune d=256 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",20,1.4124,1.4398
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",1,1.9376,1.6256
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",2,1.6363,1.5548
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",3,1.5813,1.5172
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",4,1.5517,1.5091
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",5,1.5304,1.4857
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",6,1.5148,1.4922
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",7,1.5037,1.4617
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",8,1.4948,1.4601
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",9,1.4867,1.4604
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",10,1.4811,1.4567
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",11,1.4758,1.4473
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",12,1.4707,1.4476
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",13,1.4669,1.4426
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",14,1.4630,1.4432
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",15,1.4607,1.4396
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",16,1.4581,1.4391
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",17,1.4568,1.4375
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",18,1.4553,1.4375
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",19,1.4542,1.4381
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",20,1.4538,1.4384
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",1,1.9788,1.6678
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",2,1.6782,1.5784
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",3,1.6105,1.5446
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",4,1.5710,1.5159
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",5,1.5465,1.4917
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",6,1.5242,1.4870
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",7,1.5107,1.4728
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",8,1.4998,1.4691
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",9,1.4911,1.4597
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",10,1.4840,1.4560
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",11,1.4786,1.4539
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",12,1.4743,1.4525
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",13,1.4696,1.4450
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",14,1.4635,1.4426
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",15,1.4602,1.4421
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",16,1.4570,1.4429
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",17,1.4535,1.4403
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",18,1.4501,1.4378
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",19,1.4465,1.4402
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",20,1.4435,1.4356
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",21,1.4413,1.4362
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",22,1.4392,1.4383
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",23,1.4358,1.4390
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",24,1.4336,1.4386
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",25,1.4310,1.4403
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",26,1.4283,1.4375
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",27,1.4270,1.4356
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",28,1.4244,1.4360
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",29,1.4229,1.4380
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",30,1.4208,1.4367
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",31,1.4185,1.4389
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",32,1.4171,1.4366
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",33,1.4161,1.4378
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",34,1.4153,1.4368
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",35,1.4145,1.4374
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",36,1.4140,1.4371
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",37,1.4130,1.4370
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",38,1.4124,1.4374
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",39,1.4127,1.4374
+gru,"tune d=256 layers=2 dropout=0.5 lr=0.003 epochs=40, seed=42",40,1.4124,1.4374
+gru,"tune d=128 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",1,2.0605,1.6604
+gru,"tune d=128 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",2,1.6388,1.5682
+gru,"tune d=128 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",3,1.5782,1.5255
+gru,"tune d=128 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",4,1.5492,1.5033
+gru,"tune d=128 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",5,1.5287,1.4889
+gru,"tune d=128 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",6,1.5135,1.4796
+gru,"tune d=128 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",7,1.5020,1.4680
+gru,"tune d=128 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",8,1.4935,1.4629
+gru,"tune d=128 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",9,1.4864,1.4585
+gru,"tune d=128 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",10,1.4807,1.4548
+gru,"tune d=128 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",11,1.4755,1.4498
+gru,"tune d=128 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",12,1.4717,1.4474
+gru,"tune d=128 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",13,1.4680,1.4462
+gru,"tune d=128 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",14,1.4648,1.4451
+gru,"tune d=128 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",15,1.4630,1.4434
+gru,"tune d=128 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",16,1.4613,1.4430
+gru,"tune d=128 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",17,1.4599,1.4422
+gru,"tune d=128 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",18,1.4586,1.4417
+gru,"tune d=128 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",19,1.4582,1.4416
+gru,"tune d=128 layers=2 dropout=0.1 lr=0.003 epochs=20, seed=42",20,1.4577,1.4416
+gru,"tune d=384 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",1,1.8587,1.6052
+gru,"tune d=384 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",2,1.6159,1.5578
+gru,"tune d=384 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",3,1.5604,1.5076
+gru,"tune d=384 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",4,1.5282,1.4792
+gru,"tune d=384 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",5,1.5096,1.4714
+gru,"tune d=384 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",6,1.4954,1.4683
+gru,"tune d=384 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",7,1.4860,1.4548
+gru,"tune d=384 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",8,1.4776,1.4569
+gru,"tune d=384 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",9,1.4695,1.4513
+gru,"tune d=384 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",10,1.4622,1.4500
+gru,"tune d=384 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",11,1.4562,1.4465
+gru,"tune d=384 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",12,1.4506,1.4482
+gru,"tune d=384 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",13,1.4457,1.4442
+gru,"tune d=384 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",14,1.4405,1.4435
+gru,"tune d=384 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",15,1.4368,1.4405
+gru,"tune d=384 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",16,1.4337,1.4400
+gru,"tune d=384 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",17,1.4312,1.4376
+gru,"tune d=384 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",18,1.4292,1.4393
+gru,"tune d=384 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",19,1.4278,1.4391
+gru,"tune d=384 layers=2 dropout=0.5 lr=0.003 epochs=20, seed=42",20,1.4272,1.4392
+gru,"tune d=256 layers=1 dropout=0.3 lr=0.003 epochs=20, seed=42",1,1.9971,1.6362
+gru,"tune d=256 layers=1 dropout=0.3 lr=0.003 epochs=20, seed=42",2,1.6222,1.5604
+gru,"tune d=256 layers=1 dropout=0.3 lr=0.003 epochs=20, seed=42",3,1.5705,1.5170
+gru,"tune d=256 layers=1 dropout=0.3 lr=0.003 epochs=20, seed=42",4,1.5395,1.4986
+gru,"tune d=256 layers=1 dropout=0.3 lr=0.003 epochs=20, seed=42",5,1.5199,1.4816
+gru,"tune d=256 layers=1 dropout=0.3 lr=0.003 epochs=20, seed=42",6,1.5068,1.4754
+gru,"tune d=256 layers=1 dropout=0.3 lr=0.003 epochs=20, seed=42",7,1.4954,1.4639
+gru,"tune d=256 layers=1 dropout=0.3 lr=0.003 epochs=20, seed=42",8,1.4880,1.4616
+gru,"tune d=256 layers=1 dropout=0.3 lr=0.003 epochs=20, seed=42",9,1.4796,1.4568
+gru,"tune d=256 layers=1 dropout=0.3 lr=0.003 epochs=20, seed=42",10,1.4744,1.4570
+gru,"tune d=256 layers=1 dropout=0.3 lr=0.003 epochs=20, seed=42",11,1.4688,1.4496
+gru,"tune d=256 layers=1 dropout=0.3 lr=0.003 epochs=20, seed=42",12,1.4648,1.4483
+gru,"tune d=256 layers=1 dropout=0.3 lr=0.003 epochs=20, seed=42",13,1.4607,1.4456
+gru,"tune d=256 layers=1 dropout=0.3 lr=0.003 epochs=20, seed=42",14,1.4567,1.4446
+gru,"tune d=256 layers=1 dropout=0.3 lr=0.003 epochs=20, seed=42",15,1.4547,1.4434
+gru,"tune d=256 layers=1 dropout=0.3 lr=0.003 epochs=20, seed=42",16,1.4518,1.4413
+gru,"tune d=256 layers=1 dropout=0.3 lr=0.003 epochs=20, seed=42",17,1.4501,1.4411
+gru,"tune d=256 layers=1 dropout=0.3 lr=0.003 epochs=20, seed=42",18,1.4488,1.4405
+gru,"tune d=256 layers=1 dropout=0.3 lr=0.003 epochs=20, seed=42",19,1.4480,1.4408
+gru,"tune d=256 layers=1 dropout=0.3 lr=0.003 epochs=20, seed=42",20,1.4474,1.4409
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.0015 epochs=20, seed=42",1,1.9906,1.6356
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.0015 epochs=20, seed=42",2,1.6366,1.5579
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.0015 epochs=20, seed=42",3,1.5838,1.5296
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.0015 epochs=20, seed=42",4,1.5563,1.5090
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.0015 epochs=20, seed=42",5,1.5346,1.4882
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.0015 epochs=20, seed=42",6,1.5198,1.4838
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.0015 epochs=20, seed=42",7,1.5078,1.4687
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.0015 epochs=20, seed=42",8,1.4985,1.4649
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.0015 epochs=20, seed=42",9,1.4908,1.4628
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.0015 epochs=20, seed=42",10,1.4856,1.4552
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.0015 epochs=20, seed=42",11,1.4801,1.4499
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.0015 epochs=20, seed=42",12,1.4754,1.4488
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.0015 epochs=20, seed=42",13,1.4722,1.4461
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.0015 epochs=20, seed=42",14,1.4688,1.4463
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.0015 epochs=20, seed=42",15,1.4666,1.4441
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.0015 epochs=20, seed=42",16,1.4646,1.4437
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.0015 epochs=20, seed=42",17,1.4634,1.4424
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.0015 epochs=20, seed=42",18,1.4622,1.4420
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.0015 epochs=20, seed=42",19,1.4617,1.4421
+gru,"tune d=256 layers=2 dropout=0.3 lr=0.0015 epochs=20, seed=42",20,1.4610,1.4421
+gru,"tune lstm d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",1,1.8852,1.6266
+gru,"tune lstm d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",2,1.6246,1.5566
+gru,"tune lstm d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",3,1.5713,1.5196
+gru,"tune lstm d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",4,1.5400,1.4930
+gru,"tune lstm d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",5,1.5175,1.4751
+gru,"tune lstm d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",6,1.5016,1.4664
+gru,"tune lstm d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",7,1.4896,1.4572
+gru,"tune lstm d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",8,1.4792,1.4529
+gru,"tune lstm d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",9,1.4706,1.4472
+gru,"tune lstm d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",10,1.4630,1.4439
+gru,"tune lstm d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",11,1.4558,1.4396
+gru,"tune lstm d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",12,1.4503,1.4390
+gru,"tune lstm d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",13,1.4447,1.4381
+gru,"tune lstm d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",14,1.4397,1.4374
+gru,"tune lstm d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",15,1.4355,1.4358
+gru,"tune lstm d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",16,1.4316,1.4360
+gru,"tune lstm d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",17,1.4290,1.4353
+gru,"tune lstm d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",18,1.4270,1.4351
+gru,"tune lstm d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",19,1.4254,1.4351
+gru,"tune lstm d=256 layers=2 dropout=0.3 lr=0.003 epochs=20, seed=42",20,1.4247,1.4352
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",1,2.0267,1.7691
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",2,1.7720,1.7054
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",3,1.7042,1.6314
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",4,1.6411,1.5739
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",5,1.5961,1.5379
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",6,1.5705,1.5248
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",7,1.5572,1.5040
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",8,1.5427,1.4972
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",9,1.5326,1.4889
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",10,1.5238,1.4758
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",11,1.5170,1.4805
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",12,1.5095,1.4711
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",13,1.5043,1.4617
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",14,1.4989,1.4656
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",15,1.4954,1.4535
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",16,1.4908,1.4526
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",17,1.4876,1.4500
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",18,1.4839,1.4498
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",19,1.4801,1.4499
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",20,1.4769,1.4457
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",21,1.4747,1.4404
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",22,1.4715,1.4401
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",23,1.4698,1.4385
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",24,1.4677,1.4384
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",25,1.4648,1.4374
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",26,1.4624,1.4333
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",27,1.4610,1.4343
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",28,1.4587,1.4335
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",29,1.4572,1.4327
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",30,1.4559,1.4311
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",31,1.4534,1.4306
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",32,1.4524,1.4314
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",33,1.4518,1.4313
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",34,1.4508,1.4304
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",35,1.4499,1.4294
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",36,1.4494,1.4299
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",37,1.4489,1.4295
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",38,1.4480,1.4295
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",39,1.4484,1.4295
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.002 epochs=40, seed=42",40,1.4478,1.4295
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",1,1.9973,1.7611
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",2,1.7539,1.6980
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",3,1.6870,1.6202
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",4,1.6195,1.5545
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",5,1.5744,1.5286
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",6,1.5478,1.5097
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",7,1.5328,1.4845
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",8,1.5177,1.4912
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",9,1.5086,1.4722
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",10,1.4996,1.4637
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",11,1.4937,1.4676
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",12,1.4874,1.4572
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",13,1.4825,1.4509
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",14,1.4768,1.4504
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",15,1.4726,1.4460
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",16,1.4680,1.4464
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",17,1.4641,1.4443
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",18,1.4608,1.4406
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",19,1.4565,1.4411
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",20,1.4527,1.4424
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",21,1.4505,1.4368
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",22,1.4457,1.4362
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",23,1.4432,1.4360
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",24,1.4399,1.4360
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",25,1.4364,1.4366
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",26,1.4337,1.4352
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",27,1.4311,1.4366
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",28,1.4274,1.4372
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",29,1.4248,1.4386
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",30,1.4229,1.4370
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",31,1.4189,1.4381
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",32,1.4173,1.4387
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",33,1.4155,1.4408
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",34,1.4141,1.4398
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",35,1.4124,1.4395
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",36,1.4113,1.4401
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",37,1.4102,1.4401
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",38,1.4090,1.4402
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",39,1.4094,1.4402
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",40,1.4089,1.4402
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=20, seed=42",1,1.9660,1.7313
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=20, seed=42",2,1.7175,1.6439
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=20, seed=42",3,1.6353,1.5719
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=20, seed=42",4,1.5844,1.5270
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=20, seed=42",5,1.5541,1.5138
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=20, seed=42",6,1.5345,1.4918
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=20, seed=42",7,1.5218,1.4776
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=20, seed=42",8,1.5094,1.4753
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=20, seed=42",9,1.5006,1.4655
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=20, seed=42",10,1.4933,1.4563
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=20, seed=42",11,1.4872,1.4558
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=20, seed=42",12,1.4823,1.4499
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=20, seed=42",13,1.4772,1.4483
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=20, seed=42",14,1.4731,1.4480
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=20, seed=42",15,1.4688,1.4450
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=20, seed=42",16,1.4661,1.4430
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=20, seed=42",17,1.4632,1.4417
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=20, seed=42",18,1.4616,1.4413
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=20, seed=42",19,1.4595,1.4410
+transformer,"tune d=128 layers=4 dropout=0.1 lr=0.002 epochs=20, seed=42",20,1.4598,1.4409
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",1,2.0953,1.7938
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",2,1.7839,1.7101
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",3,1.7207,1.6642
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",4,1.6619,1.5964
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",5,1.6193,1.5647
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",6,1.5942,1.5448
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",7,1.5775,1.5196
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",8,1.5656,1.5110
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",9,1.5561,1.5030
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",10,1.5479,1.4912
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",11,1.5420,1.4893
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",12,1.5367,1.4846
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",13,1.5308,1.4790
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",14,1.5265,1.4772
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",15,1.5236,1.4722
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",16,1.5203,1.4669
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",17,1.5173,1.4658
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",18,1.5146,1.4684
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",19,1.5113,1.4679
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",20,1.5084,1.4627
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",21,1.5064,1.4628
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",22,1.5044,1.4575
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",23,1.5028,1.4572
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",24,1.5013,1.4560
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",25,1.4997,1.4562
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",26,1.4973,1.4534
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",27,1.4965,1.4532
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",28,1.4954,1.4526
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",29,1.4936,1.4522
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",30,1.4936,1.4498
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",31,1.4909,1.4518
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",32,1.4905,1.4489
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",33,1.4903,1.4497
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",34,1.4886,1.4491
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",35,1.4889,1.4478
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",36,1.4881,1.4486
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",37,1.4884,1.4483
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",38,1.4870,1.4482
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",39,1.4879,1.4482
+transformer,"tune d=128 layers=2 dropout=0.2 lr=0.002 epochs=40, seed=42",40,1.4875,1.4482
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",1,1.9826,1.7599
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",2,1.7610,1.6984
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",3,1.6921,1.6278
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",4,1.6282,1.5914
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",5,1.5866,1.5430
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",6,1.5606,1.5117
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",7,1.5453,1.4978
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",8,1.5309,1.4946
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",9,1.5225,1.4783
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",10,1.5135,1.4695
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",11,1.5069,1.4743
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",12,1.5001,1.4643
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",13,1.4940,1.4564
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",14,1.4890,1.4577
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",15,1.4854,1.4489
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",16,1.4804,1.4481
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",17,1.4772,1.4456
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",18,1.4740,1.4415
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",19,1.4697,1.4422
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",20,1.4659,1.4405
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",21,1.4640,1.4361
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",22,1.4602,1.4345
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",23,1.4582,1.4345
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",24,1.4552,1.4322
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",25,1.4528,1.4349
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",26,1.4503,1.4313
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",27,1.4483,1.4303
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",28,1.4450,1.4322
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",29,1.4429,1.4319
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",30,1.4414,1.4292
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",31,1.4383,1.4311
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",32,1.4373,1.4300
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",33,1.4364,1.4304
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",34,1.4349,1.4304
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",35,1.4345,1.4291
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",36,1.4331,1.4294
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",37,1.4325,1.4291
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",38,1.4313,1.4291
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",39,1.4316,1.4293
+transformer,"tune d=128 layers=6 dropout=0.2 lr=0.002 epochs=40, seed=42",40,1.4313,1.4293
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",1,2.1403,1.8133
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",2,1.8044,1.7204
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",3,1.7395,1.6855
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",4,1.6883,1.6448
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",5,1.6429,1.5995
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",6,1.6110,1.5615
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",7,1.5893,1.5377
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",8,1.5741,1.5292
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",9,1.5630,1.5166
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",10,1.5544,1.5023
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",11,1.5470,1.5047
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",12,1.5396,1.5006
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",13,1.5343,1.4864
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",14,1.5285,1.4842
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",15,1.5236,1.4761
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",16,1.5189,1.4737
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",17,1.5151,1.4706
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",18,1.5114,1.4792
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",19,1.5073,1.4712
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",20,1.5044,1.4651
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",21,1.5011,1.4653
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",22,1.4989,1.4615
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",23,1.4977,1.4565
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",24,1.4952,1.4564
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",25,1.4927,1.4564
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",26,1.4907,1.4523
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",27,1.4895,1.4517
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",28,1.4875,1.4532
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",29,1.4863,1.4526
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",30,1.4859,1.4501
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",31,1.4835,1.4501
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",32,1.4829,1.4492
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",33,1.4825,1.4503
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",34,1.4819,1.4490
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",35,1.4815,1.4482
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",36,1.4808,1.4488
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",37,1.4809,1.4484
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",38,1.4797,1.4482
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",39,1.4803,1.4481
+transformer,"tune d=128 layers=4 dropout=0.2 lr=0.001 epochs=40, seed=42",40,1.4800,1.4481
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",1,2.2081,1.8182
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",2,1.8003,1.7162
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",3,1.7259,1.6664
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",4,1.6610,1.6038
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",5,1.6135,1.5609
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",6,1.5857,1.5383
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",7,1.5683,1.5216
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",8,1.5527,1.5073
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",9,1.5417,1.4945
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",10,1.5323,1.4860
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",11,1.5234,1.4827
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",12,1.5174,1.4804
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",13,1.5098,1.4685
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",14,1.5050,1.4641
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",15,1.5010,1.4635
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",16,1.4973,1.4571
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",17,1.4936,1.4534
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",18,1.4907,1.4589
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",19,1.4872,1.4535
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",20,1.4840,1.4519
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",21,1.4818,1.4479
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",22,1.4794,1.4461
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",23,1.4775,1.4438
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",24,1.4760,1.4431
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",25,1.4738,1.4407
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",26,1.4719,1.4396
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",27,1.4709,1.4381
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",28,1.4687,1.4385
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",29,1.4675,1.4375
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",30,1.4671,1.4364
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",31,1.4647,1.4360
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",32,1.4641,1.4357
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",33,1.4641,1.4357
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",34,1.4633,1.4348
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",35,1.4619,1.4342
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",36,1.4625,1.4345
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",37,1.4620,1.4342
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",38,1.4611,1.4342
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",39,1.4615,1.4342
+transformer,"tune d=64 layers=4 dropout=0.1 lr=0.002 epochs=40, seed=42",40,1.4612,1.4341
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",1,1.9785,1.7504
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",2,1.7557,1.7120
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",3,1.6885,1.6129
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",4,1.6324,1.5817
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",5,1.5961,1.5570
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",6,1.5735,1.5368
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",7,1.5590,1.5103
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",8,1.5448,1.4970
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",9,1.5356,1.4946
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",10,1.5271,1.4797
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",11,1.5210,1.4813
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",12,1.5148,1.4725
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",13,1.5094,1.4664
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",14,1.5039,1.4701
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",15,1.5013,1.4595
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",16,1.4971,1.4525
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",17,1.4932,1.4527
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",18,1.4903,1.4519
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",19,1.4860,1.4560
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",20,1.4836,1.4487
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",21,1.4811,1.4451
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",22,1.4782,1.4422
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",23,1.4760,1.4444
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",24,1.4738,1.4394
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",25,1.4714,1.4389
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",26,1.4687,1.4363
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",27,1.4674,1.4352
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",28,1.4646,1.4372
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",29,1.4625,1.4350
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",30,1.4616,1.4345
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",31,1.4590,1.4347
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",32,1.4578,1.4344
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",33,1.4570,1.4341
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",34,1.4556,1.4339
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",35,1.4549,1.4330
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",36,1.4539,1.4331
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",37,1.4534,1.4330
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",38,1.4527,1.4331
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",39,1.4534,1.4330
+transformer,"tune d=192 layers=4 dropout=0.3 lr=0.002 epochs=40, seed=42",40,1.4530,1.4329
+gru,"ablation: with context columns, seed=42",1,1.8922,1.6203
+gru,"ablation: with context columns, seed=42",2,1.6161,1.5414
+gru,"ablation: with context columns, seed=42",3,1.5652,1.5115
+gru,"ablation: with context columns, seed=42",4,1.5339,1.4876
+gru,"ablation: with context columns, seed=42",5,1.5135,1.4766
+gru,"ablation: with context columns, seed=42",6,1.4986,1.4677
+gru,"ablation: with context columns, seed=42",7,1.4877,1.4543
+gru,"ablation: with context columns, seed=42",8,1.4792,1.4522
+gru,"ablation: with context columns, seed=42",9,1.4714,1.4519
+gru,"ablation: with context columns, seed=42",10,1.4654,1.4464
+gru,"ablation: with context columns, seed=42",11,1.4591,1.4399
+gru,"ablation: with context columns, seed=42",12,1.4543,1.4414
+gru,"ablation: with context columns, seed=42",13,1.4502,1.4385
+gru,"ablation: with context columns, seed=42",14,1.4457,1.4380
+gru,"ablation: with context columns, seed=42",15,1.4428,1.4372
+gru,"ablation: with context columns, seed=42",16,1.4401,1.4365
+gru,"ablation: with context columns, seed=42",17,1.4381,1.4350
+gru,"ablation: with context columns, seed=42",18,1.4366,1.4351
+gru,"ablation: with context columns, seed=42",19,1.4354,1.4354
+gru,"ablation: with context columns, seed=42",20,1.4346,1.4354
+gru,"ablation: with context columns, seed=1",1,1.8873,1.6137
+gru,"ablation: with context columns, seed=1",2,1.6137,1.5509
+gru,"ablation: with context columns, seed=1",3,1.5599,1.5049
+gru,"ablation: with context columns, seed=1",4,1.5293,1.4900
+gru,"ablation: with context columns, seed=1",5,1.5103,1.4750
+gru,"ablation: with context columns, seed=1",6,1.4967,1.4658
+gru,"ablation: with context columns, seed=1",7,1.4861,1.4583
+gru,"ablation: with context columns, seed=1",8,1.4787,1.4557
+gru,"ablation: with context columns, seed=1",9,1.4703,1.4504
+gru,"ablation: with context columns, seed=1",10,1.4635,1.4459
+gru,"ablation: with context columns, seed=1",11,1.4586,1.4404
+gru,"ablation: with context columns, seed=1",12,1.4530,1.4453
+gru,"ablation: with context columns, seed=1",13,1.4484,1.4392
+gru,"ablation: with context columns, seed=1",14,1.4450,1.4368
+gru,"ablation: with context columns, seed=1",15,1.4414,1.4362
+gru,"ablation: with context columns, seed=1",16,1.4387,1.4351
+gru,"ablation: with context columns, seed=1",17,1.4364,1.4341
+gru,"ablation: with context columns, seed=1",18,1.4348,1.4341
+gru,"ablation: with context columns, seed=1",19,1.4340,1.4340
+gru,"ablation: with context columns, seed=1",20,1.4333,1.4340
+gru,"ablation: with context columns, seed=2",1,1.9039,1.6185
+gru,"ablation: with context columns, seed=2",2,1.6144,1.5443
+gru,"ablation: with context columns, seed=2",3,1.5644,1.5100
+gru,"ablation: with context columns, seed=2",4,1.5316,1.4855
+gru,"ablation: with context columns, seed=2",5,1.5118,1.4717
+gru,"ablation: with context columns, seed=2",6,1.4960,1.4693
+gru,"ablation: with context columns, seed=2",7,1.4859,1.4544
+gru,"ablation: with context columns, seed=2",8,1.4764,1.4491
+gru,"ablation: with context columns, seed=2",9,1.4694,1.4461
+gru,"ablation: with context columns, seed=2",10,1.4628,1.4416
+gru,"ablation: with context columns, seed=2",11,1.4570,1.4419
+gru,"ablation: with context columns, seed=2",12,1.4528,1.4382
+gru,"ablation: with context columns, seed=2",13,1.4478,1.4378
+gru,"ablation: with context columns, seed=2",14,1.4437,1.4355
+gru,"ablation: with context columns, seed=2",15,1.4400,1.4360
+gru,"ablation: with context columns, seed=2",16,1.4375,1.4338
+gru,"ablation: with context columns, seed=2",17,1.4354,1.4346
+gru,"ablation: with context columns, seed=2",18,1.4337,1.4332
+gru,"ablation: with context columns, seed=2",19,1.4326,1.4326
+gru,"ablation: with context columns, seed=2",20,1.4326,1.4328
+transformer,"ablation: with context columns, seed=42",1,2.0267,1.7691
+transformer,"ablation: with context columns, seed=42",2,1.7720,1.7054
+transformer,"ablation: with context columns, seed=42",3,1.7042,1.6314
+transformer,"ablation: with context columns, seed=42",4,1.6411,1.5739
+transformer,"ablation: with context columns, seed=42",5,1.5961,1.5379
+transformer,"ablation: with context columns, seed=42",6,1.5705,1.5248
+transformer,"ablation: with context columns, seed=42",7,1.5572,1.5040
+transformer,"ablation: with context columns, seed=42",8,1.5427,1.4972
+transformer,"ablation: with context columns, seed=42",9,1.5326,1.4889
+transformer,"ablation: with context columns, seed=42",10,1.5238,1.4758
+transformer,"ablation: with context columns, seed=42",11,1.5170,1.4805
+transformer,"ablation: with context columns, seed=42",12,1.5095,1.4711
+transformer,"ablation: with context columns, seed=42",13,1.5043,1.4617
+transformer,"ablation: with context columns, seed=42",14,1.4989,1.4656
+transformer,"ablation: with context columns, seed=42",15,1.4954,1.4535
+transformer,"ablation: with context columns, seed=42",16,1.4908,1.4526
+transformer,"ablation: with context columns, seed=42",17,1.4876,1.4500
+transformer,"ablation: with context columns, seed=42",18,1.4839,1.4498
+transformer,"ablation: with context columns, seed=42",19,1.4801,1.4499
+transformer,"ablation: with context columns, seed=42",20,1.4769,1.4457
+transformer,"ablation: with context columns, seed=42",21,1.4747,1.4404
+transformer,"ablation: with context columns, seed=42",22,1.4715,1.4401
+transformer,"ablation: with context columns, seed=42",23,1.4698,1.4385
+transformer,"ablation: with context columns, seed=42",24,1.4677,1.4384
+transformer,"ablation: with context columns, seed=42",25,1.4648,1.4374
+transformer,"ablation: with context columns, seed=42",26,1.4624,1.4333
+transformer,"ablation: with context columns, seed=42",27,1.4610,1.4343
+transformer,"ablation: with context columns, seed=42",28,1.4587,1.4335
+transformer,"ablation: with context columns, seed=42",29,1.4572,1.4327
+transformer,"ablation: with context columns, seed=42",30,1.4559,1.4311
+transformer,"ablation: with context columns, seed=42",31,1.4534,1.4306
+transformer,"ablation: with context columns, seed=42",32,1.4524,1.4314
+transformer,"ablation: with context columns, seed=42",33,1.4518,1.4313
+transformer,"ablation: with context columns, seed=42",34,1.4508,1.4304
+transformer,"ablation: with context columns, seed=42",35,1.4499,1.4294
+transformer,"ablation: with context columns, seed=42",36,1.4494,1.4299
+transformer,"ablation: with context columns, seed=42",37,1.4489,1.4295
+transformer,"ablation: with context columns, seed=42",38,1.4480,1.4295
+transformer,"ablation: with context columns, seed=42",39,1.4484,1.4295
+transformer,"ablation: with context columns, seed=42",40,1.4478,1.4295
+transformer,"ablation: with context columns, seed=1",1,2.0410,1.7603
+transformer,"ablation: with context columns, seed=1",2,1.7677,1.7007
+transformer,"ablation: with context columns, seed=1",3,1.6999,1.6410
+transformer,"ablation: with context columns, seed=1",4,1.6361,1.5758
+transformer,"ablation: with context columns, seed=1",5,1.5956,1.5412
+transformer,"ablation: with context columns, seed=1",6,1.5716,1.5173
+transformer,"ablation: with context columns, seed=1",7,1.5546,1.5089
+transformer,"ablation: with context columns, seed=1",8,1.5411,1.4917
+transformer,"ablation: with context columns, seed=1",9,1.5310,1.4934
+transformer,"ablation: with context columns, seed=1",10,1.5219,1.4749
+transformer,"ablation: with context columns, seed=1",11,1.5140,1.4688
+transformer,"ablation: with context columns, seed=1",12,1.5068,1.4664
+transformer,"ablation: with context columns, seed=1",13,1.5013,1.4580
+transformer,"ablation: with context columns, seed=1",14,1.4975,1.4564
+transformer,"ablation: with context columns, seed=1",15,1.4922,1.4562
+transformer,"ablation: with context columns, seed=1",16,1.4894,1.4513
+transformer,"ablation: with context columns, seed=1",17,1.4862,1.4541
+transformer,"ablation: with context columns, seed=1",18,1.4827,1.4474
+transformer,"ablation: with context columns, seed=1",19,1.4804,1.4472
+transformer,"ablation: with context columns, seed=1",20,1.4773,1.4442
+transformer,"ablation: with context columns, seed=1",21,1.4737,1.4424
+transformer,"ablation: with context columns, seed=1",22,1.4732,1.4409
+transformer,"ablation: with context columns, seed=1",23,1.4696,1.4392
+transformer,"ablation: with context columns, seed=1",24,1.4673,1.4371
+transformer,"ablation: with context columns, seed=1",25,1.4650,1.4366
+transformer,"ablation: with context columns, seed=1",26,1.4628,1.4364
+transformer,"ablation: with context columns, seed=1",27,1.4613,1.4319
+transformer,"ablation: with context columns, seed=1",28,1.4590,1.4327
+transformer,"ablation: with context columns, seed=1",29,1.4577,1.4331
+transformer,"ablation: with context columns, seed=1",30,1.4552,1.4314
+transformer,"ablation: with context columns, seed=1",31,1.4545,1.4318
+transformer,"ablation: with context columns, seed=1",32,1.4529,1.4302
+transformer,"ablation: with context columns, seed=1",33,1.4519,1.4306
+transformer,"ablation: with context columns, seed=1",34,1.4508,1.4310
+transformer,"ablation: with context columns, seed=1",35,1.4498,1.4307
+transformer,"ablation: with context columns, seed=1",36,1.4492,1.4305
+transformer,"ablation: with context columns, seed=1",37,1.4486,1.4299
+transformer,"ablation: with context columns, seed=1",38,1.4487,1.4301
+transformer,"ablation: with context columns, seed=1",39,1.4483,1.4301
+transformer,"ablation: with context columns, seed=1",40,1.4479,1.4301
+transformer,"ablation: with context columns, seed=2",1,2.0233,1.7626
+transformer,"ablation: with context columns, seed=2",2,1.7680,1.7041
+transformer,"ablation: with context columns, seed=2",3,1.6992,1.6376
+transformer,"ablation: with context columns, seed=2",4,1.6340,1.5684
+transformer,"ablation: with context columns, seed=2",5,1.5925,1.5413
+transformer,"ablation: with context columns, seed=2",6,1.5682,1.5153
+transformer,"ablation: with context columns, seed=2",7,1.5506,1.5003
+transformer,"ablation: with context columns, seed=2",8,1.5377,1.5002
+transformer,"ablation: with context columns, seed=2",9,1.5272,1.4790
+transformer,"ablation: with context columns, seed=2",10,1.5202,1.4765
+transformer,"ablation: with context columns, seed=2",11,1.5110,1.4755
+transformer,"ablation: with context columns, seed=2",12,1.5066,1.4620
+transformer,"ablation: with context columns, seed=2",13,1.5012,1.4671
+transformer,"ablation: with context columns, seed=2",14,1.4960,1.4561
+transformer,"ablation: with context columns, seed=2",15,1.4928,1.4528
+transformer,"ablation: with context columns, seed=2",16,1.4892,1.4549
+transformer,"ablation: with context columns, seed=2",17,1.4847,1.4501
+transformer,"ablation: with context columns, seed=2",18,1.4813,1.4491
+transformer,"ablation: with context columns, seed=2",19,1.4791,1.4411
+transformer,"ablation: with context columns, seed=2",20,1.4755,1.4446
+transformer,"ablation: with context columns, seed=2",21,1.4733,1.4386
+transformer,"ablation: with context columns, seed=2",22,1.4710,1.4374
+transformer,"ablation: with context columns, seed=2",23,1.4679,1.4380
+transformer,"ablation: with context columns, seed=2",24,1.4657,1.4352
+transformer,"ablation: with context columns, seed=2",25,1.4632,1.4359
+transformer,"ablation: with context columns, seed=2",26,1.4617,1.4334
+transformer,"ablation: with context columns, seed=2",27,1.4599,1.4334
+transformer,"ablation: with context columns, seed=2",28,1.4573,1.4322
+transformer,"ablation: with context columns, seed=2",29,1.4568,1.4315
+transformer,"ablation: with context columns, seed=2",30,1.4550,1.4315
+transformer,"ablation: with context columns, seed=2",31,1.4528,1.4309
+transformer,"ablation: with context columns, seed=2",32,1.4522,1.4300
+transformer,"ablation: with context columns, seed=2",33,1.4503,1.4292
+transformer,"ablation: with context columns, seed=2",34,1.4501,1.4293
+transformer,"ablation: with context columns, seed=2",35,1.4486,1.4297
+transformer,"ablation: with context columns, seed=2",36,1.4482,1.4299
+transformer,"ablation: with context columns, seed=2",37,1.4465,1.4296
+transformer,"ablation: with context columns, seed=2",38,1.4468,1.4292
+transformer,"ablation: with context columns, seed=2",39,1.4467,1.4293
+transformer,"ablation: with context columns, seed=2",40,1.4464,1.4294
+gru,"final, seed=42",1,1.7913,1.5745
+gru,"final, seed=42",2,1.5758,1.5278
+gru,"final, seed=42",3,1.5329,1.4836
+gru,"final, seed=42",4,1.5070,1.4769
+gru,"final, seed=42",5,1.4926,1.4561
+gru,"final, seed=42",6,1.4813,1.4508
+gru,"final, seed=42",7,1.4722,1.4448
+gru,"final, seed=42",8,1.4657,1.4419
+gru,"final, seed=42",9,1.4588,1.4383
+gru,"final, seed=42",10,1.4538,1.4390
+gru,"final, seed=42",11,1.4485,1.4322
+gru,"final, seed=42",12,1.4436,1.4332
+gru,"final, seed=42",13,1.4398,1.4309
+gru,"final, seed=42",14,1.4362,1.4314
+gru,"final, seed=42",15,1.4328,1.4288
+gru,"final, seed=42",16,1.4309,1.4284
+gru,"final, seed=42",17,1.4288,1.4282
+gru,"final, seed=42",18,1.4270,1.4273
+gru,"final, seed=42",19,1.4265,1.4276
+gru,"final, seed=42",20,1.4252,1.4276
+gru,"final, seed=1",1,1.8132,1.5770
+gru,"final, seed=1",2,1.5768,1.5211
+gru,"final, seed=1",3,1.5321,1.4843
+gru,"final, seed=1",4,1.5072,1.4769
+gru,"final, seed=1",5,1.4914,1.4558
+gru,"final, seed=1",6,1.4804,1.4513
+gru,"final, seed=1",7,1.4711,1.4496
+gru,"final, seed=1",8,1.4655,1.4434
+gru,"final, seed=1",9,1.4578,1.4385
+gru,"final, seed=1",10,1.4527,1.4378
+gru,"final, seed=1",11,1.4479,1.4337
+gru,"final, seed=1",12,1.4435,1.4332
+gru,"final, seed=1",13,1.4395,1.4319
+gru,"final, seed=1",14,1.4357,1.4301
+gru,"final, seed=1",15,1.4327,1.4289
+gru,"final, seed=1",16,1.4304,1.4288
+gru,"final, seed=1",17,1.4288,1.4280
+gru,"final, seed=1",18,1.4270,1.4279
+gru,"final, seed=1",19,1.4262,1.4276
+gru,"final, seed=1",20,1.4259,1.4278
+gru,"final, seed=2",1,1.7800,1.5750
+gru,"final, seed=2",2,1.5757,1.5116
+gru,"final, seed=2",3,1.5326,1.4919
+gru,"final, seed=2",4,1.5089,1.4677
+gru,"final, seed=2",5,1.4922,1.4593
+gru,"final, seed=2",6,1.4809,1.4514
+gru,"final, seed=2",7,1.4733,1.4499
+gru,"final, seed=2",8,1.4671,1.4462
+gru,"final, seed=2",9,1.4603,1.4392
+gru,"final, seed=2",10,1.4540,1.4350
+gru,"final, seed=2",11,1.4489,1.4367
+gru,"final, seed=2",12,1.4452,1.4335
+gru,"final, seed=2",13,1.4408,1.4326
+gru,"final, seed=2",14,1.4377,1.4312
+gru,"final, seed=2",15,1.4344,1.4308
+gru,"final, seed=2",16,1.4315,1.4299
+gru,"final, seed=2",17,1.4295,1.4301
+gru,"final, seed=2",18,1.4287,1.4290
+gru,"final, seed=2",19,1.4276,1.4290
+gru,"final, seed=2",20,1.4271,1.4290
+transformer,"final, seed=42",1,1.9131,1.7353
+transformer,"final, seed=42",2,1.7270,1.6774
+transformer,"final, seed=42",3,1.6551,1.5829
+transformer,"final, seed=42",4,1.6011,1.5393
+transformer,"final, seed=42",5,1.5699,1.5156
+transformer,"final, seed=42",6,1.5503,1.5061
+transformer,"final, seed=42",7,1.5389,1.4910
+transformer,"final, seed=42",8,1.5266,1.4813
+transformer,"final, seed=42",9,1.5189,1.4736
+transformer,"final, seed=42",10,1.5104,1.4704
+transformer,"final, seed=42",11,1.5045,1.4709
+transformer,"final, seed=42",12,1.4994,1.4616
+transformer,"final, seed=42",13,1.4938,1.4537
+transformer,"final, seed=42",14,1.4885,1.4521
+transformer,"final, seed=42",15,1.4862,1.4476
+transformer,"final, seed=42",16,1.4819,1.4445
+transformer,"final, seed=42",17,1.4790,1.4435
+transformer,"final, seed=42",18,1.4767,1.4404
+transformer,"final, seed=42",19,1.4729,1.4403
+transformer,"final, seed=42",20,1.4703,1.4397
+transformer,"final, seed=42",21,1.4683,1.4338
+transformer,"final, seed=42",22,1.4656,1.4324
+transformer,"final, seed=42",23,1.4634,1.4326
+transformer,"final, seed=42",24,1.4619,1.4309
+transformer,"final, seed=42",25,1.4596,1.4303
+transformer,"final, seed=42",26,1.4576,1.4284
+transformer,"final, seed=42",27,1.4560,1.4274
+transformer,"final, seed=42",28,1.4540,1.4270
+transformer,"final, seed=42",29,1.4523,1.4266
+transformer,"final, seed=42",30,1.4515,1.4247
+transformer,"final, seed=42",31,1.4485,1.4244
+transformer,"final, seed=42",32,1.4484,1.4254
+transformer,"final, seed=42",33,1.4473,1.4237
+transformer,"final, seed=42",34,1.4465,1.4236
+transformer,"final, seed=42",35,1.4461,1.4224
+transformer,"final, seed=42",36,1.4455,1.4230
+transformer,"final, seed=42",37,1.4446,1.4225
+transformer,"final, seed=42",38,1.4438,1.4227
+transformer,"final, seed=42",39,1.4440,1.4226
+transformer,"final, seed=42",40,1.4439,1.4226
+transformer,"final, seed=1",1,1.9128,1.7302
+transformer,"final, seed=1",2,1.7267,1.6840
+transformer,"final, seed=1",3,1.6567,1.6089
+transformer,"final, seed=1",4,1.6032,1.5429
+transformer,"final, seed=1",5,1.5719,1.5258
+transformer,"final, seed=1",6,1.5551,1.5165
+transformer,"final, seed=1",7,1.5431,1.4975
+transformer,"final, seed=1",8,1.5309,1.4924
+transformer,"final, seed=1",9,1.5233,1.4841
+transformer,"final, seed=1",10,1.5129,1.4671
+transformer,"final, seed=1",11,1.5060,1.4601
+transformer,"final, seed=1",12,1.4990,1.4570
+transformer,"final, seed=1",13,1.4938,1.4585
+transformer,"final, seed=1",14,1.4906,1.4536
+transformer,"final, seed=1",15,1.4849,1.4492
+transformer,"final, seed=1",16,1.4818,1.4498
+transformer,"final, seed=1",17,1.4796,1.4445
+transformer,"final, seed=1",18,1.4758,1.4388
+transformer,"final, seed=1",19,1.4736,1.4412
+transformer,"final, seed=1",20,1.4708,1.4388
+transformer,"final, seed=1",21,1.4666,1.4332
+transformer,"final, seed=1",22,1.4655,1.4328
+transformer,"final, seed=1",23,1.4635,1.4315
+transformer,"final, seed=1",24,1.4607,1.4288
+transformer,"final, seed=1",25,1.4583,1.4286
+transformer,"final, seed=1",26,1.4567,1.4289
+transformer,"final, seed=1",27,1.4556,1.4259
+transformer,"final, seed=1",28,1.4533,1.4247
+transformer,"final, seed=1",29,1.4516,1.4254
+transformer,"final, seed=1",30,1.4495,1.4236
+transformer,"final, seed=1",31,1.4487,1.4239
+transformer,"final, seed=1",32,1.4478,1.4227
+transformer,"final, seed=1",33,1.4466,1.4224
+transformer,"final, seed=1",34,1.4459,1.4219
+transformer,"final, seed=1",35,1.4451,1.4217
+transformer,"final, seed=1",36,1.4439,1.4217
+transformer,"final, seed=1",37,1.4430,1.4214
+transformer,"final, seed=1",38,1.4434,1.4214
+transformer,"final, seed=1",39,1.4435,1.4213
+transformer,"final, seed=1",40,1.4426,1.4212
+transformer,"final, seed=2",1,1.9122,1.7327
+transformer,"final, seed=2",2,1.7259,1.6720
+transformer,"final, seed=2",3,1.6559,1.5888
+transformer,"final, seed=2",4,1.6024,1.5445
+transformer,"final, seed=2",5,1.5705,1.5256
+transformer,"final, seed=2",6,1.5540,1.5025
+transformer,"final, seed=2",7,1.5381,1.4892
+transformer,"final, seed=2",8,1.5279,1.4920
+transformer,"final, seed=2",9,1.5194,1.4715
+transformer,"final, seed=2",10,1.5124,1.4738
+transformer,"final, seed=2",11,1.5036,1.4639
+transformer,"final, seed=2",12,1.4992,1.4610
+transformer,"final, seed=2",13,1.4937,1.4520
+transformer,"final, seed=2",14,1.4891,1.4490
+transformer,"final, seed=2",15,1.4856,1.4445
+transformer,"final, seed=2",16,1.4814,1.4462
+transformer,"final, seed=2",17,1.4778,1.4426
+transformer,"final, seed=2",18,1.4751,1.4393
+transformer,"final, seed=2",19,1.4729,1.4374
+transformer,"final, seed=2",20,1.4686,1.4361
+transformer,"final, seed=2",21,1.4669,1.4325
+transformer,"final, seed=2",22,1.4647,1.4291
+transformer,"final, seed=2",23,1.4619,1.4295
+transformer,"final, seed=2",24,1.4598,1.4295
+transformer,"final, seed=2",25,1.4575,1.4274
+transformer,"final, seed=2",26,1.4560,1.4261
+transformer,"final, seed=2",27,1.4542,1.4249
+transformer,"final, seed=2",28,1.4519,1.4234
+transformer,"final, seed=2",29,1.4510,1.4232
+transformer,"final, seed=2",30,1.4492,1.4231
+transformer,"final, seed=2",31,1.4478,1.4230
+transformer,"final, seed=2",32,1.4468,1.4219
+transformer,"final, seed=2",33,1.4456,1.4209
+transformer,"final, seed=2",34,1.4451,1.4220
+transformer,"final, seed=2",35,1.4440,1.4208
+transformer,"final, seed=2",36,1.4433,1.4212
+transformer,"final, seed=2",37,1.4420,1.4212
+transformer,"final, seed=2",38,1.4420,1.4209
+transformer,"final, seed=2",39,1.4421,1.4209
+transformer,"final, seed=2",40,1.4418,1.4209
+gru,"ablation: no sensors, seed=42",1,1.8113,1.5792
+gru,"ablation: no sensors, seed=42",2,1.5840,1.5252
+gru,"ablation: no sensors, seed=42",3,1.5419,1.4981
+gru,"ablation: no sensors, seed=42",4,1.5186,1.4845
+gru,"ablation: no sensors, seed=42",5,1.5052,1.4700
+gru,"ablation: no sensors, seed=42",6,1.4959,1.4622
+gru,"ablation: no sensors, seed=42",7,1.4853,1.4571
+gru,"ablation: no sensors, seed=42",8,1.4798,1.4557
+gru,"ablation: no sensors, seed=42",9,1.4742,1.4546
+gru,"ablation: no sensors, seed=42",10,1.4689,1.4491
+gru,"ablation: no sensors, seed=42",11,1.4637,1.4491
+gru,"ablation: no sensors, seed=42",12,1.4600,1.4445
+gru,"ablation: no sensors, seed=42",13,1.4559,1.4435
+gru,"ablation: no sensors, seed=42",14,1.4528,1.4428
+gru,"ablation: no sensors, seed=42",15,1.4506,1.4414
+gru,"ablation: no sensors, seed=42",16,1.4484,1.4406
+gru,"ablation: no sensors, seed=42",17,1.4463,1.4399
+gru,"ablation: no sensors, seed=42",18,1.4450,1.4398
+gru,"ablation: no sensors, seed=42",19,1.4444,1.4399
+gru,"ablation: no sensors, seed=42",20,1.4435,1.4400
+gru,"ablation: no time gaps, seed=42",1,1.8045,1.5751
+gru,"ablation: no time gaps, seed=42",2,1.5778,1.5130
+gru,"ablation: no time gaps, seed=42",3,1.5378,1.4939
+gru,"ablation: no time gaps, seed=42",4,1.5165,1.4780
+gru,"ablation: no time gaps, seed=42",5,1.5030,1.4652
+gru,"ablation: no time gaps, seed=42",6,1.4928,1.4609
+gru,"ablation: no time gaps, seed=42",7,1.4847,1.4555
+gru,"ablation: no time gaps, seed=42",8,1.4789,1.4574
+gru,"ablation: no time gaps, seed=42",9,1.4721,1.4534
+gru,"ablation: no time gaps, seed=42",10,1.4682,1.4496
+gru,"ablation: no time gaps, seed=42",11,1.4629,1.4468
+gru,"ablation: no time gaps, seed=42",12,1.4588,1.4475
+gru,"ablation: no time gaps, seed=42",13,1.4551,1.4444
+gru,"ablation: no time gaps, seed=42",14,1.4517,1.4452
+gru,"ablation: no time gaps, seed=42",15,1.4489,1.4439
+gru,"ablation: no time gaps, seed=42",16,1.4465,1.4438
+gru,"ablation: no time gaps, seed=42",17,1.4450,1.4428
+gru,"ablation: no time gaps, seed=42",18,1.4435,1.4429
+gru,"ablation: no time gaps, seed=42",19,1.4430,1.4425
+gru,"ablation: no time gaps, seed=42",20,1.4421,1.4426
+gru,"ablation: event types only, seed=42",1,1.7873,1.5798
+gru,"ablation: event types only, seed=42",2,1.5861,1.5284
+gru,"ablation: event types only, seed=42",3,1.5486,1.5131
+gru,"ablation: event types only, seed=42",4,1.5298,1.4904
+gru,"ablation: event types only, seed=42",5,1.5166,1.4816
+gru,"ablation: event types only, seed=42",6,1.5077,1.4756
+gru,"ablation: event types only, seed=42",7,1.5001,1.4715
+gru,"ablation: event types only, seed=42",8,1.4954,1.4700
+gru,"ablation: event types only, seed=42",9,1.4897,1.4686
+gru,"ablation: event types only, seed=42",10,1.4857,1.4651
+gru,"ablation: event types only, seed=42",11,1.4817,1.4614
+gru,"ablation: event types only, seed=42",12,1.4779,1.4633
+gru,"ablation: event types only, seed=42",13,1.4755,1.4594
+gru,"ablation: event types only, seed=42",14,1.4717,1.4585
+gru,"ablation: event types only, seed=42",15,1.4699,1.4579
+gru,"ablation: event types only, seed=42",16,1.4681,1.4569
+gru,"ablation: event types only, seed=42",17,1.4666,1.4569
+gru,"ablation: event types only, seed=42",18,1.4652,1.4563
+gru,"ablation: event types only, seed=42",19,1.4647,1.4566
+gru,"ablation: event types only, seed=42",20,1.4639,1.4566
+gru,"ablation: with recency inputs, seed=42",1,1.8047,1.5741
+gru,"ablation: with recency inputs, seed=42",2,1.5759,1.5125
+gru,"ablation: with recency inputs, seed=42",3,1.5335,1.4909
+gru,"ablation: with recency inputs, seed=42",4,1.5102,1.4765
+gru,"ablation: with recency inputs, seed=42",5,1.4938,1.4580
+gru,"ablation: with recency inputs, seed=42",6,1.4833,1.4543
+gru,"ablation: with recency inputs, seed=42",7,1.4737,1.4448
+gru,"ablation: with recency inputs, seed=42",8,1.4667,1.4443
+gru,"ablation: with recency inputs, seed=42",9,1.4599,1.4404
+gru,"ablation: with recency inputs, seed=42",10,1.4548,1.4368
+gru,"ablation: with recency inputs, seed=42",11,1.4492,1.4331
+gru,"ablation: with recency inputs, seed=42",12,1.4444,1.4350
+gru,"ablation: with recency inputs, seed=42",13,1.4407,1.4307
+gru,"ablation: with recency inputs, seed=42",14,1.4366,1.4319
+gru,"ablation: with recency inputs, seed=42",15,1.4337,1.4289
+gru,"ablation: with recency inputs, seed=42",16,1.4313,1.4298
+gru,"ablation: with recency inputs, seed=42",17,1.4293,1.4279
+gru,"ablation: with recency inputs, seed=42",18,1.4276,1.4285
+gru,"ablation: with recency inputs, seed=42",19,1.4268,1.4279
+gru,"ablation: with recency inputs, seed=42",20,1.4261,1.4280
+gru,"ablation: one target per history, seed=42",1,1.8521,1.7075
+gru,"ablation: one target per history, seed=42",2,1.7359,1.6953
+gru,"ablation: one target per history, seed=42",3,1.6850,1.6734
+gru,"ablation: one target per history, seed=42",4,1.6684,1.6360
+gru,"ablation: one target per history, seed=42",5,1.6501,1.6222
+gru,"ablation: one target per history, seed=42",6,1.6658,1.6118
+gru,"ablation: one target per history, seed=42",7,1.6471,1.6340
+gru,"ablation: one target per history, seed=42",8,1.6308,1.5978
+gru,"ablation: one target per history, seed=42",9,1.6271,1.5934
+gru,"ablation: one target per history, seed=42",10,1.6116,1.5781
+gru,"ablation: one target per history, seed=42",11,1.6174,1.5818
+gru,"ablation: one target per history, seed=42",12,1.6084,1.5644
+gru,"ablation: one target per history, seed=42",13,1.5897,1.5671
+gru,"ablation: one target per history, seed=42",14,1.5904,1.5523
+gru,"ablation: one target per history, seed=42",15,1.5775,1.5431
+gru,"ablation: one target per history, seed=42",16,1.5511,1.5414
+gru,"ablation: one target per history, seed=42",17,1.5473,1.5342
+gru,"ablation: one target per history, seed=42",18,1.5638,1.5318
+gru,"ablation: one target per history, seed=42",19,1.5685,1.5310
+gru,"ablation: one target per history, seed=42",20,1.5632,1.5304
+transformer,"ablation: absolute positions, seed=42",1,2.0296,1.7642
+transformer,"ablation: absolute positions, seed=42",2,1.7499,1.7031
+transformer,"ablation: absolute positions, seed=42",3,1.6785,1.6083
+transformer,"ablation: absolute positions, seed=42",4,1.6212,1.5680
+transformer,"ablation: absolute positions, seed=42",5,1.5917,1.5630
+transformer,"ablation: absolute positions, seed=42",6,1.5759,1.5379
+transformer,"ablation: absolute positions, seed=42",7,1.5656,1.5250
+transformer,"ablation: absolute positions, seed=42",8,1.5562,1.5294
+transformer,"ablation: absolute positions, seed=42",9,1.5501,1.5258
+transformer,"ablation: absolute positions, seed=42",10,1.5435,1.5099
+transformer,"ablation: absolute positions, seed=42",11,1.5389,1.5176
+transformer,"ablation: absolute positions, seed=42",12,1.5337,1.5034
+transformer,"ablation: absolute positions, seed=42",13,1.5288,1.4983
+transformer,"ablation: absolute positions, seed=42",14,1.5251,1.4989
+transformer,"ablation: absolute positions, seed=42",15,1.5214,1.5103
+transformer,"ablation: absolute positions, seed=42",16,1.5169,1.5013
+transformer,"ablation: absolute positions, seed=42",17,1.5141,1.4952
+transformer,"ablation: absolute positions, seed=42",18,1.5105,1.4907
+transformer,"ablation: absolute positions, seed=42",19,1.5068,1.4912
+transformer,"ablation: absolute positions, seed=42",20,1.5027,1.4859
+transformer,"ablation: absolute positions, seed=42",21,1.5010,1.4865
+transformer,"ablation: absolute positions, seed=42",22,1.4971,1.4881
+transformer,"ablation: absolute positions, seed=42",23,1.4949,1.4832
+transformer,"ablation: absolute positions, seed=42",24,1.4919,1.4860
+transformer,"ablation: absolute positions, seed=42",25,1.4889,1.4849
+transformer,"ablation: absolute positions, seed=42",26,1.4861,1.4851
+transformer,"ablation: absolute positions, seed=42",27,1.4835,1.4837
+transformer,"ablation: absolute positions, seed=42",28,1.4809,1.4842
+transformer,"ablation: absolute positions, seed=42",29,1.4786,1.4797
+transformer,"ablation: absolute positions, seed=42",30,1.4767,1.4803
+transformer,"ablation: absolute positions, seed=42",31,1.4739,1.4842
+transformer,"ablation: absolute positions, seed=42",32,1.4721,1.4808
+transformer,"ablation: absolute positions, seed=42",33,1.4715,1.4812
+transformer,"ablation: absolute positions, seed=42",34,1.4699,1.4828
+transformer,"ablation: absolute positions, seed=42",35,1.4690,1.4805
+transformer,"ablation: absolute positions, seed=42",36,1.4684,1.4819
+transformer,"ablation: absolute positions, seed=42",37,1.4673,1.4814
+transformer,"ablation: absolute positions, seed=42",38,1.4663,1.4811
+transformer,"ablation: absolute positions, seed=42",39,1.4671,1.4812
+transformer,"ablation: absolute positions, seed=42",40,1.4666,1.4813
+gru,"ablation: no sensors, seed=1",1,1.7753,1.5791
+gru,"ablation: no sensors, seed=1",2,1.5875,1.5308
+gru,"ablation: no sensors, seed=1",3,1.5395,1.4945
+gru,"ablation: no sensors, seed=1",4,1.5185,1.4775
+gru,"ablation: no sensors, seed=1",5,1.5036,1.4676
+gru,"ablation: no sensors, seed=1",6,1.4926,1.4620
+gru,"ablation: no sensors, seed=1",7,1.4851,1.4604
+gru,"ablation: no sensors, seed=1",8,1.4787,1.4511
+gru,"ablation: no sensors, seed=1",9,1.4718,1.4505
+gru,"ablation: no sensors, seed=1",10,1.4672,1.4483
+gru,"ablation: no sensors, seed=1",11,1.4633,1.4441
+gru,"ablation: no sensors, seed=1",12,1.4584,1.4453
+gru,"ablation: no sensors, seed=1",13,1.4552,1.4424
+gru,"ablation: no sensors, seed=1",14,1.4518,1.4412
+gru,"ablation: no sensors, seed=1",15,1.4490,1.4399
+gru,"ablation: no sensors, seed=1",16,1.4471,1.4409
+gru,"ablation: no sensors, seed=1",17,1.4456,1.4389
+gru,"ablation: no sensors, seed=1",18,1.4440,1.4392
+gru,"ablation: no sensors, seed=1",19,1.4432,1.4390
+gru,"ablation: no sensors, seed=1",20,1.4428,1.4388
+gru,"ablation: no time gaps, seed=1",1,1.7959,1.5768
+gru,"ablation: no time gaps, seed=1",2,1.5780,1.5249
+gru,"ablation: no time gaps, seed=1",3,1.5368,1.4923
+gru,"ablation: no time gaps, seed=1",4,1.5146,1.4807
+gru,"ablation: no time gaps, seed=1",5,1.5023,1.4678
+gru,"ablation: no time gaps, seed=1",6,1.4921,1.4672
+gru,"ablation: no time gaps, seed=1",7,1.4851,1.4552
+gru,"ablation: no time gaps, seed=1",8,1.4788,1.4561
+gru,"ablation: no time gaps, seed=1",9,1.4725,1.4521
+gru,"ablation: no time gaps, seed=1",10,1.4675,1.4487
+gru,"ablation: no time gaps, seed=1",11,1.4626,1.4470
+gru,"ablation: no time gaps, seed=1",12,1.4587,1.4473
+gru,"ablation: no time gaps, seed=1",13,1.4558,1.4436
+gru,"ablation: no time gaps, seed=1",14,1.4524,1.4428
+gru,"ablation: no time gaps, seed=1",15,1.4494,1.4420
+gru,"ablation: no time gaps, seed=1",16,1.4473,1.4415
+gru,"ablation: no time gaps, seed=1",17,1.4453,1.4412
+gru,"ablation: no time gaps, seed=1",18,1.4439,1.4408
+gru,"ablation: no time gaps, seed=1",19,1.4436,1.4410
+gru,"ablation: no time gaps, seed=1",20,1.4430,1.4408
+gru,"ablation: event types only, seed=1",1,1.7956,1.5797
+gru,"ablation: event types only, seed=1",2,1.5850,1.5423
+gru,"ablation: event types only, seed=1",3,1.5478,1.5026
+gru,"ablation: event types only, seed=1",4,1.5279,1.4939
+gru,"ablation: event types only, seed=1",5,1.5142,1.4790
+gru,"ablation: event types only, seed=1",6,1.5055,1.4801
+gru,"ablation: event types only, seed=1",7,1.4988,1.4699
+gru,"ablation: event types only, seed=1",8,1.4941,1.4665
+gru,"ablation: event types only, seed=1",9,1.4874,1.4647
+gru,"ablation: event types only, seed=1",10,1.4832,1.4631
+gru,"ablation: event types only, seed=1",11,1.4799,1.4600
+gru,"ablation: event types only, seed=1",12,1.4765,1.4615
+gru,"ablation: event types only, seed=1",13,1.4734,1.4587
+gru,"ablation: event types only, seed=1",14,1.4709,1.4583
+gru,"ablation: event types only, seed=1",15,1.4681,1.4570
+gru,"ablation: event types only, seed=1",16,1.4668,1.4561
+gru,"ablation: event types only, seed=1",17,1.4650,1.4559
+gru,"ablation: event types only, seed=1",18,1.4638,1.4555
+gru,"ablation: event types only, seed=1",19,1.4633,1.4556
+gru,"ablation: event types only, seed=1",20,1.4626,1.4553
+gru,"ablation: with recency inputs, seed=1",1,1.7727,1.5736
+gru,"ablation: with recency inputs, seed=1",2,1.5744,1.5422
+gru,"ablation: with recency inputs, seed=1",3,1.5357,1.4825
+gru,"ablation: with recency inputs, seed=1",4,1.5091,1.4748
+gru,"ablation: with recency inputs, seed=1",5,1.4925,1.4571
+gru,"ablation: with recency inputs, seed=1",6,1.4801,1.4479
+gru,"ablation: with recency inputs, seed=1",7,1.4722,1.4485
+gru,"ablation: with recency inputs, seed=1",8,1.4650,1.4424
+gru,"ablation: with recency inputs, seed=1",9,1.4586,1.4378
+gru,"ablation: with recency inputs, seed=1",10,1.4526,1.4362
+gru,"ablation: with recency inputs, seed=1",11,1.4478,1.4325
+gru,"ablation: with recency inputs, seed=1",12,1.4438,1.4339
+gru,"ablation: with recency inputs, seed=1",13,1.4394,1.4310
+gru,"ablation: with recency inputs, seed=1",14,1.4360,1.4296
+gru,"ablation: with recency inputs, seed=1",15,1.4329,1.4293
+gru,"ablation: with recency inputs, seed=1",16,1.4307,1.4281
+gru,"ablation: with recency inputs, seed=1",17,1.4286,1.4274
+gru,"ablation: with recency inputs, seed=1",18,1.4271,1.4276
+gru,"ablation: with recency inputs, seed=1",19,1.4264,1.4274
+gru,"ablation: with recency inputs, seed=1",20,1.4257,1.4274
+gru,"ablation: one target per history, seed=1",1,1.8747,1.7024
+gru,"ablation: one target per history, seed=1",2,1.7011,1.7160
+gru,"ablation: one target per history, seed=1",3,1.6924,1.6566
+gru,"ablation: one target per history, seed=1",4,1.6707,1.6356
+gru,"ablation: one target per history, seed=1",5,1.6811,1.6387
+gru,"ablation: one target per history, seed=1",6,1.6582,1.6420
+gru,"ablation: one target per history, seed=1",7,1.6584,1.5970
+gru,"ablation: one target per history, seed=1",8,1.6330,1.5861
+gru,"ablation: one target per history, seed=1",9,1.6190,1.6086
+gru,"ablation: one target per history, seed=1",10,1.6528,1.5852
+gru,"ablation: one target per history, seed=1",11,1.6243,1.5761
+gru,"ablation: one target per history, seed=1",12,1.5837,1.5810
+gru,"ablation: one target per history, seed=1",13,1.6022,1.5574
+gru,"ablation: one target per history, seed=1",14,1.5568,1.5501
+gru,"ablation: one target per history, seed=1",15,1.5767,1.5424
+gru,"ablation: one target per history, seed=1",16,1.6006,1.5404
+gru,"ablation: one target per history, seed=1",17,1.5625,1.5350
+gru,"ablation: one target per history, seed=1",18,1.5659,1.5330
+gru,"ablation: one target per history, seed=1",19,1.5882,1.5313
+gru,"ablation: one target per history, seed=1",20,1.5608,1.5313
+transformer,"ablation: absolute positions, seed=1",1,2.0286,1.7691
+transformer,"ablation: absolute positions, seed=1",2,1.7522,1.7007
+transformer,"ablation: absolute positions, seed=1",3,1.6798,1.6191
+transformer,"ablation: absolute positions, seed=1",4,1.6203,1.5725
+transformer,"ablation: absolute positions, seed=1",5,1.5932,1.5547
+transformer,"ablation: absolute positions, seed=1",6,1.5776,1.5689
+transformer,"ablation: absolute positions, seed=1",7,1.5666,1.5259
+transformer,"ablation: absolute positions, seed=1",8,1.5564,1.5234
+transformer,"ablation: absolute positions, seed=1",9,1.5509,1.5209
+transformer,"ablation: absolute positions, seed=1",10,1.5432,1.5082
+transformer,"ablation: absolute positions, seed=1",11,1.5379,1.5075
+transformer,"ablation: absolute positions, seed=1",12,1.5320,1.5041
+transformer,"ablation: absolute positions, seed=1",13,1.5275,1.5022
+transformer,"ablation: absolute positions, seed=1",14,1.5242,1.4971
+transformer,"ablation: absolute positions, seed=1",15,1.5192,1.4997
+transformer,"ablation: absolute positions, seed=1",16,1.5166,1.4965
+transformer,"ablation: absolute positions, seed=1",17,1.5135,1.4972
+transformer,"ablation: absolute positions, seed=1",18,1.5102,1.4980
+transformer,"ablation: absolute positions, seed=1",19,1.5071,1.4909
+transformer,"ablation: absolute positions, seed=1",20,1.5035,1.4970
+transformer,"ablation: absolute positions, seed=1",21,1.5005,1.4864
+transformer,"ablation: absolute positions, seed=1",22,1.4985,1.4920
+transformer,"ablation: absolute positions, seed=1",23,1.4947,1.4881
+transformer,"ablation: absolute positions, seed=1",24,1.4919,1.4873
+transformer,"ablation: absolute positions, seed=1",25,1.4887,1.4882
+transformer,"ablation: absolute positions, seed=1",26,1.4861,1.4883
+transformer,"ablation: absolute positions, seed=1",27,1.4847,1.4876
+transformer,"ablation: absolute positions, seed=1",28,1.4807,1.4851
+transformer,"ablation: absolute positions, seed=1",29,1.4793,1.4843
+transformer,"ablation: absolute positions, seed=1",30,1.4765,1.4875
+transformer,"ablation: absolute positions, seed=1",31,1.4747,1.4846
+transformer,"ablation: absolute positions, seed=1",32,1.4727,1.4834
+transformer,"ablation: absolute positions, seed=1",33,1.4718,1.4853
+transformer,"ablation: absolute positions, seed=1",34,1.4703,1.4844
+transformer,"ablation: absolute positions, seed=1",35,1.4688,1.4846
+transformer,"ablation: absolute positions, seed=1",36,1.4678,1.4843
+transformer,"ablation: absolute positions, seed=1",37,1.4675,1.4833
+transformer,"ablation: absolute positions, seed=1",38,1.4668,1.4839
+transformer,"ablation: absolute positions, seed=1",39,1.4673,1.4841
+transformer,"ablation: absolute positions, seed=1",40,1.4663,1.4841
+gru,"ablation: no sensors, seed=2",1,1.7947,1.5797
+gru,"ablation: no sensors, seed=2",2,1.5853,1.5238
+gru,"ablation: no sensors, seed=2",3,1.5434,1.4947
+gru,"ablation: no sensors, seed=2",4,1.5183,1.4805
+gru,"ablation: no sensors, seed=2",5,1.5050,1.4688
+gru,"ablation: no sensors, seed=2",6,1.4938,1.4748
+gru,"ablation: no sensors, seed=2",7,1.4866,1.4594
+gru,"ablation: no sensors, seed=2",8,1.4794,1.4537
+gru,"ablation: no sensors, seed=2",9,1.4738,1.4495
+gru,"ablation: no sensors, seed=2",10,1.4690,1.4469
+gru,"ablation: no sensors, seed=2",11,1.4636,1.4493
+gru,"ablation: no sensors, seed=2",12,1.4599,1.4446
+gru,"ablation: no sensors, seed=2",13,1.4557,1.4437
+gru,"ablation: no sensors, seed=2",14,1.4528,1.4428
+gru,"ablation: no sensors, seed=2",15,1.4502,1.4419
+gru,"ablation: no sensors, seed=2",16,1.4476,1.4409
+gru,"ablation: no sensors, seed=2",17,1.4465,1.4407
+gru,"ablation: no sensors, seed=2",18,1.4450,1.4400
+gru,"ablation: no sensors, seed=2",19,1.4441,1.4394
+gru,"ablation: no sensors, seed=2",20,1.4437,1.4397
+gru,"ablation: no time gaps, seed=2",1,1.8138,1.5779
+gru,"ablation: no time gaps, seed=2",2,1.5781,1.5235
+gru,"ablation: no time gaps, seed=2",3,1.5382,1.4949
+gru,"ablation: no time gaps, seed=2",4,1.5172,1.4767
+gru,"ablation: no time gaps, seed=2",5,1.5031,1.4740
+gru,"ablation: no time gaps, seed=2",6,1.4938,1.4682
+gru,"ablation: no time gaps, seed=2",7,1.4864,1.4585
+gru,"ablation: no time gaps, seed=2",8,1.4796,1.4527
+gru,"ablation: no time gaps, seed=2",9,1.4745,1.4521
+gru,"ablation: no time gaps, seed=2",10,1.4690,1.4473
+gru,"ablation: no time gaps, seed=2",11,1.4649,1.4489
+gru,"ablation: no time gaps, seed=2",12,1.4607,1.4457
+gru,"ablation: no time gaps, seed=2",13,1.4564,1.4447
+gru,"ablation: no time gaps, seed=2",14,1.4535,1.4426
+gru,"ablation: no time gaps, seed=2",15,1.4509,1.4430
+gru,"ablation: no time gaps, seed=2",16,1.4486,1.4413
+gru,"ablation: no time gaps, seed=2",17,1.4469,1.4423
+gru,"ablation: no time gaps, seed=2",18,1.4453,1.4410
+gru,"ablation: no time gaps, seed=2",19,1.4447,1.4408
+gru,"ablation: no time gaps, seed=2",20,1.4445,1.4409
+gru,"ablation: event types only, seed=2",1,1.8031,1.5831
+gru,"ablation: event types only, seed=2",2,1.5893,1.5357
+gru,"ablation: event types only, seed=2",3,1.5500,1.5060
+gru,"ablation: event types only, seed=2",4,1.5279,1.4890
+gru,"ablation: event types only, seed=2",5,1.5170,1.4822
+gru,"ablation: event types only, seed=2",6,1.5067,1.4767
+gru,"ablation: event types only, seed=2",7,1.5009,1.4724
+gru,"ablation: event types only, seed=2",8,1.4954,1.4741
+gru,"ablation: event types only, seed=2",9,1.4893,1.4665
+gru,"ablation: event types only, seed=2",10,1.4853,1.4632
+gru,"ablation: event types only, seed=2",11,1.4810,1.4645
+gru,"ablation: event types only, seed=2",12,1.4785,1.4632
+gru,"ablation: event types only, seed=2",13,1.4745,1.4593
+gru,"ablation: event types only, seed=2",14,1.4715,1.4585
+gru,"ablation: event types only, seed=2",15,1.4694,1.4584
+gru,"ablation: event types only, seed=2",16,1.4675,1.4572
+gru,"ablation: event types only, seed=2",17,1.4661,1.4573
+gru,"ablation: event types only, seed=2",18,1.4651,1.4567
+gru,"ablation: event types only, seed=2",19,1.4643,1.4563
+gru,"ablation: event types only, seed=2",20,1.4637,1.4564
+gru,"ablation: with recency inputs, seed=2",1,1.7789,1.5737
+gru,"ablation: with recency inputs, seed=2",2,1.5798,1.5239
+gru,"ablation: with recency inputs, seed=2",3,1.5336,1.4970
+gru,"ablation: with recency inputs, seed=2",4,1.5108,1.4708
+gru,"ablation: with recency inputs, seed=2",5,1.4947,1.4599
+gru,"ablation: with recency inputs, seed=2",6,1.4818,1.4580
+gru,"ablation: with recency inputs, seed=2",7,1.4735,1.4444
+gru,"ablation: with recency inputs, seed=2",8,1.4672,1.4411
+gru,"ablation: with recency inputs, seed=2",9,1.4594,1.4383
+gru,"ablation: with recency inputs, seed=2",10,1.4539,1.4364
+gru,"ablation: with recency inputs, seed=2",11,1.4487,1.4375
+gru,"ablation: with recency inputs, seed=2",12,1.4439,1.4314
+gru,"ablation: with recency inputs, seed=2",13,1.4401,1.4318
+gru,"ablation: with recency inputs, seed=2",14,1.4370,1.4297
+gru,"ablation: with recency inputs, seed=2",15,1.4335,1.4289
+gru,"ablation: with recency inputs, seed=2",16,1.4311,1.4279
+gru,"ablation: with recency inputs, seed=2",17,1.4291,1.4279
+gru,"ablation: with recency inputs, seed=2",18,1.4280,1.4270
+gru,"ablation: with recency inputs, seed=2",19,1.4269,1.4269
+gru,"ablation: with recency inputs, seed=2",20,1.4263,1.4269
+gru,"ablation: one target per history, seed=2",1,1.8258,1.6631
+gru,"ablation: one target per history, seed=2",2,1.6735,1.7396
+gru,"ablation: one target per history, seed=2",3,1.7013,1.6505
+gru,"ablation: one target per history, seed=2",4,1.6607,1.6200
+gru,"ablation: one target per history, seed=2",5,1.6443,1.6455
+gru,"ablation: one target per history, seed=2",6,1.6730,1.6422
+gru,"ablation: one target per history, seed=2",7,1.6250,1.6193
+gru,"ablation: one target per history, seed=2",8,1.6537,1.6200
+gru,"ablation: one target per history, seed=2",9,1.6138,1.5814
+gru,"ablation: one target per history, seed=2",10,1.6057,1.5838
+gru,"ablation: one target per history, seed=2",11,1.6538,1.5759
+gru,"ablation: one target per history, seed=2",12,1.5833,1.5653
+gru,"ablation: one target per history, seed=2",13,1.5889,1.5561
+gru,"ablation: one target per history, seed=2",14,1.5748,1.5531
+gru,"ablation: one target per history, seed=2",15,1.5871,1.5484
+gru,"ablation: one target per history, seed=2",16,1.5333,1.5382
+gru,"ablation: one target per history, seed=2",17,1.5599,1.5353
+gru,"ablation: one target per history, seed=2",18,1.5762,1.5319
+gru,"ablation: one target per history, seed=2",19,1.5641,1.5308
+gru,"ablation: one target per history, seed=2",20,1.5780,1.5306
+transformer,"ablation: absolute positions, seed=2",1,2.0397,1.7645
+transformer,"ablation: absolute positions, seed=2",2,1.7499,1.7017
+transformer,"ablation: absolute positions, seed=2",3,1.6798,1.6122
+transformer,"ablation: absolute positions, seed=2",4,1.6191,1.5636
+transformer,"ablation: absolute positions, seed=2",5,1.5918,1.5527
+transformer,"ablation: absolute positions, seed=2",6,1.5746,1.5300
+transformer,"ablation: absolute positions, seed=2",7,1.5622,1.5229
+transformer,"ablation: absolute positions, seed=2",8,1.5543,1.5190
+transformer,"ablation: absolute positions, seed=2",9,1.5479,1.5275
+transformer,"ablation: absolute positions, seed=2",10,1.5425,1.5129
+transformer,"ablation: absolute positions, seed=2",11,1.5349,1.5059
+transformer,"ablation: absolute positions, seed=2",12,1.5317,1.5019
+transformer,"ablation: absolute positions, seed=2",13,1.5262,1.5018
+transformer,"ablation: absolute positions, seed=2",14,1.5221,1.4953
+transformer,"ablation: absolute positions, seed=2",15,1.5187,1.5022
+transformer,"ablation: absolute positions, seed=2",16,1.5148,1.4942
+transformer,"ablation: absolute positions, seed=2",17,1.5116,1.4940
+transformer,"ablation: absolute positions, seed=2",18,1.5073,1.4921
+transformer,"ablation: absolute positions, seed=2",19,1.5055,1.4895
+transformer,"ablation: absolute positions, seed=2",20,1.5006,1.4840
+transformer,"ablation: absolute positions, seed=2",21,1.4990,1.4831
+transformer,"ablation: absolute positions, seed=2",22,1.4953,1.4803
+transformer,"ablation: absolute positions, seed=2",23,1.4925,1.4830
+transformer,"ablation: absolute positions, seed=2",24,1.4902,1.4824
+transformer,"ablation: absolute positions, seed=2",25,1.4865,1.4827
+transformer,"ablation: absolute positions, seed=2",26,1.4853,1.4792
+transformer,"ablation: absolute positions, seed=2",27,1.4820,1.4788
+transformer,"ablation: absolute positions, seed=2",28,1.4794,1.4776
+transformer,"ablation: absolute positions, seed=2",29,1.4779,1.4796
+transformer,"ablation: absolute positions, seed=2",30,1.4759,1.4803
+transformer,"ablation: absolute positions, seed=2",31,1.4736,1.4779
+transformer,"ablation: absolute positions, seed=2",32,1.4719,1.4781
+transformer,"ablation: absolute positions, seed=2",33,1.4702,1.4777
+transformer,"ablation: absolute positions, seed=2",34,1.4694,1.4762
+transformer,"ablation: absolute positions, seed=2",35,1.4677,1.4778
+transformer,"ablation: absolute positions, seed=2",36,1.4672,1.4773
+transformer,"ablation: absolute positions, seed=2",37,1.4654,1.4777
+transformer,"ablation: absolute positions, seed=2",38,1.4652,1.4773
+transformer,"ablation: absolute positions, seed=2",39,1.4647,1.4773
+transformer,"ablation: absolute positions, seed=2",40,1.4647,1.4774
+gru,"ablation: last 1 events only, seed=42",1,1.9632,1.7413
+gru,"ablation: last 1 events only, seed=42",2,1.7589,1.7156
+gru,"ablation: last 1 events only, seed=42",3,1.7486,1.7126
+gru,"ablation: last 1 events only, seed=42",4,1.7437,1.7069
+gru,"ablation: last 1 events only, seed=42",5,1.7407,1.7054
+gru,"ablation: last 1 events only, seed=42",6,1.7390,1.7046
+gru,"ablation: last 1 events only, seed=42",7,1.7371,1.7041
+gru,"ablation: last 1 events only, seed=42",8,1.7359,1.7043
+gru,"ablation: last 1 events only, seed=42",9,1.7341,1.7019
+gru,"ablation: last 1 events only, seed=42",10,1.7326,1.7024
+gru,"ablation: last 1 events only, seed=42",11,1.7312,1.7012
+gru,"ablation: last 1 events only, seed=42",12,1.7303,1.7001
+gru,"ablation: last 1 events only, seed=42",13,1.7293,1.7004
+gru,"ablation: last 1 events only, seed=42",14,1.7282,1.6999
+gru,"ablation: last 1 events only, seed=42",15,1.7278,1.6994
+gru,"ablation: last 1 events only, seed=42",16,1.7271,1.6994
+gru,"ablation: last 1 events only, seed=42",17,1.7269,1.6988
+gru,"ablation: last 1 events only, seed=42",18,1.7258,1.6990
+gru,"ablation: last 1 events only, seed=42",19,1.7257,1.6987
+gru,"ablation: last 1 events only, seed=42",20,1.7251,1.6987
+gru,"ablation: last 2 events only, seed=42",1,1.8754,1.6620
+gru,"ablation: last 2 events only, seed=42",2,1.6835,1.6432
+gru,"ablation: last 2 events only, seed=42",3,1.6741,1.6387
+gru,"ablation: last 2 events only, seed=42",4,1.6694,1.6359
+gru,"ablation: last 2 events only, seed=42",5,1.6660,1.6346
+gru,"ablation: last 2 events only, seed=42",6,1.6642,1.6346
+gru,"ablation: last 2 events only, seed=42",7,1.6622,1.6319
+gru,"ablation: last 2 events only, seed=42",8,1.6604,1.6328
+gru,"ablation: last 2 events only, seed=42",9,1.6590,1.6314
+gru,"ablation: last 2 events only, seed=42",10,1.6572,1.6304
+gru,"ablation: last 2 events only, seed=42",11,1.6559,1.6294
+gru,"ablation: last 2 events only, seed=42",12,1.6550,1.6298
+gru,"ablation: last 2 events only, seed=42",13,1.6539,1.6297
+gru,"ablation: last 2 events only, seed=42",14,1.6528,1.6286
+gru,"ablation: last 2 events only, seed=42",15,1.6520,1.6285
+gru,"ablation: last 2 events only, seed=42",16,1.6512,1.6286
+gru,"ablation: last 2 events only, seed=42",17,1.6511,1.6282
+gru,"ablation: last 2 events only, seed=42",18,1.6505,1.6282
+gru,"ablation: last 2 events only, seed=42",19,1.6501,1.6282
+gru,"ablation: last 2 events only, seed=42",20,1.6498,1.6282
+gru,"ablation: last 5 events only, seed=42",1,1.8158,1.6082
+gru,"ablation: last 5 events only, seed=42",2,1.6287,1.5825
+gru,"ablation: last 5 events only, seed=42",3,1.6144,1.5711
+gru,"ablation: last 5 events only, seed=42",4,1.6066,1.5675
+gru,"ablation: last 5 events only, seed=42",5,1.6014,1.5634
+gru,"ablation: last 5 events only, seed=42",6,1.5975,1.5615
+gru,"ablation: last 5 events only, seed=42",7,1.5948,1.5603
+gru,"ablation: last 5 events only, seed=42",8,1.5922,1.5592
+gru,"ablation: last 5 events only, seed=42",9,1.5903,1.5580
+gru,"ablation: last 5 events only, seed=42",10,1.5888,1.5573
+gru,"ablation: last 5 events only, seed=42",11,1.5864,1.5568
+gru,"ablation: last 5 events only, seed=42",12,1.5855,1.5557
+gru,"ablation: last 5 events only, seed=42",13,1.5835,1.5558
+gru,"ablation: last 5 events only, seed=42",14,1.5823,1.5554
+gru,"ablation: last 5 events only, seed=42",15,1.5810,1.5548
+gru,"ablation: last 5 events only, seed=42",16,1.5796,1.5548
+gru,"ablation: last 5 events only, seed=42",17,1.5791,1.5545
+gru,"ablation: last 5 events only, seed=42",18,1.5782,1.5542
+gru,"ablation: last 5 events only, seed=42",19,1.5785,1.5543
+gru,"ablation: last 5 events only, seed=42",20,1.5781,1.5543
+gru,"ablation: last 10 events only, seed=42",1,1.7998,1.5907
+gru,"ablation: last 10 events only, seed=42",2,1.6048,1.5493
+gru,"ablation: last 10 events only, seed=42",3,1.5855,1.5377
+gru,"ablation: last 10 events only, seed=42",4,1.5749,1.5349
+gru,"ablation: last 10 events only, seed=42",5,1.5684,1.5270
+gru,"ablation: last 10 events only, seed=42",6,1.5632,1.5249
+gru,"ablation: last 10 events only, seed=42",7,1.5600,1.5230
+gru,"ablation: last 10 events only, seed=42",8,1.5566,1.5203
+gru,"ablation: last 10 events only, seed=42",9,1.5538,1.5190
+gru,"ablation: last 10 events only, seed=42",10,1.5511,1.5184
+gru,"ablation: last 10 events only, seed=42",11,1.5491,1.5171
+gru,"ablation: last 10 events only, seed=42",12,1.5473,1.5158
+gru,"ablation: last 10 events only, seed=42",13,1.5443,1.5156
+gru,"ablation: last 10 events only, seed=42",14,1.5436,1.5152
+gru,"ablation: last 10 events only, seed=42",15,1.5413,1.5150
+gru,"ablation: last 10 events only, seed=42",16,1.5402,1.5145
+gru,"ablation: last 10 events only, seed=42",17,1.5390,1.5143
+gru,"ablation: last 10 events only, seed=42",18,1.5384,1.5140
+gru,"ablation: last 10 events only, seed=42",19,1.5384,1.5140
+gru,"ablation: last 10 events only, seed=42",20,1.5377,1.5139
+gru,"ablation: last 20 events only, seed=42",1,1.7927,1.5746
+gru,"ablation: last 20 events only, seed=42",2,1.5828,1.5207
+gru,"ablation: last 20 events only, seed=42",3,1.5545,1.4992
+gru,"ablation: last 20 events only, seed=42",4,1.5391,1.4895
+gru,"ablation: last 20 events only, seed=42",5,1.5298,1.4825
+gru,"ablation: last 20 events only, seed=42",6,1.5242,1.4790
+gru,"ablation: last 20 events only, seed=42",7,1.5192,1.4745
+gru,"ablation: last 20 events only, seed=42",8,1.5144,1.4712
+gru,"ablation: last 20 events only, seed=42",9,1.5106,1.4703
+gru,"ablation: last 20 events only, seed=42",10,1.5072,1.4684
+gru,"ablation: last 20 events only, seed=42",11,1.5037,1.4667
+gru,"ablation: last 20 events only, seed=42",12,1.5019,1.4642
+gru,"ablation: last 20 events only, seed=42",13,1.4979,1.4629
+gru,"ablation: last 20 events only, seed=42",14,1.4960,1.4629
+gru,"ablation: last 20 events only, seed=42",15,1.4943,1.4626
+gru,"ablation: last 20 events only, seed=42",16,1.4922,1.4619
+gru,"ablation: last 20 events only, seed=42",17,1.4910,1.4616
+gru,"ablation: last 20 events only, seed=42",18,1.4903,1.4609
+gru,"ablation: last 20 events only, seed=42",19,1.4902,1.4609
+gru,"ablation: last 20 events only, seed=42",20,1.4891,1.4609
+gru,"ablation: last 40 events only, seed=42",1,1.7909,1.5749
+gru,"ablation: last 40 events only, seed=42",2,1.5742,1.5144
+gru,"ablation: last 40 events only, seed=42",3,1.5327,1.4937
+gru,"ablation: last 40 events only, seed=42",4,1.5115,1.4762
+gru,"ablation: last 40 events only, seed=42",5,1.4968,1.4664
+gru,"ablation: last 40 events only, seed=42",6,1.4885,1.4581
+gru,"ablation: last 40 events only, seed=42",7,1.4802,1.4615
+gru,"ablation: last 40 events only, seed=42",8,1.4742,1.4447
+gru,"ablation: last 40 events only, seed=42",9,1.4677,1.4413
+gru,"ablation: last 40 events only, seed=42",10,1.4627,1.4409
+gru,"ablation: last 40 events only, seed=42",11,1.4599,1.4420
+gru,"ablation: last 40 events only, seed=42",12,1.4558,1.4383
+gru,"ablation: last 40 events only, seed=42",13,1.4523,1.4354
+gru,"ablation: last 40 events only, seed=42",14,1.4492,1.4345
+gru,"ablation: last 40 events only, seed=42",15,1.4461,1.4347
+gru,"ablation: last 40 events only, seed=42",16,1.4440,1.4346
+gru,"ablation: last 40 events only, seed=42",17,1.4425,1.4327
+gru,"ablation: last 40 events only, seed=42",18,1.4406,1.4323
+gru,"ablation: last 40 events only, seed=42",19,1.4406,1.4325
+gru,"ablation: last 40 events only, seed=42",20,1.4399,1.4324
+gru,"ablation: last 80 events only, seed=42",1,1.7911,1.5753
+gru,"ablation: last 80 events only, seed=42",2,1.5754,1.5186
+gru,"ablation: last 80 events only, seed=42",3,1.5314,1.5129
+gru,"ablation: last 80 events only, seed=42",4,1.5080,1.4682
+gru,"ablation: last 80 events only, seed=42",5,1.4915,1.4571
+gru,"ablation: last 80 events only, seed=42",6,1.4818,1.4547
+gru,"ablation: last 80 events only, seed=42",7,1.4717,1.4494
+gru,"ablation: last 80 events only, seed=42",8,1.4648,1.4404
+gru,"ablation: last 80 events only, seed=42",9,1.4579,1.4361
+gru,"ablation: last 80 events only, seed=42",10,1.4531,1.4383
+gru,"ablation: last 80 events only, seed=42",11,1.4480,1.4350
+gru,"ablation: last 80 events only, seed=42",12,1.4438,1.4321
+gru,"ablation: last 80 events only, seed=42",13,1.4395,1.4302
+gru,"ablation: last 80 events only, seed=42",14,1.4363,1.4303
+gru,"ablation: last 80 events only, seed=42",15,1.4328,1.4296
+gru,"ablation: last 80 events only, seed=42",16,1.4301,1.4287
+gru,"ablation: last 80 events only, seed=42",17,1.4289,1.4274
+gru,"ablation: last 80 events only, seed=42",18,1.4271,1.4275
+gru,"ablation: last 80 events only, seed=42",19,1.4265,1.4272
+gru,"ablation: last 80 events only, seed=42",20,1.4258,1.4270
+gru,"ablation: 25% of the training histories, seed=42",1,2.0623,1.6576
+gru,"ablation: 25% of the training histories, seed=42",2,1.6459,1.5754
+gru,"ablation: 25% of the training histories, seed=42",3,1.5999,1.5553
+gru,"ablation: 25% of the training histories, seed=42",4,1.5776,1.5494
+gru,"ablation: 25% of the training histories, seed=42",5,1.5620,1.5212
+gru,"ablation: 25% of the training histories, seed=42",6,1.5462,1.5086
+gru,"ablation: 25% of the training histories, seed=42",7,1.5336,1.5056
+gru,"ablation: 25% of the training histories, seed=42",8,1.5235,1.4944
+gru,"ablation: 25% of the training histories, seed=42",9,1.5166,1.4933
+gru,"ablation: 25% of the training histories, seed=42",10,1.5052,1.4926
+gru,"ablation: 25% of the training histories, seed=42",11,1.4985,1.4803
+gru,"ablation: 25% of the training histories, seed=42",12,1.4972,1.4813
+gru,"ablation: 25% of the training histories, seed=42",13,1.4939,1.4768
+gru,"ablation: 25% of the training histories, seed=42",14,1.4856,1.4733
+gru,"ablation: 25% of the training histories, seed=42",15,1.4816,1.4729
+gru,"ablation: 25% of the training histories, seed=42",16,1.4790,1.4710
+gru,"ablation: 25% of the training histories, seed=42",17,1.4793,1.4710
+gru,"ablation: 25% of the training histories, seed=42",18,1.4772,1.4705
+gru,"ablation: 25% of the training histories, seed=42",19,1.4821,1.4704
+gru,"ablation: 25% of the training histories, seed=42",20,1.4806,1.4704
+gru,"ablation: 50% of the training histories, seed=42",1,1.9112,1.6156
+gru,"ablation: 50% of the training histories, seed=42",2,1.6122,1.5502
+gru,"ablation: 50% of the training histories, seed=42",3,1.5673,1.5155
+gru,"ablation: 50% of the training histories, seed=42",4,1.5431,1.5017
+gru,"ablation: 50% of the training histories, seed=42",5,1.5273,1.4865
+gru,"ablation: 50% of the training histories, seed=42",6,1.5126,1.4772
+gru,"ablation: 50% of the training histories, seed=42",7,1.4997,1.4710
+gru,"ablation: 50% of the training histories, seed=42",8,1.4905,1.4655
+gru,"ablation: 50% of the training histories, seed=42",9,1.4840,1.4590
+gru,"ablation: 50% of the training histories, seed=42",10,1.4765,1.4558
+gru,"ablation: 50% of the training histories, seed=42",11,1.4713,1.4530
+gru,"ablation: 50% of the training histories, seed=42",12,1.4662,1.4523
+gru,"ablation: 50% of the training histories, seed=42",13,1.4623,1.4495
+gru,"ablation: 50% of the training histories, seed=42",14,1.4602,1.4477
+gru,"ablation: 50% of the training histories, seed=42",15,1.4542,1.4462
+gru,"ablation: 50% of the training histories, seed=42",16,1.4534,1.4448
+gru,"ablation: 50% of the training histories, seed=42",17,1.4506,1.4453
+gru,"ablation: 50% of the training histories, seed=42",18,1.4488,1.4442
+gru,"ablation: 50% of the training histories, seed=42",19,1.4492,1.4435
+gru,"ablation: 50% of the training histories, seed=42",20,1.4493,1.4436

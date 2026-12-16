@@ -1,94 +1,73 @@
-"""Part A - reference baselines (sanity checks for the pipeline).
+"""Simple models to compare with.
 
-  uniform     : 1/14 for every class                                       (brief: ~2.64 on test)
-  transition  : P(next | previous event), counts with +1 smoothing         (brief: ~1.81 on test)
-  logreg      : logistic regression on the CURRENT event record only       (brief: ~1.75 on test)
-  logreg-all  : logistic regression on all engineered history features
-
-The test probabilities are only saved here. They are scored once, in final.py.
+  uniform    : 1/14 for every event
+  transition : how often does each event follow the last one?
+  logreg     : logistic regression on the last event only (the course template)
+  logreg-all : logistic regression on all history features
 
 Run:  python -m eventflow.baselines
 """
 import numpy as np
+from sklearn.compose import make_column_transformer
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-from .common import ARTIFACT_DIR, set_seed
-from .data import N_CLASSES, load_data
-from .evaluate import score_on_validation
-from .features import N_FEATURES, last_row_table, training_table, validation_table
+from .common import save_probabilities, score
+from .data import CAT_COLS, N_CLASSES, load_data, next_events
+from .features import feature_table, training_cuts
+
+# Every function below trains on `train` and returns the probabilities for `target`.
 
 
-def transition_table(seqs, alpha: float = 1.0) -> np.ndarray:
-    M = np.full((N_CLASSES, N_CLASSES), alpha)
-    for s in seqs:
-        np.add.at(M, (s.events[:-1], s.events[1:]), 1)
-    return M / M.sum(axis=1, keepdims=True)
+def uniform(train, target):
+    return np.full((len(target.cut), N_CLASSES), 1 / N_CLASSES)
 
 
-# ------------------------------------------------------------------ current record only
-
-def current_records(seqs, positions):
-    """(categorical, numeric) parts of single event rows: the event itself, its context, its sensors."""
-    cat = np.concatenate([np.column_stack([s.events[p], s.cats[p]]) for s, p in zip(seqs, positions)])
-    num = np.concatenate([s.nums[p] for s, p in zip(seqs, positions)])
-    return cat, num
+def transition_table(histories):
+    counts = np.ones((N_CLASSES, N_CLASSES))              # start at 1, so no probability is zero
+    for h in histories:
+        np.add.at(counts, (h.events[:-1], h.events[1:]), 1)
+    return counts / counts.sum(axis=1, keepdims=True)
 
 
-class CurrentRecordModel:
-    """Same idea as the course template: one-hot categories + scaled sensors -> logistic regression."""
-
-    def fit(self, cat, num, y):
-        self.onehot = OneHotEncoder(handle_unknown="ignore", sparse_output=False).fit(cat)
-        self.scale = make_pipeline(SimpleImputer(strategy="median"), StandardScaler()).fit(num)
-        self.model = LogisticRegression(max_iter=400).fit(self._x(cat, num), y)
-        return self
-
-    def _x(self, cat, num):
-        return np.concatenate([self.onehot.transform(cat), self.scale.transform(num)], axis=1).astype(np.float32)
-
-    def predict(self, cat, num):
-        return self.model.predict_proba(self._x(cat, num))
+def transition(train, target):
+    last = next_events(target.histories, [c - 1 for c in target.cuts])
+    return transition_table(train)[last]
 
 
-def all_pairs(seqs):
-    """Every (event, next event) pair: positions 0..T-2 and their targets."""
-    cat, num = current_records(seqs, [np.arange(len(s) - 1) for s in seqs])
-    return cat, num, np.concatenate([s.events[1:] for s in seqs])
+def last_records(histories, cuts):
+    """The full row of the last observed event: event type, context columns, sensors."""
+    return np.concatenate([np.column_stack([h.events, h.cats, h.nums])[c - 1] for h, c in zip(histories, cuts)])
+
+
+def logreg(train, target):
+    n_cat = 1 + len(CAT_COLS)
+    model = make_pipeline(
+        make_column_transformer(
+            (OneHotEncoder(handle_unknown="ignore", sparse_output=False), slice(0, n_cat)),
+            (make_pipeline(SimpleImputer(strategy="median"), StandardScaler()), slice(n_cat, None))),
+        LogisticRegression(max_iter=400))
+    cuts = [np.arange(1, len(h)) for h in train]
+    model.fit(last_records(train, cuts), next_events(train, cuts))
+    return model.predict_proba(last_records(target.histories, target.cuts))
+
+
+def logreg_all(train, target):
+    model = make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), LogisticRegression(C=0.1, max_iter=200))
+    cuts = training_cuts(train, per_history=20)
+    model.fit(feature_table(train, cuts), next_events(train, cuts))
+    return model.predict_proba(feature_table(target.histories, target.cuts))
 
 
 def main():
-    set_seed()
     d = load_data()
-    val = d.val
-    last_val = [val.cut[val.idx == i] - 1 for i in range(len(val.seqs))]   # last observed event of each cut
-    test = {}
-
-    score_on_validation("A", "uniform", "1/14", np.full((len(val.y), N_CLASSES), 1 / N_CLASSES), val)
-    test["uniform"] = np.full((len(d.te), N_CLASSES), 1 / N_CLASSES)
-
-    prev = np.concatenate([s.events[p] for s, p in zip(val.seqs, last_val)])
-    score_on_validation("A", "transition", "previous event, +1 smoothing", transition_table(d.tr)[prev], val)
-    test["transition"] = transition_table(d.full)[[s.events[-1] for s in d.te]]
-
-    m = CurrentRecordModel().fit(*all_pairs(d.tr))
-    score_on_validation("A", "logreg", "current record only", m.predict(*current_records(val.seqs, last_val)), val)
-    m = CurrentRecordModel().fit(*all_pairs(d.full))
-    test["logreg"] = m.predict(*current_records(d.te, [np.array([len(s) - 1]) for s in d.te]))
-
-    # The same linear model on all history features: shows what the features add on their own.
-    def history_logreg(seqs):
-        m = make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), LogisticRegression(C=0.1, max_iter=200))
-        return m.fit(*training_table(seqs, per_seq=20))
-
-    score_on_validation("A", "logreg-all", f"all {N_FEATURES} history features, C=0.1",
-                        history_logreg(d.tr).predict_proba(validation_table(val)), val, "20 prefixes per history")
-    test["logreg-all"] = history_logreg(d.full).predict_proba(last_row_table(d.te))
-
-    ARTIFACT_DIR.mkdir(exist_ok=True)
-    np.savez(ARTIFACT_DIR / "test_probs_baselines.npz", **test)
+    for name, predict in [("uniform", uniform), ("transition", transition), ("logreg", logreg),
+                          ("logreg-all", logreg_all)]:
+        val = predict(d.train, d.val)
+        score(name, "final", val, d.val)
+        save_probabilities(name, val, predict(d.full, d.test))
 
 
 if __name__ == "__main__":

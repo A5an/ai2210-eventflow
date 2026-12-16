@@ -1,88 +1,11 @@
-Final model, val: log loss 1.4114, accuracy 0.542
-Expected log loss if all predicted probabilities were exactly right (mean entropy): 1.4025
-
-By true next event:
-                        n  share  logloss  accuracy  expected_logloss  share_of_loss
-true                                                                                
-RECOVERY            36384  0.302    0.414     0.946             1.009          0.089
-COOLING_FAULT       12187  0.102    0.979     0.734             1.220          0.071
-TEMP_WARNING        14167  0.118    1.445     0.506             1.585          0.121
-VIBRATION_WARNING   13395  0.110    1.519     0.485             1.680          0.118
-MAINTENANCE_CHECK   16942  0.141    1.559     0.319             1.574          0.156
-COOLING_ACTIVATED    5331  0.045    2.140     0.167             1.600          0.068
-EMERGENCY_STOP       5095  0.043    2.388     0.161             1.556          0.072
-COMPONENT_REPLACED   5282  0.044    2.590     0.072             1.639          0.080
-LOAD_INCREASE        3965  0.033    2.763     0.078             1.753          0.064
-SENSOR_RESET         1680  0.013    3.041     0.272             1.784          0.029
-LOAD_DECREASE        2348  0.020    3.281     0.025             1.783          0.046
-PRESSURE_WARNING     1543  0.013    3.857     0.000             1.789          0.035
-ROUTINE_CHECK        1181  0.010    3.888     0.000             1.749          0.027
-CONTROL_ALERT         978  0.008    4.415     0.000             1.782          0.025
-
-Does the burst continue?
-                               n  share  logloss  accuracy  expected_logloss  share_of_loss
-repeat                                                                                     
-different from last event  71917  0.598    1.975     0.332             1.613          0.836
-same as last event         48561  0.402    0.575     0.855             1.090          0.164
-
-By last observed event:
-                        n  share  logloss  accuracy  expected_logloss  share_of_loss
-last                                                                                
-RECOVERY            36377  0.302    1.004     0.749             0.991          0.215
-COOLING_FAULT       12207  0.102    1.170     0.585             1.172          0.085
-COMPONENT_REPLACED   5293  0.044    1.489     0.534             1.460          0.046
-TEMP_WARNING        14152  0.118    1.494     0.459             1.505          0.125
-EMERGENCY_STOP       5118  0.043    1.538     0.441             1.528          0.047
-VIBRATION_WARNING   13399  0.110    1.653     0.407             1.652          0.129
-COOLING_ACTIVATED    5351  0.045    1.681     0.406             1.672          0.053
-MAINTENANCE_CHECK   16911  0.140    1.682     0.433             1.677          0.167
-SENSOR_RESET         1677  0.013    1.840     0.419             1.843          0.017
-ROUTINE_CHECK        1176  0.010    1.948     0.403             1.950          0.013
-LOAD_DECREASE        2342  0.020    1.955     0.375             1.920          0.027
-CONTROL_ALERT         971  0.008    1.965     0.354             1.917          0.011
-PRESSURE_WARNING     1543  0.013    1.975     0.355             1.902          0.018
-LOAD_INCREASE        3961  0.033    1.985     0.377             1.943          0.046
-
-By number of observed events:
-                n  share  logloss  accuracy  expected_logloss  share_of_loss
-length                                                                      
-(89, 120]   40290  0.237    1.415     0.544             1.400          0.237
-(120, 150]  33840  0.229    1.422     0.541             1.406          0.231
-(150, 180]  25398  0.229    1.407     0.541             1.413          0.228
-(180, 220]  20950  0.305    1.404     0.544             1.394          0.304
-
-Confidently wrong (top probability > 0.6 and wrong): 0.081 of predictions, 0.187 of the loss
-
-The most expensive 1% of the predictions cause 0.040 of the loss (probability of the true event below 0.0057). What happened there:
-  0.059  RECOVERY predicted with > 60%, CONTROL_ALERT happened
-  0.045  RECOVERY predicted with > 60%, COOLING_ACTIVATED happened
-  0.038  RECOVERY predicted with > 60%, SENSOR_RESET happened
-  0.035  RECOVERY predicted with > 60%, ROUTINE_CHECK happened
-  0.034  RECOVERY predicted with > 60%, TEMP_WARNING happened
-  0.033  RECOVERY predicted with > 60%, COOLING_FAULT happened
-  0.032  RECOVERY predicted with > 60%, PRESSURE_WARNING happened
-  0.027  RECOVERY predicted with > 60%, EMERGENCY_STOP happened
-
-Most frequent confusions (true -> predicted, share of all predictions):
-  MAINTENANCE_CHECK -> VIBRATION_WARNING: 0.023
-  MAINTENANCE_CHECK -> COOLING_FAULT: 0.023
-  MAINTENANCE_CHECK -> TEMP_WARNING: 0.020
-  MAINTENANCE_CHECK -> RECOVERY: 0.019
-  COMPONENT_REPLACED -> RECOVERY: 0.018
-  LOAD_INCREASE -> RECOVERY: 0.017
-  VIBRATION_WARNING -> MAINTENANCE_CHECK: 0.017
-  TEMP_WARNING -> VIBRATION_WARNING: 0.016
-
-Calibration (all classes):
-     predicted  observed  weight
-bin                             
-0       0.0181    0.0184  0.8330
-1       0.1430    0.1432  0.0654
-2       0.2453    0.2409  0.0329
-3       0.3462    0.3473  0.0197
-4       0.4467    0.4434  0.0128
-5       0.5483    0.5416  0.0091
-6       0.6486    0.6423  0.0075
-7       0.7501    0.7444  0.0067
-8       0.8508    0.8524  0.0071
-9       0.9422    0.9435  0.0059
+log loss 1.4114, loss that the model itself expects (entropy) 1.4025
+more than 60% sure and wrong: 0.081 of the predictions, 0.187 of the loss
+the worst 1% of the predictions: 0.040 of the loss. What happened:
+expected RECOVERY, got CONTROL_ALERT        0.074
+expected RECOVERY, got COOLING_FAULT        0.053
+expected RECOVERY, got COOLING_ACTIVATED    0.049
+expected RECOVERY, got SENSOR_RESET         0.046
+expected RECOVERY, got ROUTINE_CHECK        0.043
+expected RECOVERY, got PRESSURE_WARNING     0.042
+expected RECOVERY, got TEMP_WARNING         0.037
+expected RECOVERY, got EMERGENCY_STOP       0.028

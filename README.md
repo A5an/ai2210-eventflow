@@ -1,58 +1,75 @@
 # EventFlow: predicting the next event (AI2210 group project)
 
-Given the history of a system (a list of timestamped events with measurements), we predict a
-probability for each of the 14 possible next events. The score is multiclass **log loss** (lower is
-better).
+A system writes a log of events with timestamps and measurements. We read the first part of the log and
+predict a probability for each of the 14 events that can come next. The score is multiclass **log loss**
+(lower is better).
 
-The written report is [`report/EventFlow_report.pdf`](report/EventFlow_report.pdf).
+The report is [`report/EventFlow_report.pdf`](report/EventFlow_report.pdf).
 
 ## Team ChickenBombaclat
 
 | Part | Owner | What it contains | Code |
 |---|---|---|---|
-| **A** | Ramazan Sadir | data loading, validation split, EDA, features, baselines, gradient boosting with its tuning and ablations | `common.py`, `data.py`, `features.py`, `evaluate.py`, `eda.py`, `baselines.py`, `gbm.py` |
-| **B** | Adi Salimgereyev | GRU and Transformer, their tuning and ablations, final mix, test evaluation, error analysis | `deep.py`, `run_deep.py`, `final.py` |
-| **C** | Assanali Aukenov | sequence generation study, figures and tables, reproducibility, report | `generation.py`, `plots.py`, `tables.py`, `run_all.sh`, `report/` |
+| **A** | Ramazan Sadir | data loading, validation split, data analysis, features, baselines, gradient boosting | `common.py`, `data.py`, `features.py`, `eda.py`, `baselines.py`, `gbm.py` |
+| **B** | Adi Salimgereyev | GRU and Transformer, tuning and ablations, final mix, test score, error analysis | `deep.py`, `run_deep.py`, `final.py` |
+| **C** | Assanali Aukenov | sequence generation, figures, reproducibility, report, final revision of the whole pipeline (with an AI assistant, see Section 9 of the report) | `generation.py`, `sequence_stats.py`, `compare.py`, `plots.py`, `run_all.sh`, `report/` |
+
+## How the code works
+
+Read the files in this order. The first seven are the whole prediction pipeline.
+
+| File in `eventflow/` | What it does |
+|---|---|
+| `common.py` | log loss, its standard error, the experiment log |
+| `data.py` | reads the CSV files, splits the histories 80/20, makes the list of validation predictions |
+| `features.py` | turns a history into 264 numbers for the classical models |
+| `baselines.py` | uniform, transition table, logistic regression |
+| `gbm.py` | gradient boosting on the 264 features |
+| `deep.py`, `run_deep.py` | the GRU and the Transformer, and the experiments with them |
+| `final.py` | mixes the three best models, scores the test set, error analysis |
+| `generation.py`, `sequence_stats.py` | generates new sequences and compares them with real ones |
+| `eda.py`, `compare.py`, `plots.py` | data analysis, comparison of models with 95% intervals, figures |
+
+Two ideas are used everywhere:
+
+* A **history** is one system: arrays with one row per event.
+* A **cut** is the number of events we have seen. For cut 100 a model gets events 0 to 99 and predicts
+  event 100. The validation set has every cut from 90 to 220 of 1,300 histories, the test set has one cut
+  for each of its 900 prefixes. So the same functions work for both.
 
 ## Setup
 
-Python 3.12. The versions in `requirements.txt` are the ones used for the reported results.
+Python 3.12 with the versions from `requirements.txt`:
 
 ```bash
 python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Put the three data files from the LMS into `data/`:
-
-```
-data/eventflow_train.csv
-data/eventflow_test.csv
-data/eventflow_test_labels.csv
-```
+Put the three data files (download link on the LMS) into `data/`: `eventflow_train.csv`,
+`eventflow_test.csv` and `eventflow_test_labels.csv`.
 
 ## Reproduce the results
 
 ```bash
-bash run_all.sh            # every number, table and figure of the report
-bash run_all.sh final      # only the final models, the test evaluation and the generated sequences
-python -m eventflow.final check   # re-scores the committed test predictions (seconds)
-python -m pytest tests            # checks for leakage and for the diagnostics (seconds)
+python -m eventflow.final check   # scores the saved test predictions again (seconds)
+python -m pytest tests            # tests, they do not need the data (seconds)
+bash run_all.sh                   # all experiments and figures (about 6 hours)
+bash run_all.sh final             # only the final models and the test score (about 2 hours)
 ```
 
-`run_all.sh` takes about 6 hours on a laptop with an Apple M4 Max (networks on the GPU through PyTorch
-MPS, gradient boosting on the CPU). `run_all.sh final` takes about 2 hours, one of them for the final
-gradient boosting on all 1 million training prefixes. It uses the settings that the tuning already chose
-(`results/*_best_*.json`). A CUDA GPU or a CPU also works. If `python` is not the right command on your
-machine, use `PYTHON=python3 bash run_all.sh`.
+The times are for a laptop with an Apple M4 Max. The networks use the GPU (Apple or CUDA) if there is
+one, and the CPU otherwise. If `python` is not the right command on your machine, use
+`PYTHON=python3 bash run_all.sh`. Every script can also be started alone, see `run_all.sh`.
 
-Every script can also be started alone, in the order listed in `run_all.sh`, for example
-`python -m eventflow.generation`.
+All random seeds are fixed. Networks trained on other hardware differ a little: the first GRU scores
+1.4267 on a CPU and 1.4276 on the Apple GPU. This is less than the difference between two seeds (about 0.002).
 
-All random seeds are fixed. On the machine above a second run gives exactly the same numbers. On other
-hardware the training of the networks is not bit-exact: the first GRU seed trained on the CPU scores
-1.4267 on validation instead of 1.4276 on the Apple GPU. Such differences are smaller than the
-differences between two seeds (about 0.002).
+To build the report PDF (needs LaTeX):
+
+```bash
+cd report && latexmk -pdf -jobname=EventFlow_report report.tex
+```
 
 ## Results
 
@@ -67,36 +84,35 @@ differences between two seeds (about 0.002).
 | Transformer, average of 3 seeds | 1.416 | 1.439 ± 0.046 | 56.3% |
 | **Final mix** | **1.411** | **1.437 ± 0.045** | 56.1% |
 
-Multiclass log loss, lower is better. The final mix is 0.6 × Transformer + 0.3 × GRU + 0.1 × gradient boosting
-(temperature 1), chosen on validation only. Validation = 1,300 held-out training histories, each scored
-at every cut from 90 to 220 events (120,478 predictions). Test = the 900 provided test prefixes, scored once.
+The final mix is 0.6 × Transformer + 0.3 × GRU + 0.1 × gradient boosting. The weights were chosen on
+validation only.
 
-## Where to find things
+The first three rows are the reference baselines of the brief (about 2.64, 1.81 and 1.75 on the test
+set). The logistic regression on the current event is the course template notebook, our starting point
+(`logreg` in `baselines.py`).
 
-| File | Content |
-|---|---|
-| `results/experiments.csv` | **experiment log**: one row per run with part, model, setting, split, log loss and standard error |
-| `results/final_results.csv` | validation and test scores of all models |
-| `results/test_predictions.csv` | final probabilities for the 900 test histories |
-| `results/final_ensemble.json` | weights and temperature of the final mix (chosen on validation) |
-| `results/*_best_*.json` | settings chosen by the tuning |
-| `results/ablations.csv` | every ablation against its reference, with 95% intervals |
-| `results/error_analysis_val.txt`, `..._test.txt` | error analysis of the final model |
-| `results/generation_diagnostics.csv`, `generation_examples.txt` | generated sequences against real ones |
-| `results/figures/` | the figures of the report (`.pdf` and `.png`) |
-| `results/curves/` | learning curve of every network |
-| `results/side_experiments.md` | small extra checks made during development (not repeated by `run_all.sh`) |
-| `report/` | LaTeX source of the report. `numbers.tex` and `tables/` are written by `eventflow/tables.py` |
+## Where each result comes from
+
+`results/experiments.csv` is the **experiment log** with one row per run.
+
+| In the report | Script | Files in `results/` |
+|---|---|---|
+| Figure 1, data analysis | `eda.py`, `plots.py` | `eda_summary.txt` |
+| Table 1, feature groups | `gbm.py ablate`, `compare.py` | `ablations.csv` |
+| Table 3, tuning | `gbm.py tune`, `run_deep.py tune` | `experiments.csv` |
+| Table 4, final results | `baselines.py`, `gbm.py final`, `run_deep.py final`, `final.py` | `final_results.csv`, `final_ensemble.json`, `test_predictions.csv`, `model_comparison.csv` |
+| Figure 2, what the networks use | `run_deep.py ablate`, `compare.py` | `ablations.csv`, `learning_curves.csv` |
+| Figure 3, error analysis | `final.py` | `error_analysis_val.txt`, `per_class_val.csv`, `repeat_vs_switch_val.csv`, `calibration_val.csv` |
+| Figure 4 and Table 5, generated sequences | `generation.py` | `generation_diagnostics.csv`, `generation_structure.json` |
+
+`results/side_experiments.md` describes small extra checks made during development. `run_all.sh` does not
+repeat them.
 
 ## Rules we follow
 
-* The test labels are read by one script only (`eventflow/final.py`), after all choices are fixed on
-  the local validation set.
-* The local validation set is 20% of the training histories. Every history is scored at all cuts from
-  90 to 220 events, weighted so that each prefix length counts the same, as in the test set.
-* Everything learned from data (vocabularies, scalers, models) is fitted on the training part only. For
-  the test predictions the chosen models are refitted on all 6,500 training histories.
-* No prediction uses information from its future. `python -m pytest tests` checks this for the features
-  and for the networks, together with the short-context training batches and the generation diagnostics.
-  The tests use small random histories, so they run in seconds and do not need the data.
+* The test labels are read by one script only (`final.py`), after all choices are fixed on validation.
+* Everything learned from data is fitted on the training part only. For the test predictions the chosen
+  models are trained again on all 6,500 training histories.
+* No prediction uses information from its future. The tests change the future of a history and check that
+  nothing computed for the past changes.
 * No pretrained models and no external data.

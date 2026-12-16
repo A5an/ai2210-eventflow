@@ -147,7 +147,7 @@ We analyse the final model on the \NumVal{} validation predictions, because 900 
 
 \textbf{Rare events are expensive.} The loss goes from \ClassRecovery{} for \ev{RECOVERY} to \ClassAlert{} for \ev{CONTROL\_ALERT} (a). The largest share of the total loss comes from \ev{MAINTENANCE\_CHECK} (\ClassCheckShare), which is frequent and can appear in every phase. The model puts it first in only \ClassCheckAcc{} of the cases where it happens.
 
-\textbf{Typical failures.} \SureWrong{} of the predictions are confidently wrong, which means that the top probability is above 60\% and another event happens. They cause \SureWrongLoss{} of the loss. The most expensive 1\% of all predictions cause \CostlyLoss{} of the loss. In most of them the model expects that a \ev{RECOVERY} burst goes on, and a rare event such as \ev{CONTROL\_ALERT}, \ev{ROUTINE\_CHECK} or \ev{PRESSURE\_WARNING} interrupts it. We did not use class weights against this, because they make rare events too likely everywhere else and log loss punishes that.
+\textbf{Typical failures.} \SureWrong{} of the predictions are confidently wrong, which means that the top probability is above 60\% and another event happens. They cause \SureWrongLoss{} of the loss. The most expensive 1\% of all predictions cause \CostlyLoss{} of the loss. In almost half of them the model expects a \ev{RECOVERY} and another event happens, most often a \ev{CONTROL\_ALERT}. We did not use class weights against this, because they make rare events too likely everywhere else and log loss punishes that.
 
 \textbf{The probabilities are honest.} Events that get a probability of 70\% happen about 70\% of the time (b). This also tells us how much better the model could get. If all predicted probabilities were exactly right, the expected log loss would be the average entropy of the predictions, which is \MeanEntropy. The real loss is \ValEnsemble. So almost nothing is lost by wrong confidence, and what remains is uncertainty that cannot be removed without new information about the future.
 
@@ -183,7 +183,7 @@ We analyse the final model on the \NumVal{} validation predictions, because 900 
 \textbf{Where it fails.} The generator gives \emph{a} plausible future and not \emph{the} future. In the second example of Figure~\ref{fig:generation}a the real cooling phase ends at once, but the three samples shown continue it for 20 events or more. Six of all ten samples for this history contain at most three cooling faults, so the generator does consider an early end, but a single sample can be far from the real future. The samples are clearly closer to the future of their own history than to the future of another one (by \GenPrefixGainGru{} bits), but their average JS distance to it is still \GenOwn. A perfect copy of the process would also have \GenOwnIfTrue, so most of this is the randomness of the process itself. The generator also has no severity and no sensors, so it cannot show \emph{why} a phase ends, and our tests can only find differences that are visible in 1,300 sequences.
 
 % ================================================================== 9
-\section{Limitations and conclusion}
+\section{Limitations and conclusion}\label{sec:conclusion}
 
 The main lesson of this project is that the representation of memory matters more than the type of model. Once a model knows how long ago things happened, trees, a GRU and a Transformer come close to each other, and all of them are far ahead of models that only see the current event. Our work has clear limits.
 \begin{itemize}
@@ -194,4 +194,4 @@ The main lesson of this project is that the representation of memory matters mor
 \item The generator covers events and time gaps, but not severity or sensors.
 \end{itemize}
 
-\textbf{Reproducibility and tools.} \texttt{bash run\_all.sh} rebuilds every number, table and figure from the three data files, and \texttt{results/experiments.csv} logs every run. No pretrained models and no external data were used. We used an AI assistant (Claude) to review and rewrite code, to run experiments and to edit this report. All results come from our own runs of the code in the repository.
+\textbf{Reproducibility and tools.} \texttt{bash run\_all.sh} repeats all experiments and figures from the three data files, and \texttt{results/experiments.csv} logs every run. No pretrained models and no external data were used. Assanali Aukenov was responsible for the final revision of the code, the experiments and this report. For it we used an AI assistant (Claude) to review and rewrite code, to run experiments and to edit the text. All results come from our own runs of the code in the repository.

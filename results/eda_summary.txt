@@ -1,12 +1,12 @@
-training histories 6500 (1203963 events), length 120-250, median 185
-test prefixes 900, length 90-220, median 155
-local split: 5200 train-part, 1300 validation histories, 120478 scored cuts
+6500 training histories with 120 to 250 events, 1203963 events in total
+900 test prefixes with 90 to 220 events
+local split: 5200 train, 1300 validation, 120478 validation predictions
 
-How do test prefix lengths compare (Kolmogorov-Smirnov)?
-  with training length minus 30   : D=0.023, p=0.78
-  with one random cut per history : D=0.239, p=4.6e-40
+Are the test lengths distributed like ... (Kolmogorov-Smirnov test)
+  training length minus 30:    p = 0.78
+  one random cut per history:  p = 4.6e-40
 
-Event shares (train-part):
+Share of every event:
   RECOVERY             0.265
   MAINTENANCE_CHECK    0.137
   TEMP_WARNING         0.125
@@ -21,29 +21,46 @@ Event shares (train-part):
   PRESSURE_WARNING     0.015
   ROUTINE_CHECK        0.013
   CONTROL_ALERT        0.010
+share of events that repeat the last one: 0.380
+different subsystems per event type: 1 (so we drop this column)
 
-subsystems per event type (max): 1  -> subsystem is a copy of the event type, we drop it
-share of events that repeat the previous event: 0.380
+What does each context column add to the last event? (millinats, in brackets: a shuffled column)
+  severity           5.02  (0.30)
+  shift_code         0.76  (0.19)
+  operator_group     0.37  (0.39)
+  device_family      0.73  (0.29)
+  firmware_channel   0.32  (0.37)
 
-What does each context column add to the current event? (millinats; second value = shuffled column)
-  severity            5.02   (0.32)
-  shift_code          0.76   (0.18)
-  operator_group      0.37   (0.39)
-  device_family       0.73   (0.32)
-  firmware_channel    0.32   (0.31)
+Log loss of a model that counts patterns of the last n events:
+  n = 0: 2.1697
+  n = 1: 1.7705
+  n = 2: 1.6715
+  n = 3: 1.6432
+  n = 4: 1.6605
 
-Short patterns: n-gram models with back-off (log loss on the validation histories)
-  last 0 events: 2.1697
-  last 1 events: 1.7705
-  last 2 events: 1.6715
-  last 3 events: 1.6432
-  last 4 events: 1.6605
+Rows with a missing sensor value: 0.195, by event type 0.187 to 0.206
+P(missing) is at most 0.016 per sensor, and 0.015 if the value before is missing too
 
-Missing sensor values: 0.000-0.016 per channel, 0.195 of rows have at least one
-  by event type: 0.187-0.206 of rows; P(missing | previous value missing) = 0.015  -> missing at random, not in bursts
-Spikes (more than 6 robust SDs from the system's own median), share of readings:
-  load_reading 0.0020, temperature_reading 0.0029, temp_probe_b 0.0019, vibration_reading 0.0010, vibration_probe_b 0.0010, pressure_reading 0.0042, power_draw 0.0025, coolant_flow 0.0044, control_signal 0.0045
-redundant pair temperature_reading / temp_probe_b: r = 0.61
-redundant pair vibration_reading / vibration_probe_b: r = 0.80
+Share of wrong readings (more than 6 robust standard deviations from the median of the system):
+  load_reading         0.0020
+  temperature_reading  0.0029
+  temp_probe_b         0.0019
+  vibration_reading    0.0010
+  vibration_probe_b    0.0010
+  pressure_reading     0.0042
+  power_draw           0.0025
+  coolant_flow         0.0044
+  control_signal       0.0045
+  ambient_index        0.0000
+  efficiency_estimate  0.0000
+  acoustic_level       0.0000
+  telemetry_ch_1       0.0000
+  telemetry_ch_2       0.0000
+  telemetry_ch_3       0.0000
+  telemetry_ch_4       0.0000
 
-Time gaps: mean 1.19, median 0.96, max 7.50
+Correlation of the second probes with the first ones:
+  temp_probe_b       r = 0.61
+  vibration_probe_b  r = 0.80
+
+Time gaps: mean 1.19, median 0.96, maximum 7.50

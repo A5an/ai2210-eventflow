@@ -1,0 +1,5 @@
+comparison,value,se,ci_low,ci_high
+gbm minus gru,0.03362,0.00104,0.03151,0.03572
+transformer minus gru,-0.00547,0.00077,-0.00691,-0.00392
+ensemble minus transformer,-0.00482,0.00032,-0.00547,-0.00420
+gru with one random cut per history,1.47417,0.03592,1.40527,1.54150

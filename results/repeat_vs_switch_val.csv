@@ -1,3 +1,3 @@
-repeat,n,share,logloss,accuracy,expected_logloss,share_of_loss
-different from last event,71917,0.5976,1.9746,0.3319,1.6128,0.8360
-same as last event,48561,0.4024,0.5751,0.8549,1.0903,0.1640
+repeat,share,logloss,accuracy,share_of_loss
+same as last event,0.4024,0.5751,0.8549,0.1640
+different from last event,0.5976,1.9746,0.3319,0.8360

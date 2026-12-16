@@ -1,5 +1,5 @@
-% AI2210 group project report. Build with:  cd report && latexmk -pdf report.tex
-% Every number comes from numbers.tex and tables/*.tex, written by `python -m eventflow.tables`.
+% AI2210 group project report. Build with:  cd report && latexmk -pdf -jobname=EventFlow_report report.tex
+% The numbers in numbers.tex and tables/*.tex come from the files in results/ (see README.md).
 \documentclass[10pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -42,7 +42,7 @@
 \toprule
 \textbf{Ramazan Sadir} & data exploration, validation split, features, baselines, gradient boosting\\
 \textbf{Adi Salimgereyev} & recurrent networks and Transformer, tuning, ablations, ensemble, test evaluation, error analysis\\
-\textbf{Assanali Aukenov} & sequence generation study, figures, reproducibility, report\\
+\textbf{Assanali Aukenov} & sequence generation study, figures, reproducibility, report, final revision of the code and experiments (with an AI assistant, see Section~\ref{sec:conclusion})\\
 \bottomrule
 \end{tabular}
 \vspace{1.6cm}

@@ -1,7 +1,0 @@
-{
-  "lr": 0.05,
-  "leaves": 31,
-  "l2": 10.0,
-  "experiment": "tune lr=0.05 leaves=31 l2=10.0",
-  "val_logloss": 1.475020844703181
-}

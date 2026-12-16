@@ -1,106 +1,64 @@
-"""Shared constants and helpers: paths, seeds, log loss, bootstrap errors, experiment log."""
-import csv
-import os
-import random
+"""Shared helpers: paths, log loss, error bars and the experiment log."""
 import time
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
-RESULTS_DIR = ROOT / "results"
-FIG_DIR = RESULTS_DIR / "figures"
-TAB_DIR = RESULTS_DIR / "tables"
-ARTIFACT_DIR = ROOT / "outputs"  # model files, cached arrays (not committed)
-EXPERIMENT_LOG = RESULTS_DIR / "experiments.csv"
+RESULTS_DIR = ROOT / "results"      # small files, committed
+OUTPUT_DIR = ROOT / "outputs"       # saved probabilities, not committed
+LOSS_DIR = OUTPUT_DIR / "val_loss"  # loss of every single validation prediction
+LOSS_DIR.mkdir(parents=True, exist_ok=True)
 
 SEED = 42
-EPS = 1e-7
-
-# The observed test prefixes have between 90 and 220 events.
-MIN_PREFIX = 90
-MAX_PREFIX = 220
-
-CAT_COLS = ["severity", "shift_code", "operator_group", "device_family", "firmware_channel"]
-NUM_COLS = [
-    "load_reading", "temperature_reading", "temp_probe_b", "vibration_reading",
-    "vibration_probe_b", "pressure_reading", "power_draw", "coolant_flow",
-    "control_signal", "ambient_index", "efficiency_estimate", "acoustic_level",
-    "telemetry_ch_1", "telemetry_ch_2", "telemetry_ch_3", "telemetry_ch_4",
-]
 
 
-def set_seed(seed: int = SEED) -> None:
-    random.seed(seed)
-    np.random.seed(seed)
-    os.environ["PYTHONHASHSEED"] = str(seed)
-    try:
-        import torch
-        torch.manual_seed(seed)
-    except ImportError:
-        pass
-
-
-# ------------------------------------------------------------------ metrics
-
-def sample_nll(y_true, proba) -> np.ndarray:
-    """-log(probability given to the true class), one value per prediction."""
-    proba = np.clip(np.asarray(proba, dtype=np.float64), EPS, 1.0)
+def loss_per_row(y, proba):
+    """-log(probability of the true event), one value per prediction. The log loss is its mean."""
+    proba = np.clip(np.asarray(proba, dtype=float), 1e-7, 1)
     proba = proba / proba.sum(axis=1, keepdims=True)
-    return -np.log(proba[np.arange(len(y_true)), np.asarray(y_true)])
+    return -np.log(proba[np.arange(len(y)), y])
 
 
-def log_loss(y_true, proba, weights=None) -> float:
-    """Multiclass log loss (optionally a weighted mean over predictions)."""
-    return float(np.average(sample_nll(y_true, proba), weights=weights))
+def mean_with_error(values, history, weights):
+    """Weighted mean, its standard error and a 95% interval, from a bootstrap.
 
-
-def accuracy(y_true, proba, weights=None) -> float:
-    return float(np.average(np.argmax(proba, axis=1) == np.asarray(y_true), weights=weights))
-
-
-def _bootstrap_means(values, groups, weights, n_boot, seed):
-    """Weighted means of `values` over bootstrap samples of whole groups (= histories).
-
-    Predictions from the same history are not independent, so we resample histories, not rows.
+    Predictions from the same history are not independent, so we resample whole histories.
     """
-    _, g = np.unique(groups, return_inverse=True)
-    w = np.ones(len(values)) if weights is None else np.asarray(weights, dtype=np.float64)
-    num = np.bincount(g, w * values)
-    den = np.bincount(g, w)
-    n = len(num)
-    counts = np.random.default_rng(seed).multinomial(n, np.full(n, 1 / n), size=n_boot)
-    return counts @ num / (counts @ den)
+    total = np.bincount(history, weights * values)
+    weight = np.bincount(history, weights)
+    n = len(total)
+    times_drawn = np.random.default_rng(SEED).multinomial(n, np.full(n, 1 / n), size=1000)
+    means = times_drawn @ total / (times_drawn @ weight)
+    low, high = np.quantile(means, [0.025, 0.975])
+    return np.average(values, weights=weights), means.std(), low, high
 
 
-def bootstrap_se(values, groups, weights=None, n_boot: int = 1000, seed: int = SEED) -> float:
-    """Standard error of a mean loss, from resampling histories."""
-    return float(_bootstrap_means(np.asarray(values), groups, weights, n_boot, seed).std())
+def append_rows(file, rows):
+    """Add rows to a CSV file in results/."""
+    path = RESULTS_DIR / file
+    pd.DataFrame(rows).to_csv(path, mode="a", header=not path.exists(), index=False, float_format="%.4f")
 
 
-def paired_difference(values_a, values_b, groups, weights=None, n_boot: int = 1000, seed: int = SEED):
-    """Mean of (a - b) on the same predictions, with a 95% bootstrap interval over histories."""
-    d = np.asarray(values_a) - np.asarray(values_b)
-    lo, hi = np.quantile(_bootstrap_means(d, groups, weights, n_boot, seed), [0.025, 0.975])
-    return float(np.average(d, weights=weights)), float(lo), float(hi)
+def score(model, experiment, proba, target, split="val", notes=""):
+    """Log loss of one model. Adds a row to the experiment log, results/experiments.csv."""
+    losses = loss_per_row(target.y, proba)
+    loss, se, _, _ = mean_with_error(losses, target.history, target.weight)
+    accuracy = np.average(proba.argmax(axis=1) == target.y, weights=target.weight)
+    append_rows("experiments.csv", [dict(time=time.strftime("%Y-%m-%d %H:%M"), model=model, experiment=experiment,
+                                         split=split, logloss=loss, se=se, accuracy=accuracy, notes=notes)])
+    if split == "val":
+        np.save(loss_file(model, experiment), losses)
+    print(f"{model:<12} {experiment:<55} {split}  log loss {loss:.4f} +- {se:.4f}  accuracy {accuracy:.4f}", flush=True)
+    return loss
 
 
-# ------------------------------------------------------------------ experiment log
+def loss_file(model, experiment):
+    return LOSS_DIR / f"{model}, {experiment}.npy".replace("/", "-")
 
-LOG_COLUMNS = ["time", "part", "model", "experiment", "split", "logloss", "se", "accuracy", "notes"]
 
-
-def log_experiment(part: str, model: str, experiment: str, split: str, logloss: float,
-                   se: float = float("nan"), acc: float = float("nan"), notes: str = "") -> None:
-    """Append one row to results/experiments.csv (the experiment log used in the report)."""
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    new = not EXPERIMENT_LOG.exists()
-    with open(EXPERIMENT_LOG, "a", newline="") as f:
-        w = csv.writer(f)
-        if new:
-            w.writerow(LOG_COLUMNS)
-        w.writerow([time.strftime("%Y-%m-%d %H:%M"), part, model, experiment, split,
-                    f"{logloss:.4f}", f"{se:.4f}", f"{acc:.4f}", notes])
-    print(f"[{part}] {model:<14} {experiment:<40} {split:<5} logloss={logloss:.4f} "
-          f"se={se:.4f} acc={acc:.4f} {notes}", flush=True)
+def save_probabilities(model, val, test):
+    """Keep the predictions of a final model for final.py."""
+    np.savez(OUTPUT_DIR / f"probs_{model}.npz", val=val, test=test)

@@ -1,4 +1,4 @@
-bin,predicted,observed,weight
+,predicted,observed,share
 0,0.01807,0.01840,0.83301
 1,0.14303,0.14322,0.06536
 2,0.24526,0.24089,0.03291
